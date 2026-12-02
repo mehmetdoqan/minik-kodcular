@@ -1120,6 +1120,48 @@ body.menu-on { background-image: radial-gradient(#d3dff0 1.4px, transparent 1.6p
 .xside.one { justify-content: center; gap: 1cqw; } .xside em { font-style: normal; font-weight: 800; color: #8a97ab; font-size: 2.6cqw; }
 .xmid { position: absolute; display: grid; place-items: center; border: 3px dashed #c9d5e8; border-radius: 18px; color: #a4afc0; font-weight: 800; font-size: 3cqw; }
 .xarr { position: absolute; display: grid; place-items: center; animation: hgot .4s; } .xarr svg { width: 100%; height: 100%; }
+/* 9. tur: havuzdan ekran oyunları */
+.xpan { position: absolute; z-index: 18; background: #f1fae8; border: 4px solid #cfe6bd; border-radius: 18px; overflow: hidden; }
+.xpan.r { border-color: #bcd6f3; background: #eef6ff; }
+.xpo { position: absolute; display: grid; place-items: center; font-size: 6.4cqw; pointer-events: none; }
+.xzone { z-index: 5; border-radius: 50%; cursor: pointer; }
+.xzone.found, .xring { border: .5cqw solid #35b878; box-shadow: 0 0 0 .3cqw #fff; border-radius: 50%; }
+.xmiss { animation: xmissk .4s; } @keyframes xmissk { 50% { background: rgba(232,80,74,.25); } }
+.xgz { position: absolute; z-index: 18; background: #fffaf0; border-radius: 18px; border: 4px solid #f0e2c6; }
+.xgo { position: absolute; display: grid; place-items: center; cursor: pointer; font-size: 5.4cqw; transition: transform .2s, opacity .3s; }
+.xgo .xe { font-size: inherit; } .xgo.hid { opacity: .45; } .xgo.got { opacity: 0; transform: scale(1.6) !important; pointer-events: none; }
+.xgl { display: inline-flex; gap: 4px; } .xgl i { font-style: normal; font-size: 26px; padding: 0 4px; border-radius: 10px; background: #fff; border: 2px solid #f0d9b5; } .xgl i.ok { opacity: .35; border-color: #35b878; }
+.xrc { position: absolute; z-index: 18; background: #fff; border: 3px solid #d9e3f0; border-radius: 12px; cursor: pointer; transition: background .15s; }
+.xrc.trail { background: #efe4fb; border-color: #c9a9ee; } .xrc.ok { background: #e9f8ef; border-color: #35b878; } .xrc.bad { background: #fdeceb; border-color: #e8504a; }
+.xrbot { position: absolute; z-index: 25; transition: left .3s, top .3s, opacity .3s; pointer-events: none; } .xrbot svg { width: 100%; height: 100%; }
+.xlamp { position: absolute; z-index: 20; display: grid; place-items: center; cursor: pointer; }
+.xlamp i { width: 78%; aspect-ratio: 1; border-radius: 50%; background: #dfe6f0; border: .5cqw solid #c9d5e8; transition: background .15s, box-shadow .15s; }
+.xlamp.on i { background: #ffe36e; border-color: #c99300; box-shadow: 0 0 2.4cqw #ffd84a; } .xlamp.ok i { background: #8fdcb0; border-color: #35b878; } .xlamp.bad i { background: #f4a19d; border-color: #e8504a; } .xlamp.miss i { border: .5cqw dashed #f3952a; }
+.xkt { position: absolute; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 2cqw; }
+.xkt > div { display: flex; flex-direction: column; align-items: center; gap: .6cqw; width: 22cqw; height: 100%; justify-content: center; }
+.xkt > div svg { width: 100%; max-height: 80%; } .xkt b { font-size: 2.6cqw; color: #6b3fb0; }
+.xkt-b.v svg { width: 55%; } .xkt-b.h svg { width: 100%; max-height: 45%; }
+.xkt-c { font-size: 12cqw; font-weight: 800; color: #a066dc; } .xkt-ar { font-size: 5cqw; color: #8a97ab; }
+.xus { position: absolute; z-index: 20; display: grid; place-items: center; } .xus svg { width: 100%; height: 100%; }
+.achoice.xch2 button { display: grid; place-items: center; font-size: 6cqw; padding: .6cqw; gap: .2cqw; line-height: 1.1; }
+.achoice.xch2 button svg { width: 100%; height: 100%; max-height: 100%; }
+.achoice.xch2 button small { display: block; font-size: 2.4cqw; color: #55657e; }
+.xts { position: absolute; z-index: 20; display: grid; place-items: center; font-size: 18cqw; border-radius: 30px; border: 1cqw solid transparent; }
+.xts.same { border-color: #35b878; background: #e9f8ef; } .xts.opp { border-color: transparent; }
+.xts.same:empty, .xts.opp:empty { background: transparent; border-color: transparent; }
+.xtb { position: absolute; z-index: 22; display: grid; place-items: center; background: #fff; border: 5px solid #a066dc; border-radius: 26px; font-size: 13cqw; cursor: pointer; box-shadow: 0 6px 0 #d9c8ef; }
+.xtb.got { animation: hgot .4s; }
+.stage .xts:not(.same):not(:empty) { border-color: #e8504a; background: #fdeceb; }
+.xzt { position: absolute; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; border: 4px solid #e3e9f2; border-radius: 24px; font-size: 15cqw; }
+.xzt b { font-size: 4cqw; color: #2c3850; } .xzv { font-size: 12cqw; }
+.xbigl { font-size: 22cqw !important; color: #35b878; line-height: 1; } .xlet { font-size: 8cqw; color: #1d5f9e; }
+.xshop { position: absolute; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1.4cqw; padding-top: 1cqw; }
+.xwal { display: flex; align-items: center; gap: 1.6cqw; font-size: 3.4cqw; font-weight: 800; color: #2c3850; background: #fff; border-radius: 18px; padding: 1cqw 2.4cqw; border: 3px solid #f0d9b5; }
+.xcoins { display: inline-flex; flex-wrap: wrap; gap: .5cqw; max-width: 36cqw; } .xcoins i { width: 3.4cqw; height: 3.4cqw; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe58a, #f6c512 55%, #c99300); border: 2px solid #b58800; }
+.xbuy { display: flex; align-items: center; gap: 2cqw; font-size: 5cqw; font-weight: 800; color: #2c3850; margin-top: 4cqw; }
+.xbuy span { display: flex; flex-direction: column; align-items: center; background: #fff; border-radius: 18px; padding: 1cqw 2cqw; border: 3px solid #e3e9f2; font-size: 8cqw; }
+.xbuy small, .xshelf2 small { font-size: 2.6cqw; color: #b8620f; font-weight: 800; } .xbuy .q { color: #a066dc; font-size: 8cqw; }
+.xshelf2 { display: flex; gap: 2cqw; } .xshelf2 span { display: flex; flex-direction: column; align-items: center; font-size: 6.4cqw; background: #fff; border-radius: 14px; padding: .6cqw 1.6cqw; border: 3px solid #e3e9f2; }
 /* ---------- Okul: çocuk girişi ---------- */
 body.ok-kilit { overflow: hidden; }
 .okg { position: fixed; inset: 0; z-index: 90; background: linear-gradient(160deg, #e9f3ff, #fff6e3); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
@@ -5965,6 +6007,481 @@ tr.okp-bekle td { background: #fff8e8; }
     });
   }
 
+  // ======================================================================
+  // 9. tur (2 Aralık 2026): havuzdan ekran oyunları
+  // İki Resim Bir Fark, Gizli Nesneler, Rota Hafızası, Işık Deseni, Katla-Aç, Üstten Görünüş,
+  // Ters Kural, Zıtlık Avı, İlk Harf, Akıllı Alışveriş
+  // ======================================================================
+  {
+    const XC = { r: ['#e8504a', 'kırmızı', '#b8322c'], y: ['#f6c512', 'sarı', '#c99300'], b: ['#3a8de6', 'mavi', '#1d5f9e'], g: ['#35b878', 'yeşil', '#1f7a4a'], p: ['#a066dc', 'mor', '#6b3fb0'], o: ['#f3952a', 'turuncu', '#b8620f'] };
+    const xsh = (R, a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const xpick = (R, a) => a[Math.floor(R() * a.length)];
+    const xEmo = s => `<span class="xe">${s}</span>`;
+    const fast = () => bot() ? .04 : 1;
+    const xsleep = ms => sleep(Math.max(10, ms * fast()));
+    const say = s => { if (!bot() && window.mkSay) mkSay(s); };
+    const good = () => tone(880, .1, 'triangle', .09), bad = () => tone(200, .15, 'square', .05);
+    const center = (word, color) => burst(3.5, 2, color, word);
+    const setQ = (id, t) => { const e = $(id); if (e) e.innerHTML = t; };
+    const choices = (st, opts, html, box) => { const c = absEl(st, 'achoice xch2', box || pctBox(4, 70, 92, 26)); c.innerHTML = opts.map((o, i) => `<button type="button" data-i="${i}">${html(o)}</button>`).join(''); return [...c.querySelectorAll('button')].map((b, i) => [b, i]); };
+    async function pickOne(st, tok, opts, html, ci, ms, box) {
+      const bs = choices(st, opts, html, box); const r = await waitTap(bs, ms || 0, ci, tok); if (tok !== runToken) return null;
+      bs[ci][0].classList.add('right');
+      if (r.v === ci) { trial(true, r.rt, 'hit'); good(); } else if (r.v === null) { trial(false, null, 'miss'); tone(260, .15, 'square', .04); } else { bs[r.v][0].classList.add('wrong'); trial(false, r.rt, 'wrong'); bad(); }
+      await xsleep(1200); bs[0][0].parentElement.remove(); return r.v === ci;
+    }
+    const OBJ = ['🌳', '🏠', '🚗', '🐶', '🐱', '☀️', '🌸', '🎈', '⚽', '🐦', '🍎', '🦋', '🚲', '🌙', '⭐', '🐞', '🍄', '🐟', '⛵', '🪁', '🌻', '🐢', '🍌', '🧸'];
+
+    // 1) İki Resim Bir Fark
+    SIM_UI.ikiresim = {
+      build(st) { st.classList.add('attn'); simEls.L = absEl(st, 'xpan', pctBox(1.5, 4, 47, 92)); simEls.R = absEl(st, 'xpan r', pctBox(51.5, 4, 47, 92)); },
+      ask(L) { return `<span class="ask-lbl">Farkları bul</span><span class="ask-q" id="xiQ"></span><span class="adots"></span>`; },
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), C = 4, RW = 4;
+        for (let sc = 0; sc < P.scenes; sc++) {
+          if (tok !== runToken) return;
+          const cells = xsh(R, Array.from({ length: C * RW }, (_, i) => i)), items = cells.slice(0, P.n).map(cell => ({ cell, e: xpick(R, OBJ) }));
+          const right = items.map(o => ({ ...o })), diffs = new Set(); const free = cells.slice(P.n);
+          const kinds = xsh(R, Array.from({ length: P.d }, (_, k) => P.kinds[k % P.kinds.length]));
+          kinds.forEach(kind => {
+            const cand = right.filter(o => !diffs.has(o.cell));
+            if (kind === 'add' && free.length) { const cell = free.pop(); right.push({ cell, e: xpick(R, OBJ) }); diffs.add(cell); }
+            else if (kind === 'gone' && cand.length) { const o = xpick(R, cand); right.splice(right.indexOf(o), 1); diffs.add(o.cell); }
+            else if (cand.length) { const o = xpick(R, cand); let e; do { e = xpick(R, OBJ); } while (e === o.e); o.e = e; diffs.add(o.cell); }
+          });
+          const pos = cell => `left:${(cell % C) * 25 + 3}%;top:${Math.floor(cell / C) * 25 + 3}%;width:19%;height:19%`;
+          const draw = (pan, list) => { pan.innerHTML = list.map(o => `<span class="xpo" style="${pos(o.cell)}">${xEmo(o.e)}</span>`).join(''); };
+          draw(simEls.L, items); draw(simEls.R, right);
+          const zones = Array.from({ length: C * RW }, (_, cell) => { const z = document.createElement('div'); z.className = 'xzone'; z.style.cssText = `position:absolute;${pos(cell)}`; simEls.R.appendChild(z); return [z, cell]; });
+          if (sc === 0) say(P.d > 1 ? `İki resim arasında ${P.d} fark var. Sağdaki resimde bul!` : 'İki resim arasında bir fark var. Sağdaki resimde bul!');
+          let left = P.d;
+          while (left > 0) {
+            setQ('xiQ', `${P.d - left} / ${P.d}`);
+            const live = zones.filter(([z]) => !z.classList.contains('found'));
+            const r = await waitTap(live, 0, live.find(([, c]) => diffs.has(c))[1], tok); if (tok !== runToken || r.v === null) return;
+            const z = zones[r.v][0];
+            if (diffs.has(r.v)) { left--; z.classList.add('found'); const m = document.createElement('div'); m.className = 'xring'; m.style.cssText = `position:absolute;${pos(r.v)}`; simEls.L.appendChild(m); trial(true, r.rt, 'hit'); good(); }
+            else { retrigger(z, 'xmiss'); trial(false, r.rt, 'false'); bad(); }
+          }
+          setQ('xiQ', `${P.d} / ${P.d}`); center('HEPSİ!', '#35b878'); await xsleep(1300);
+        }
+      }
+    };
+    const IKIRESIM_LEVELS = mkLevels([
+      ['Bir Fark', 'Gözüm Sende', 'Ne Değişti?', 'Tek Fark', 'Bul Onu'],
+      ['Eksik Ne?', 'Kaybolan', 'Boş Yer', 'Nereye Gitti?', 'Eksiği Bul'],
+      ['İki Fark', 'Çift Fark', 'İkisini Bul', 'Yeni Gelen', 'Fazladan'],
+      ['Üç Fark', 'Karışık Farklar', 'Dikkatli Bak', 'Üçü de Nerede?', 'Üçlü Av'],
+      ['Kalabalık Resim', 'Çok Eşya', 'Gözün Her Yerde', 'Dolu Sahne', 'Büyük Resim'],
+      ['Dört Fark', 'Fark Avcısı', 'Dört Göz', 'Dikkat!', 'Dörtlü Av'],
+      ['Beş Fark', 'Çok Fark', 'Sabırlı Göz', 'Uzun Av', 'Beşi Bir Yerde'],
+      ['Usta Göz', 'Son Resimler', 'Kartal Gözü', 'Fark Ustası', 'Büyük Final']
+    ], (g, i) => ({ seed: 12100 + g * 10 + i, scenes: 2, n: [6, 6, 7, 8, 11, 9, 11, 12][g], d: [1, 1, 2, 3, 3, 4, 5, 5][g], kinds: [['swap'], ['gone'], ['swap', 'add'], ['swap', 'gone', 'add'], ['swap', 'gone', 'add'], ['swap', 'gone', 'add'], ['swap', 'gone', 'add'], ['swap', 'gone', 'add']][g], pass: .7 }));
+
+    // 2) Gizli Nesneler
+    const LOOK = [['🍎', '🍅', '🍒'], ['🐱', '🐯', '🦁'], ['🐶', '🐺', '🦊'], ['⭐', '🌟', '✨'], ['🚗', '🚕', '🚙'], ['🐟', '🐠', '🐡'], ['🌸', '🌺', '🌷'], ['🐻', '🐼', '🐨'], ['⚽', '🏀', '🏐'], ['🍌', '🌽', '🥕']];
+    SIM_UI.gizli = {
+      build(st) { st.classList.add('attn'); simEls.sc = absEl(st, 'xgz', pctBox(1, 1, 98, 98)); },
+      ask() { return `<span class="ask-lbl">Bul</span><span id="xgL" class="xgl"></span><span class="adots"></span>`; },
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed);
+        for (let sc = 0; sc < P.scenes; sc++) {
+          if (tok !== runToken) return;
+          const groups = xsh(R, LOOK).slice(0, P.t), targets = groups.map(g => g[0]);
+          const fillers = [...(P.similar ? groups.flatMap(g => g.slice(1)) : []), ...xsh(R, OBJ.filter(o => !targets.includes(o))).slice(0, 10)];
+          const N = P.n, list = [...targets.map(e => ({ e, t: 1 })), ...Array.from({ length: N - targets.length }, () => ({ e: xpick(R, fillers), t: 0 }))];
+          const W = Math.ceil(Math.sqrt(N * 1.35)), H = Math.ceil(N / W), slots = xsh(R, Array.from({ length: W * H }, (_, i) => i));
+          simEls.sc.innerHTML = '';
+          const els = list.map((o, k) => { const s = slots[k], e = document.createElement('div'); e.className = 'xgo' + (o.t && P.hide ? ' hid' : ''); e.style.cssText = `left:${(s % W) * (100 / W) + (R() - .5) * (40 / W)}%;top:${Math.floor(s / W) * (100 / H) + (R() - .5) * (30 / H)}%;width:${100 / W * P.size}%;height:${100 / H * P.size}%;transform:rotate(${Math.floor(R() * 50) - 25}deg)`; e.innerHTML = xEmo(o.e); e._t = o.t ? o.e : null; simEls.sc.appendChild(e); return e; });
+          setQ('xgL', targets.map(t => `<i data-t="${t}">${xEmo(t)}</i>`).join(''));
+          if (sc === 0) say('Karttaki eşyaları resimde bul!');
+          let left = targets.length;
+          while (left > 0) {
+            const live = els.filter(e => !e.classList.contains('got'));
+            const r = await waitTap(live.map((e, i) => [e, i]), 0, live.findIndex(e => e._t), tok); if (tok !== runToken || r.v === null) return;
+            const e = live[r.v];
+            if (e._t) { left--; e.classList.add('got'); const ti = $('xgL').querySelector(`[data-t="${e._t}"]`); ti && ti.classList.add('ok'); trial(true, r.rt, 'hit'); good(); }
+            else { retrigger(e, 'xno'); trial(false, r.rt, 'false'); bad(); }
+          }
+          center('BULDUN!', '#35b878'); await xsleep(1200);
+        }
+      }
+    };
+    const GIZLI_LEVELS = mkLevels([
+      ['İki Eşya', 'Bahçede', 'Bak Bakalım', 'Saklambaç', 'Buldum'],
+      ['Üç Eşya', 'Kalabalık', 'Ara Bul', 'Gözün Açık', 'Üçlü Arama'],
+      ['Benzerler', 'Kaplan mı Kedi mi?', 'İkizler', 'Dikkatli Bak', 'Benzerini Değil'],
+      ['Dört Eşya', 'Dolu Oda', 'Oyuncak Kutusu', 'Pazar Yeri', 'Dörtlü Arama'],
+      ['Küçük Eşyalar', 'Minik Minik', 'Göz Kısma', 'Ufak Tefek', 'Mikroskop'],
+      ['Yarı Saklı', 'Soluk Eşyalar', 'Gizlenmiş', 'Hayalet', 'Silik'],
+      ['Büyük Kalabalık', 'Beş Eşya', 'Karmaşa', 'Her Yer Dolu', 'Arama Kurtarma'],
+      ['Usta Kaşif', 'Son Arama', 'Süper Göz', 'Büyük Av', 'Gizli Ustası']
+    ], (g, i) => ({ seed: 12200 + g * 10 + i, scenes: 2, t: [2, 3, 3, 4, 3, 3, 5, 5][g], n: [10, 14, 14, 18, 24, 16, 26, 30][g] + i, similar: g === 2 || g >= 6, size: g === 4 || g === 7 ? .62 : .85, hide: g === 5 || g === 7, pass: .7 }));
+
+    // 3) Rota Hafızası: robotun yolunu izle, aynı yoldan kareleri sırayla dokun
+    SIM_UI.rota = {
+      build(st, L) {
+        st.classList.add('attn'); const [W, H] = L.P.grid;
+        simEls.cells = Array.from({ length: W * H }, (_, i) => { const x = i % W, y = Math.floor(i / W), cw = 76 / W, ch = 92 / H; const e = absEl(st, 'xrc', pctBox(12 + x * cw, 4 + y * ch, cw - .8, ch - 1.2)); e.dataset.i = i; return e; });
+        simEls.bot = absEl(st, 'xrbot', '', ROBOT_SVG); simEls.bot.style.opacity = 0;
+      },
+      ask(L) { return `<span class="ask-lbl">İzle ve tekrar et</span><span class="ask-q" id="xrQ2"></span><span class="adots"></span>`; },
+      placeBot(i, W, H) { const x = i % W, y = Math.floor(i / W), cw = 76 / W, ch = 92 / H; Object.assign(simEls.bot.style, { left: 12 + x * cw + cw * .15 + '%', top: 4 + y * ch + ch * .05 + '%', width: cw * .7 + '%', height: ch * .9 + '%', opacity: 1 }); },
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), [W, H] = P.grid;
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          let path; for (let g = 0; g < 200; g++) { path = [Math.floor(R() * W * H)]; while (path.length < P.len) { const c = path[path.length - 1], x = c % W, y = Math.floor(c / W); const nb = [[1, 0], [-1, 0], [0, 1], [0, -1], ...(P.diag ? [[1, 1], [-1, -1], [1, -1], [-1, 1]] : [])].map(([dx, dy]) => [x + dx, y + dy]).filter(([a, b]) => a >= 0 && a < W && b >= 0 && b < H).map(([a, b]) => b * W + a).filter(n => !path.includes(n)); if (!nb.length) break; path.push(xpick(R, nb)); } if (path.length === P.len) break; }
+          simEls.cells.forEach(c => c.classList.remove('on', 'ok', 'bad', 'trail'));
+          setQ('xrQ2', `Robotu izle (${P.len} kare)`); setTip('Robot nereden geçiyor? İyi izle!');
+          for (const c of path) { if (tok !== runToken) return; this.placeBot(c, W, H); if (P.trail) simEls.cells[c].classList.add('trail'); tone(440 + path.indexOf(c) * 40, .06, 'sine', .05); await xsleep(P.ms); }
+          await xsleep(400); if (tok !== runToken) return; simEls.bot.style.opacity = 0; simEls.cells.forEach(c => c.classList.remove('trail'));
+          setQ('xrQ2', 'Şimdi sen: aynı yoldan dokun'); setTip('Robotun geçtiği kareleri <b>aynı sırayla</b> dokun.'); say('Robotun yolunu dokun.');
+          let ok = true, rt0 = null;
+          for (let k = 0; k < path.length; k++) {
+            const r = await waitTap(simEls.cells.map((e, i) => [e, i]), 0, path[k], tok); if (tok !== runToken || r.v === null) return;
+            if (rt0 === null) rt0 = r.rt;
+            if (r.v === path[k]) { simEls.cells[r.v].classList.add('ok'); tone(600 + k * 40, .05, 'triangle', .06); }
+            else { simEls.cells[r.v].classList.add('bad'); ok = false; break; }
+          }
+          if (ok) { trial(true, rt0, 'hit'); good(); center('AFERİN!', '#35b878'); }
+          else { trial(false, rt0, 'wrong'); bad(); path.forEach(c => simEls.cells[c].classList.add('trail')); setTip('Robotun yolu buydu.'); }
+          await xsleep(1400);
+        }
+      }
+    };
+    const ROTA_LEVELS = mkLevels([
+      ['Kısa Yol', 'Üç Kare', 'İzle', 'Robot Yürüyor', 'İlk Rota'],
+      ['Dört Kare', 'Uzayan Yol', 'Dönemeç', 'Kıvrım', 'Dörtlü Rota'],
+      ['Beş Kare', 'Büyük Izgara', 'Uzun Yürüyüş', 'Sokak Sokak', 'Beşli Rota'],
+      ['İzsiz Yol', 'İz Yok', 'Sadece Robot', 'Hafızadan', 'Görünmez Yol'],
+      ['Altı Kare', 'Uzun Rota', 'Mahalle Turu', 'Kıvrımlı', 'Altılı Rota'],
+      ['Hızlı Robot', 'Çabuk İzle', 'Koşan Robot', 'Şimşek', 'Hızlı Rota'],
+      ['Çapraz Yol', 'Eğik Adımlar', 'Her Yöne', 'Zikzak', 'Çapraz Rota'],
+      ['Usta Rota', 'Yedi Kare', 'Sekiz Kare', 'Büyük Tur', 'Rota Ustası']
+    ], (g, i) => ({ seed: 12300 + g * 10 + i, trials: 4, grid: g < 2 ? [4, 3] : g < 5 ? [5, 4] : [6, 4], len: [3, 4, 5, 4, 6, 5, 5, 7][g] + (g === 7 && i >= 3 ? 1 : 0), trail: g < 3, diag: g >= 6, ms: g === 5 || g === 7 ? 450 : 750, pass: .74 }));
+
+    // 4) Işık Deseni: yanan lambaların desenini hatırla, aynısını yak
+    SIM_UI.isik = {
+      build(st, L) {
+        st.classList.add('attn'); const [W, H] = L.P.grid, cw = 70 / W, ch = 88 / H;
+        simEls.lamps = Array.from({ length: W * H }, (_, i) => absEl(st, 'xlamp', pctBox(15 + (i % W) * cw + cw * .1, 6 + Math.floor(i / W) * ch + ch * .08, cw * .8, ch * .84), '<i></i>'));
+        simEls.done = null;
+      },
+      ask() { return `<span class="ask-lbl">Desen</span><span class="ask-q" id="xlQ"></span><span class="adots"></span>`; },
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'), [W, H] = P.grid;
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const on = xsh(R, Array.from({ length: W * H }, (_, i) => i)).slice(0, P.k);
+          simEls.lamps.forEach(l => l.classList.remove('on', 'ok', 'bad', 'miss'));
+          setQ('xlQ', `${P.k} lamba yanacak. İyi bak!`); await xsleep(600); if (tok !== runToken) return;
+          on.forEach(i => simEls.lamps[i].classList.add('on')); tone(660, .12, 'triangle', .08);
+          await xsleep(P.show); if (tok !== runToken) return; on.forEach(i => simEls.lamps[i].classList.remove('on'));
+          setQ('xlQ', `Yanan ${P.k} lambaya dokun`); setTip('Hangi lambalar yanmıştı? Onlara dokun.'); say('Hangi lambalar yanmıştı?');
+          const picked = new Set(); let wrong = 0, rt0 = null;
+          while (picked.size < P.k) {
+            const live = simEls.lamps.map((e, i) => [e, i]).filter(([, i]) => !picked.has(i));
+            const r = await waitTap(live, 0, on.find(i => !picked.has(i)), tok); if (tok !== runToken || r.v === null) return;
+            if (rt0 === null) rt0 = r.rt; picked.add(r.v);
+            if (on.includes(r.v)) { simEls.lamps[r.v].classList.add('ok'); tone(780, .06, 'triangle', .06); } else { simEls.lamps[r.v].classList.add('bad'); wrong++; tone(220, .1, 'square', .04); }
+          }
+          on.filter(i => !picked.has(i)).forEach(i => simEls.lamps[i].classList.add('miss'));
+          const ok = wrong === 0; trial(ok, rt0, ok ? 'hit' : 'wrong'); ok ? (good(), center('AYNI!', '#35b878')) : bad();
+          await xsleep(1500);
+        }
+      }
+    };
+    const ISIK_LEVELS = mkLevels([
+      ['İki Lamba', 'Parla', 'Işık Işık', 'Göz Kırp', 'İkili Desen'],
+      ['Üç Lamba', 'Üçgen Işık', 'Desen', 'Hatırla', 'Üçlü Desen'],
+      ['Büyük Pano', 'Dört Lamba', 'Geniş Pano', 'Işık Haritası', 'Dörtlü Desen'],
+      ['Kısa Işık', 'Çabuk Bak', 'Flaş', 'Göz Açıp Kapayınca', 'Hızlı Desen'],
+      ['Beş Lamba', 'Büyük Desen', 'Işık Şöleni', 'Parlak Pano', 'Beşli Desen'],
+      ['Kocaman Pano', 'Beşte Beş', 'Lamba Denizi', 'Sabırlı Göz', 'Pano Ustası'],
+      ['Altı Lamba', 'Yıldız Gibi', 'Gece Şehri', 'Çok Işık', 'Altılı Desen'],
+      ['Usta Desen', 'Yedi Lamba', 'Kısa ve Çok', 'Büyük Final', 'Işık Ustası']
+    ], (g, i) => ({ seed: 12400 + g * 10 + i, trials: 5, grid: g < 2 ? [3, 3] : g < 5 ? [4, 3] : [4, 4], k: [2, 3, 3, 3, 4, 4, 5, 6][g] + (i >= 4 && g < 7 ? 1 : 0), show: [2200, 2000, 2000, 900, 1800, 1700, 1800, 1200][g], pass: .7 }));
+
+    // 5) Katla-Aç: katlanmış kağıda delik açılır, açınca nasıl görünür?
+    const paperSvg = (W, H, holes, o = {}) => { let s = `<rect x="0" y="0" width="${W}" height="${H}" rx=".2" fill="${o.bg || '#fffdf6'}" stroke="#c9b28a" stroke-width=".08"/>`; if (o.fold === 'v') s += `<path d="M${W / 2} 0 V${H}" stroke="#a066dc" stroke-width=".07" stroke-dasharray=".2 .15"/>`; if (o.fold === 'h') s += `<path d="M0 ${H / 2} H${W}" stroke="#a066dc" stroke-width=".07" stroke-dasharray=".2 .15"/>`; holes.forEach(([x, y, sh]) => { s += sh === 's' ? `<rect x="${x + .22}" y="${y + .22}" width=".56" height=".56" fill="#55657e"/>` : sh === 't' ? `<path d="M${x + .5} ${y + .18} L${x + .82} ${y + .8} H${x + .18}Z" fill="#55657e"/>` : `<circle cx="${x + .5}" cy="${y + .5}" r=".3" fill="#55657e"/>`; }); return `<svg viewBox="-.1 -.1 ${W + .2} ${H + .2}" aria-hidden="true">${s}</svg>`; };
+    SIM_UI.katla = {
+      build(st) { st.classList.add('attn'); simEls.top = absEl(st, 'xkt', pctBox(4, 4, 92, 58)); },
+      ask() { return `<span class="ask-lbl">Katla-Aç</span><span class="ask-q">Açınca nasıl olur?</span><span class="adots"></span>`; },
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage');
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const W = 4, H = 4, axis = xpick(R, P.axes), shapes = P.shapes;
+          const halfW = axis === 'v' ? 2 : 4, halfH = axis === 'h' ? 2 : 4;
+          // katlı yarım: sol yarı (v) ya da üst yarı (h); delikler katlı yarıdaki karelere
+          const cells = xsh(R, Array.from({ length: halfW * halfH }, (_, i) => [i % halfW, Math.floor(i / halfW)])).slice(0, P.n).map(([x, y]) => [x, y, xpick(R, shapes)]);
+          const mir = ([x, y, s]) => axis === 'v' ? [W - 1 - x, y, s] : [x, H - 1 - y, s];
+          const full = [...cells, ...cells.map(mir)];
+          const key = hs => hs.map(h => h.join(',')).sort().join(';');
+          const opts = [full]; const seen = new Set([key(full)]);
+          const cands = [
+            [...cells, ...cells.map(([x, y, s]) => axis === 'v' ? [x + 2, y, s] : [x, y + 2, s])], // kaydırılmış (ayna değil)
+            [...cells, ...cells.map(([x, y, s]) => axis === 'v' ? [x, H - 1 - y, s] : [W - 1 - x, y, s])], // yanlış eksen
+            cells.slice(), // açmamış gibi
+            [...cells, ...cells.slice(1).map(mir)] // eksik delik
+          ];
+          xsh(R, cands).forEach(c => { if (opts.length < P.opts && !seen.has(key(c))) { seen.add(key(c)); opts.push(c); } });
+          const order = xsh(R, opts.map((_, i) => i)), ci = order.indexOf(0);
+          // katlanmış kağıdın üstündeki delikler
+          const foldedSvg = `<svg viewBox="-.1 -.1 ${halfW + .2} ${halfH + .2}" aria-hidden="true"><rect x="0" y="0" width="${halfW}" height="${halfH}" fill="#f3e9d2" stroke="#c9b28a" stroke-width=".08"/><path d="${axis === 'v' ? `M${halfW} 0 V${halfH}` : `M0 ${halfH} H${halfW}`}" stroke="#a066dc" stroke-width=".12"/>${cells.map(([x, y, s]) => s === 's' ? `<rect x="${x + .22}" y="${y + .22}" width=".56" height=".56" fill="#55657e"/>` : s === 't' ? `<path d="M${x + .5} ${y + .18} L${x + .82} ${y + .8} H${x + .18}Z" fill="#55657e"/>` : `<circle cx="${x + .5}" cy="${y + .5}" r=".3" fill="#55657e"/>`).join('')}</svg>`;
+          simEls.top.innerHTML = `<div class="xkt-a">${paperSvg(W, H, [], { fold: axis })}<b>Katla</b></div><span class="xkt-ar">➜</span><div class="xkt-b ${axis}">${foldedSvg}<b>Delik aç</b></div><span class="xkt-ar">➜</span><div class="xkt-c">?<b>Aç</b></div>`;
+          if (t === 0) say('Kağıdı katladık ve delik açtık. Açınca nasıl görünür?');
+          const ok = await pickOne(st, tok, order.map(i => opts[i]), hs => paperSvg(W, H, hs), ci, 0, pctBox(4, 64, 92, 33));
+          if (ok === null) return;
+        }
+      }
+    };
+    const KATLA_LEVELS = mkLevels([
+      ['Tek Delik', 'Kağıt Katla', 'Ortadan Katla', 'Delik Delik', 'İlk Katlama'],
+      ['İki Delik', 'Çift Delik', 'Aynada Delik', 'Karşı Taraf', 'İkili Katlama'],
+      ['Yukarıdan Katla', 'Aşağı Yukarı', 'Yatay Katla', 'Üst Alt', 'Yatay Delik'],
+      ['Şekilli Delik', 'Kare ve Daire', 'Üçgen Delik', 'Şekil Şekil', 'Şekilli Katlama'],
+      ['Karışık Katlama', 'Dik mi Yatay mı?', 'Hangi Çizgi?', 'İki Yön', 'Karışık'],
+      ['Üç Delik', 'Çok Delik', 'Delikli Kağıt', 'Kevgir', 'Üçlü Katlama'],
+      ['Dört Seçenek', 'Benzer Kağıtlar', 'Dikkatli Bak', 'Tuzak Var', 'Seçici Göz'],
+      ['Usta Katlayıcı', 'Dört Delik', 'Şekil Ustası', 'Büyük Kağıt', 'Origami Ustası']
+    ], (g, i) => ({ seed: 12500 + g * 10 + i, trials: 5, axes: g === 2 ? ['h'] : g >= 4 ? ['v', 'h'] : ['v'], n: [1, 2, 1, 2, 2, 3, 2, 4][g], shapes: g >= 3 ? ['c', 's', 't'] : ['c'], opts: g < 2 ? 3 : g < 6 ? 3 : 4, pass: .74 }));
+
+    // 6) Üstten Görünüş: küp yapısına yukarıdan bakınca ne görünür?
+    const isoCubes = (cubes) => { // eğik çizim: x sağa, y geriye (sağ-yukarı), z yukarı; 3×3 taban
+      const P = (x, y, z) => [16 + x * 24 + y * 12, 100 - z * 24 - y * 10];
+      const pth = (pts, f, k) => `<path d="${pts.map((q, i) => (i ? 'L' : 'M') + q.join(' ')).join(' ')}Z" fill="${f}" stroke="${k}" stroke-width=".9" stroke-linejoin="round"/>`;
+      let s = pth([P(0, 0, 0), P(3, 0, 0), P(3, 3, 0), P(0, 3, 0)], '#eef2f8', '#c9d5e8');
+      [...cubes].sort((a, b) => b[1] - a[1] || a[0] - b[0] || a[2] - b[2]).forEach(([x, y, z, c]) => { const col = XC[c][0], dk = XC[c][2];
+        s += pth([P(x, y, z), P(x + 1, y, z), P(x + 1, y, z + 1), P(x, y, z + 1)], col, dk) + pth([P(x, y, z + 1), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)], col + 'bb', dk) + pth([P(x + 1, y, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x + 1, y, z + 1)], dk, dk); });
+      return `<svg viewBox="4 0 140 112" aria-hidden="true">${s}<text x="52" y="110" font-size="7" fill="#8a97ab" text-anchor="middle">▲ sen buradan bakıyorsun</text></svg>`;
+    };
+    const topSvg = grid => `<svg viewBox="-.1 -.1 3.2 3.2" aria-hidden="true">${grid.map((c, i) => `<rect x="${i % 3 + .04}" y="${Math.floor(i / 3) + .04}" width=".92" height=".92" rx=".1" fill="${c ? XC[c][0] : '#eef2f8'}" stroke="${c ? XC[c][2] : '#c9d5e8'}" stroke-width=".05"/>`).join('')}</svg>`;
+    SIM_UI.ustten = {
+      build(st) { st.classList.add('attn'); simEls.top = absEl(st, 'xus', pctBox(26, 1, 48, 64)); },
+      ask(L) { return `<span class="ask-lbl">${L.P.front ? 'Önden' : 'Üstten'} görünüş</span><span class="ask-q">${L.P.front ? 'Önden bakınca hangisi?' : 'Kuş yukarıdan bakınca ne görür?'}</span><span class="adots"></span>`; },
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage');
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const cols = xsh(R, ['r', 'y', 'b', 'g', 'p', 'o']).slice(0, P.colors), cells = xsh(R, Array.from({ length: 9 }, (_, i) => i)).slice(0, P.n);
+          const cubes = []; const top = Array(9).fill(null), height = Array(9).fill(0);
+          cells.forEach(cell => { const h = 1 + Math.floor(R() * P.maxH); for (let z = 0; z < h; z++) { const c = xpick(R, cols); cubes.push([cell % 3, Math.floor(cell / 3), z, c]); top[cell] = c; } height[cell] = h; });
+          // üstten: y=0 önde (ızgarada alt satır) → ızgara satırı = 2 - y
+          const view = g => { const out = Array(9).fill(null); g.forEach((c, i) => { const x = i % 3, y = Math.floor(i / 3); out[(2 - y) * 3 + x] = c; }); return out; };
+          let ans, alts;
+          if (P.front) {
+            const fr = [0, 1, 2].map(x => Math.max(...[0, 1, 2].map(y => height[y * 3 + x])));
+            const frontSvg = f => `<svg viewBox="-.1 -.1 3.2 3.2" aria-hidden="true">${f.map((h, x) => Array.from({ length: h }, (_, z) => `<rect x="${x + .04}" y="${2 - z + .04}" width=".92" height=".92" rx=".1" fill="#8a97ab" stroke="#55657e" stroke-width=".05"/>`).join('')).join('')}<path d="M0 3 H3" stroke="#55657e" stroke-width=".06"/></svg>`;
+            ans = fr; alts = [[...fr].reverse(), fr.map((h, i) => i === 1 ? Math.max(1, (h % 3) + 1) : h), fr.map(h => Math.min(3, h + 1))];
+            const opts = [ans]; const seen = new Set([ans.join()]); xsh(R, alts).forEach(a => { if (opts.length < P.opts && !seen.has(a.join())) { seen.add(a.join()); opts.push(a); } });
+            let g2 = 0; while (opts.length < P.opts && g2++ < 30) { const a = fr.map(() => 1 + Math.floor(R() * 3)); if (!seen.has(a.join())) { seen.add(a.join()); opts.push(a); } }
+            const ord = xsh(R, opts.map((_, i) => i));
+            simEls.top.innerHTML = isoCubes(cubes); if (t === 0) say('Önden bakınca nasıl görünür?');
+            if (await pickOne(st, tok, ord.map(i => opts[i]), frontSvg, ord.indexOf(0), 0, pctBox(6, 67, 88, 30)) === null) return;
+            continue;
+          }
+          ans = view(top);
+          const rot = g => [6, 3, 0, 7, 4, 1, 8, 5, 2].map(i => g[i]), mirror = g => [2, 1, 0, 5, 4, 3, 8, 7, 6].map(i => g[i]);
+          const oneOff = g => { const a = [...g], i = a.findIndex(Boolean); const o = cols.filter(c => c !== a[i]); a[i] = o.length ? xpick(R, o) : null; return a; };
+          const bottom = () => { const b = Array(9).fill(null); cubes.filter(c => c[2] === 0).forEach(([x, y, , c]) => { b[(2 - y) * 3 + x] = c; }); return b; };
+          alts = [mirror(ans), rot(ans), oneOff(ans), bottom(), rot(rot(ans))];
+          const opts = [ans]; const seen = new Set([JSON.stringify(ans)]); xsh(R, alts).forEach(a => { if (opts.length < P.opts && !seen.has(JSON.stringify(a))) { seen.add(JSON.stringify(a)); opts.push(a); } });
+          let g3 = 0; while (opts.length < P.opts && g3++ < 30) { const a = oneOff(xsh(R, ans)); if (!seen.has(JSON.stringify(a))) { seen.add(JSON.stringify(a)); opts.push(a); } }
+          const ord = xsh(R, opts.map((_, i) => i));
+          simEls.top.innerHTML = isoCubes(cubes); if (t === 0) say('Kuş yukarıdan bakınca hangi renkleri görür?');
+          if (await pickOne(st, tok, ord.map(i => opts[i]), topSvg, ord.indexOf(0), 0, pctBox(6, 67, 88, 30)) === null) return;
+        }
+      }
+    };
+    const USTTEN_LEVELS = mkLevels([
+      ['İki Küp', 'Kuş Bakışı', 'Yukarıdan Bak', 'Düz Küpler', 'İlk Bakış'],
+      ['Üç Küp', 'Renkli Taban', 'Küp Bahçesi', 'Yukarıdan Gör', 'Üçlü Bakış'],
+      ['Kuleler', 'Üst Üste', 'En Üstteki', 'Kule Tepesi', 'Yüksek Kuleler'],
+      ['Önden Bak', 'Karşıdan', 'Kaç Kat?', 'Önden Gör', 'Ön Yüz'],
+      ['Çok Renk', 'Renkli Kuleler', 'Karışık Kat', 'Gökkuşağı Küpler', 'Renk Kulesi'],
+      ['Ayna Tuzağı', 'Ters Dönmüş', 'Dikkat Et', 'Benzer Görünüş', 'Tuzaklı Bakış'],
+      ['Büyük Yapı', 'Beş Kule', 'Şehir', 'Küp Şehri', 'Yüksek Şehir'],
+      ['Usta Mimar', 'Önden ve Üstten', 'Son Yapı', 'Büyük Final', 'Görünüş Ustası']
+    ], (g, i) => ({ seed: 12600 + g * 10 + i, trials: 5, n: [2, 3, 3, 4, 4, 4, 5, 5][g], maxH: [1, 1, 3, 3, 3, 2, 3, 3][g], colors: [2, 3, 3, 1, 5, 4, 5, 5][g], front: g === 3 || (g === 7 && i % 2 === 1), opts: g < 2 ? 3 : 4, pass: .74 }));
+
+    // 7) Ters Kural: gördüğünün tersine dokun
+    const TERS = {
+      gece: { a: ['☀️', 'Gündüz'], b: ['🌙', 'Gece'] }, buyuk: { a: ['🐘', 'Büyük'], b: ['🐭', 'Küçük'] }, ok2: { a: ['⬅️', 'Sol'], b: ['➡️', 'Sağ'] }, sicak: { a: ['🔥', 'Sıcak'], b: ['🧊', 'Soğuk'] }
+    };
+    SIM_UI.ters = {
+      build(st) { st.classList.add('attn'); simEls.stim = absEl(st, 'xts', pctBox(32, 4, 36, 50)); },
+      ask(L) { return `<span class="ask-lbl">Ters Kural</span><span class="ask-q" id="xtQ"></span><span class="adots"></span>`; },
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage');
+        const pairs = P.pairs.map(k => TERS[k]);
+        let curPair = null, btns = null;
+        const mkBtns = pr => { if (btns) btns.forEach(([b]) => b.remove()); btns = [[absEl(st, 'xtb', pctBox(10, 60, 34, 36), xEmo(pr.a[0])), 'a'], [absEl(st, 'xtb', pctBox(56, 60, 34, 36), xEmo(pr.b[0])), 'b']]; };
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const pr = xpick(R, pairs); if (pr !== curPair) { curPair = pr; mkBtns(pr); }
+          const which = R() < .5 ? 'a' : 'b', same = P.cue && R() < .4;
+          simEls.stim.className = 'xts ' + (P.cue ? (same ? 'same' : 'opp') : 'opp');
+          simEls.stim.innerHTML = xEmo(pr[which][0]);
+          setQ('xtQ', P.cue ? '<b class="g">yeşil çerçeve: aynısı</b> · <b class="r">kırmızı: tersi</b>' : 'Gördüğünün <b>tersine</b> dokun!');
+          if (t === 0) say(P.cue ? 'Yeşil çerçevede aynısına, kırmızı çerçevede tersine dokun!' : 'Gördüğünün tersine dokun!');
+          retrigger(simEls.stim, 'pop'); tone(520, .06, 'triangle', .06);
+          const want = same ? which : which === 'a' ? 'b' : 'a';
+          const r = await waitTap(btns, P.ms, want, tok); if (tok !== runToken) return;
+          const b = r.v && btns.find(([, v]) => v === r.v)[0];
+          if (r.v === want) { trial(true, r.rt, 'hit'); good(); retrigger(b, 'got'); }
+          else if (r.v === null) { trial(false, null, 'miss'); tone(260, .15, 'square', .04); center('Kaçırdın!', '#f3952a'); }
+          else { trial(false, r.rt, 'false'); bad(); center(same ? 'Aynısıydı!' : 'Tersi!', '#e8504a'); }
+          simEls.stim.innerHTML = ''; await xsleep(P.gap);
+        }
+      }
+    };
+    const TERS_LEVELS = mkLevels([
+      ['Gece Gündüz', 'Güneş mi Ay mı?', 'Ters Gökyüzü', 'Gece Oldu', 'Tersine Dön'],
+      ['Büyük Küçük', 'Fil ve Fare', 'Ters Boy', 'Kocaman Minicik', 'Boy Tersi'],
+      ['Ters Ok', 'Sağ mı Sol mu?', 'Tersine Git', 'Ok Tersi', 'Yön Tersi'],
+      ['Sıcak Soğuk', 'Ateş Buz', 'Ters Hava', 'Isıt Soğut', 'Sıcak Tersi'],
+      ['Karışık Ters', 'Hepsi Ters', 'Tersler Bir Arada', 'Değişen Kartlar', 'Ters Karma'],
+      ['Hızlı Ters', 'Çabuk Ol', 'Şimşek Ters', 'Hızlı Düşün', 'Ters Hız'],
+      ['Renk Çerçeve', 'Yeşil Aynı Kırmızı Ters', 'İki Kural', 'Çerçeveye Bak', 'Kural Kartı'],
+      ['Usta Ters', 'Hızlı Çerçeve', 'Son Ters', 'Büyük Test', 'Ters Ustası']
+    ], (g, i) => ({ seed: 12700 + g * 10 + i, trials: 10, pairs: [['gece'], ['buyuk'], ['ok2'], ['sicak'], ['gece', 'buyuk', 'ok2', 'sicak'], ['gece', 'ok2'], ['gece', 'buyuk'], ['gece', 'buyuk', 'ok2', 'sicak']][g], cue: g >= 6, ms: Math.max(1400, [3500, 3200, 3000, 3000, 3000, 1900, 3200, 2200][g] - i * 80), gap: 450, pass: .75 }));
+
+    // 8) Zıtlık Avı
+    const ZIT = [['🐘', 'büyük', '🐭', 'küçük'], ['☀️', 'gündüz', '🌙', 'gece'], ['🔥', 'sıcak', '🧊', 'soğuk'], ['🐇', 'hızlı', '🐢', 'yavaş'], ['😀', 'mutlu', '😢', 'üzgün'], ['😃', 'uyanık', '😴', 'uykulu'], ['⬆️', 'yukarı', '⬇️', 'aşağı'], ['🌞', 'yaz', '⛄', 'kış'], ['🔊', 'gürültülü', '🔇', 'sessiz'], ['🦒', 'uzun', '🐁', 'kısa'], ['📖', 'açık', '📕', 'kapalı'], ['🥵', 'terli', '🥶', 'üşümüş'], ['🌕', 'dolu', '🌑', 'boş'], ['🏃', 'koşuyor', '🧍', 'duruyor'], ['🍦', 'tatlı', '🍋', 'ekşi'], ['🌤️', 'aydınlık', '🌚', 'karanlık']];
+    SIM_UI.zit = {
+      build(st) { st.classList.add('attn'); simEls.top = absEl(st, 'xzt', pctBox(30, 4, 40, 56)); },
+      ask() { return `<span class="ask-lbl">Zıttını bul</span><span class="ask-q" id="xzQ"></span><span class="adots"></span>`; },
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'), pool = ZIT.slice(0, P.pool);
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const p = xpick(R, pool), flip = R() < .5, [se, sw, ae, aw] = flip ? [p[2], p[3], p[0], p[1]] : p;
+          const others = xsh(R, pool.filter(q => q !== p)).slice(0, P.opts - 1).map(q => xpick(R, [q[0], q[2]]));
+          const opts = xsh(R, [ae, ...others]);
+          simEls.top.innerHTML = P.voice ? `<span class="xzv">🔊</span>` : `${xEmo(se)}<b>${sw}</b>`;
+          setQ('xzQ', `<b>${sw}</b> → zıttı ne?`); say(`${sw}. Bunun zıttı hangisi?`);
+          if (await pickOne(st, tok, opts, o => xEmo(o), opts.indexOf(ae), P.ms, pctBox(4, 64, 92, 32)) === null) return;
+          setTip(`${sw} ↔ ${aw}`);
+        }
+      }
+    };
+    const ZIT_LEVELS = mkLevels([
+      ['Büyük Küçük', 'Gece Gündüz', 'Sıcak Soğuk', 'İlk Zıtlar', 'Zıt Kardeşler'],
+      ['Hızlı Yavaş', 'Mutlu Üzgün', 'Uyanık Uykulu', 'Yukarı Aşağı', 'Yeni Zıtlar'],
+      ['Yaz Kış', 'Gürültü Sessizlik', 'Uzun Kısa', 'Açık Kapalı', 'Zıt Avı'],
+      ['Dört Seçenek', 'Karışık Zıtlar', 'Hangisi Tersi?', 'Dikkatli Seç', 'Zıt Ustası'],
+      ['Dolu Boş', 'Koşan Duran', 'Tatlı Ekşi', 'Aydınlık Karanlık', 'Son Zıtlar'],
+      ['Hepsi Karışık', 'Zıt Kutusu', 'Bil Bakalım', 'Çok Zıt', 'Zıt Treni'],
+      ['Dinle ve Bul', 'Sadece Ses', 'Kulak Ver', 'Sesli Zıtlar', 'Dinleme'],
+      ['Hızlı Zıtlar', 'Zamana Karşı', 'Çabuk Bul', 'Son Test', 'Zıtlık Ustası']
+    ], (g, i) => ({ seed: 12800 + g * 10 + i, trials: 6, pool: [3, 7, 11, 11, 16, 16, 16, 16][g], opts: g < 3 ? 3 : 4, voice: g === 6, ms: g === 7 ? 6000 - i * 300 : 0, pass: .74 }));
+
+    // 9) İlk Harf
+    const WORDS = [['🐝', 'Arı'], ['🐻', 'Ayı'], ['🚗', 'Araba'], ['🌙', 'Ay'], ['🍎', 'Elma'], ['🍞', 'Ekmek'], ['🏠', 'Ev'], ['🐄', 'İnek'], ['🦆', 'Ördek'], ['✈️', 'Uçak'], ['🍇', 'Üzüm'], ['🐟', 'Balık'], ['🎈', 'Balon'], ['🐱', 'Kedi'], ['✏️', 'Kalem'], ['🐦', 'Kuş'], ['🍌', 'Muz'], ['⏰', 'Saat'], ['⚽', 'Top'], ['🐰', 'Tavşan'], ['🍅', 'Domates'], ['🍦', 'Dondurma'], ['🌸', 'Çiçek'], ['🍓', 'Çilek'], ['🎩', 'Şapka'], ['☂️', 'Şemsiye'], ['🚢', 'Gemi'], ['☀️', 'Güneş'], ['🥕', 'Havuç'], ['🐓', 'Horoz'], ['⭐', 'Yıldız'], ['🐍', 'Yılan'], ['🦒', 'Zürafa'], ['💡', 'Lamba'], ['🍋', 'Limon'], ['🐘', 'Fil'], ['🐭', 'Fare'], ['🧀', 'Peynir'], ['🎂', 'Pasta'], ['🦁', 'Aslan'], ['🐸', 'Kurbağa'], ['🐒', 'Maymun'], ['🔑', 'Anahtar'], ['🌳', 'Ağaç']];
+    const first = w => w[1][0].toLocaleUpperCase('tr-TR');
+    SIM_UI.ilkharf = {
+      build(st) { st.classList.add('attn'); simEls.top = absEl(st, 'xzt', pctBox(30, 4, 40, 56)); },
+      ask() { return `<span class="ask-lbl">İlk harf</span><span class="ask-q" id="xhQ2"></span><span class="adots"></span>`; },
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'), pool = WORDS.filter(w => P.letters.includes(first(w)));
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const w = xpick(R, pool), L0 = first(w);
+          if (P.mode === 'pic') {
+            const others = xsh(R, WORDS.filter(x => first(x) !== L0)).slice(0, P.opts - 1), opts = xsh(R, [w, ...others]);
+            simEls.top.innerHTML = `<b class="xbigl">${L0}</b>`; setQ('xhQ2', `<b>${L0}</b> ile başlayan hangisi?`); say(`${L0} harfiyle başlayan hangisi?`);
+            if (await pickOne(st, tok, opts, o => xEmo(o[0]), opts.indexOf(w), P.ms, pctBox(4, 64, 92, 32)) === null) return;
+            setTip(`${w[1]}: ${L0}`);
+          } else {
+            const others = xsh(R, P.letters.filter(l => l !== L0)).slice(0, P.opts - 1), opts = xsh(R, [L0, ...others]);
+            simEls.top.innerHTML = `${xEmo(w[0])}<b>${P.showWord ? w[1] : ''}</b>`; setQ('xhQ2', `<b>${w[1]}</b> hangi harfle başlar?`); say(`${w[1]}. Hangi harfle başlar?`);
+            if (await pickOne(st, tok, opts, o => `<b class="xlet">${o}</b>`, opts.indexOf(L0), P.ms, pctBox(4, 64, 92, 32)) === null) return;
+            setTip(`${w[1]} → ${L0}`);
+          }
+        }
+      }
+    };
+    const V5 = ['A', 'E', 'İ', 'O', 'U', 'Ö', 'Ü'];
+    const ILKHARF_LEVELS = mkLevels([
+      ['A ve E', 'Arı Elma', 'Ses Ses', 'İlk Ses', 'A mı E mi?'],
+      ['Sesli Harfler', 'A E İ O U', 'Uçak Üzüm', 'Ördek İnek', 'Sesliler'],
+      ['K M T', 'Kedi Muz Top', 'Yeni Harfler', 'Hangi Harf?', 'Üç Harf'],
+      ['B S D', 'Balık Saat', 'Domates', 'Harf Avı', 'Ünsüzler'],
+      ['Ç Ş G', 'Türkçe Harfler', 'Çilek Şapka', 'Güneş Gemi', 'Özel Harfler'],
+      ['Harften Resme', 'Bu Harfle Başlayan', 'Resim Bul', 'Ters Oyun', 'Resim Avı'],
+      ['Karışık Harfler', 'Hepsi Bir Arada', 'Çok Harf', 'Alfabe', 'Harf Ustası'],
+      ['Hızlı Harf', 'Zamana Karşı', 'Çabuk Söyle', 'Son Test', 'İlk Harf Ustası']
+    ], (g, i) => ({ seed: 12900 + g * 10 + i, trials: 6, mode: g === 5 || (g === 7 && i % 2) ? 'pic' : 'letter', showWord: g < 2,
+      letters: [['A', 'E'], V5, ['K', 'M', 'T', 'A', 'E'], ['B', 'S', 'D', 'K', 'M', 'T'], ['Ç', 'Ş', 'G', 'H', 'Y', 'K'], ['A', 'E', 'K', 'M', 'T', 'B', 'S'], ['A', 'E', 'İ', 'O', 'U', 'Ü', 'B', 'K', 'M', 'T', 'S', 'D', 'Ç', 'Ş', 'G', 'H', 'Y', 'Z', 'L', 'F', 'P'], ['A', 'E', 'İ', 'O', 'U', 'Ü', 'B', 'K', 'M', 'T', 'S', 'D', 'Ç', 'Ş', 'G', 'H', 'Y', 'Z', 'L', 'F', 'P']][g],
+      opts: g < 2 ? 3 : 4, ms: g === 7 ? 7000 - i * 300 : 0, pass: .74 }));
+
+    // 10) Akıllı Alışveriş (madeni para = 1 lira)
+    const SHOP = [['🍎', 'elma'], ['🍌', 'muz'], ['🧃', 'meyve suyu'], ['🍪', 'kurabiye'], ['🎈', 'balon'], ['🧸', 'ayıcık'], ['✏️', 'kalem'], ['📒', 'defter'], ['🍦', 'dondurma'], ['🥛', 'süt'], ['⚽', 'top'], ['🍞', 'ekmek']];
+    const coins = n => `<span class="xcoins">${Array.from({ length: n }, () => '<i></i>').join('')}</span>`;
+    SIM_UI.alisveris = {
+      build(st) { st.classList.add('attn'); simEls.top = absEl(st, 'xshop', pctBox(3, 2, 94, 62)); },
+      ask() { return `<span class="ask-lbl">Alışveriş</span><span class="ask-q" id="xaQ2"></span><span class="adots"></span>`; },
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage');
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const kind = xpick(R, P.kinds), items = xsh(R, SHOP).slice(0, 4);
+          if (kind === 'afford') { // cebindeki parayla hangisi alınır?
+            const budget = 2 + Math.floor(R() * (P.max - 2)), cheap = 1 + Math.floor(R() * budget), pr = [cheap, ...[1, 2, 3].map(() => budget + 1 + Math.floor(R() * 3))]; const its = xsh(R, items.map((it, i) => [it, pr[i]])), ci = its.findIndex(x => x[1] === cheap);
+            simEls.top.innerHTML = `<div class="xwal">Cebinde: ${coins(budget)}<b>${budget} lira</b></div>`; setQ('xaQ2', 'Parana yeten hangisi?'); say(`Cebinde ${budget} lira var. Hangisini alabilirsin?`);
+            if (await pickOne(st, tok, its, ([it, p]) => `${xEmo(it[0])}<small>${p} lira</small>`, ci, P.ms, pctBox(4, 52, 92, 44)) === null) return;
+          } else if (kind === 'sum') { // ikisinin toplamı
+            const a = 1 + Math.floor(R() * (P.max / 2)), b = 1 + Math.floor(R() * (P.max / 2)), s = a + b; const opts = xsh(R, [...new Set([s, s + 1, s - 1, s + 2].filter(v => v > 0))]).slice(0, 4);
+            simEls.top.innerHTML = `<div class="xbuy"><span>${xEmo(items[0][0])}<small>${a} lira</small></span><b>+</b><span>${xEmo(items[1][0])}<small>${b} lira</small></span><b>=</b><span class="q">?</span></div>`; setQ('xaQ2', 'İkisi kaç lira?'); say(`${items[0][1]} ${a} lira, ${items[1][1]} ${b} lira. İkisi kaç lira?`);
+            if (await pickOne(st, tok, opts, v => `<b>${v}</b>${coins(Math.min(v, 10))}`, opts.indexOf(s), P.ms, pctBox(4, 56, 92, 40)) === null) return;
+          } else if (kind === 'change') { // para üstü
+            const pay = [5, 10][P.max > 6 ? Math.floor(R() * 2) : 0], price = 1 + Math.floor(R() * (pay - 1)), ch = pay - price; const opts = xsh(R, [...new Set([ch, ch + 1, Math.max(0, ch - 1), ch + 2])]).slice(0, 4);
+            simEls.top.innerHTML = `<div class="xbuy"><span>${xEmo(items[0][0])}<small>${price} lira</small></span><b>verdin</b><span>${coins(pay)}<small>${pay} lira</small></span></div>`; setQ('xaQ2', 'Kaç lira para üstü alırsın?'); say(`${items[0][1]} ${price} lira. ${pay} lira verdin. Kaç lira para üstü alırsın?`);
+            if (await pickOne(st, tok, opts, v => `<b>${v}</b>`, opts.indexOf(ch), P.ms, pctBox(4, 66, 92, 30)) === null) return;
+          } else { // tam parasına iki şey
+            const budget = 4 + Math.floor(R() * (P.max - 3)); const pr = items.map(() => 1 + Math.floor(R() * (budget - 1))); pr[1] = budget - pr[0];
+            const pairs = []; for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) pairs.push([a, b]);
+            const good2 = pairs.filter(([a, b]) => pr[a] + pr[b] === budget), ans = good2[0], opts = xsh(R, [ans, ...xsh(R, pairs.filter(([a, b]) => pr[a] + pr[b] !== budget)).slice(0, 2)]);
+            simEls.top.innerHTML = `<div class="xwal">Cebinde: ${coins(budget)}<b>${budget} lira</b></div><div class="xshelf2">${items.map((it, i) => `<span>${xEmo(it[0])}<small>${pr[i]}</small></span>`).join('')}</div>`; setQ('xaQ2', 'Tam paran kadar iki şey seç'); say(`${budget} liranla tam parana iki şey al.`);
+            if (await pickOne(st, tok, opts, ([a, b]) => `${xEmo(items[a][0])}+${xEmo(items[b][0])}`, opts.indexOf(ans), P.ms, pctBox(4, 66, 92, 30)) === null) return;
+          }
+        }
+      }
+    };
+    const ALIS_LEVELS = mkLevels([
+      ['Param Yeter mi?', 'Cebimde', 'Hangisini Alayım?', 'Ucuz Olan', 'Bütçe'],
+      ['İki Şey', 'Topla', 'Sepet', 'Kaç Lira?', 'Toplam'],
+      ['Para Üstü', 'Beş Lira', 'Kasada', 'Üstü Kalsın', 'Bozuk Para'],
+      ['Tam Paraya', 'İki Ürün', 'Tam Tamına', 'Denk Gelsin', 'Hesaplı'],
+      ['Karışık', 'Markette', 'Pazar', 'Alışveriş Listesi', 'Kasiyer'],
+      ['On Lira', 'Büyük Alışveriş', 'Çok Para', 'Bütçe Ustası', 'Cüzdan'],
+      ['On Liradan Üstü', 'Büyük Para Üstü', 'Zor Hesap', 'Kasa', 'Hesap Ustası'],
+      ['Usta Alışverişçi', 'Zamana Karşı', 'Hızlı Kasa', 'Son Alışveriş', 'Akıllı Müşteri']
+    ], (g, i) => ({ seed: 13000 + g * 10 + i, trials: 5, max: g < 5 ? 6 : 10, kinds: [['afford'], ['sum'], ['change'], ['exact'], ['afford', 'sum', 'change', 'exact'], ['afford', 'sum', 'exact'], ['change'], ['afford', 'sum', 'change', 'exact']][g], ms: g === 7 ? 9000 - i * 400 : 0, pass: .74 }));
+
+    // ------------------------------------------------------------------
+    const K3 = ['ikiresim', 'gizli', 'rota', 'isik', 'katla', 'ustten', 'ters', 'zit', 'ilkharf', 'alisveris'];
+    K3.forEach(k => { SIMS.G[k] = { parse: ([name, P]) => ({ name, par: 0, P }), init: () => ({}), robots: () => [], act: () => [], done: () => false }; });
+    const lg = (svg, name) => `<svg viewBox="0 0 40 40" aria-hidden="true">${svg}</svg><span>${name}</span>`;
+    const sec8 = names => names.map((n, i) => [i * 5, n]);
+    const T8 = arr => Object.fromEntries(arr.map((t, i) => [i * 5, t]));
+    const E = s => `<text x="20" y="28" font-size="22" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">${s}</text>`;
+    Object.assign(GAME_DEFS, {
+      ikiresim: ATTN_DEF('ikiresim', IKIRESIM_LEVELS, { sections: sec8(['Bir Fark', 'Eksik Ne?', 'İki Fark', 'Üç Fark', 'Kalabalık Resim', 'Dört Fark', 'Beş Fark', 'Usta Göz']), tips: T8(['Yeşil bayrağa bas. İki resim neredeyse aynı. Farkı <b>sağdaki</b> resimde bul!', 'Sağdaki resimde bir şey eksik. Boş yere dokun!', 'İki fark: bir şey değişti, bir şey geldi.', 'Üç fark: değişen, kaybolan, yeni gelen.', 'Kalabalık resimler.', 'Dört fark!', 'Beş fark. Sabırla bak!', 'Usta göz, en zor resimler!']), logo: lg('<rect x="2" y="8" width="17" height="24" rx="3" fill="#e6f1ff" stroke="#3a8de6" stroke-width="2"/><rect x="21" y="8" width="17" height="24" rx="3" fill="#e6f1ff" stroke="#3a8de6" stroke-width="2"/><circle cx="10" cy="20" r="4" fill="#e8504a"/><circle cx="29" cy="20" r="4" fill="#35b878"/>', 'İki Resim Bir Fark') }),
+      gizli: ATTN_DEF('gizli', GIZLI_LEVELS, { sections: sec8(['İki Eşya', 'Üç Eşya', 'Benzerler', 'Dört Eşya', 'Küçük Eşyalar', 'Yarı Saklı', 'Büyük Kalabalık', 'Usta Kaşif']), tips: T8(['Yeşil bayrağa bas. Karttaki eşyaları kalabalık resimde bul!', 'Üç eşya, daha kalabalık.', 'Dikkat: benzer eşyalar var! Kaplan kedi değil.', 'Dört eşya.', 'Eşyalar küçüldü.', 'Aranan eşyalar soluk, iyi bak!', 'Çok kalabalık!', 'Usta kaşif, en zor resimler!']), logo: lg('<circle cx="17" cy="17" r="11" fill="none" stroke="#3a8de6" stroke-width="3.5"/><path d="M25 25 L35 35" stroke="#3a8de6" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="17" r="4" fill="#f6c512"/>', 'Gizli Nesneler') }),
+      rota: ATTN_DEF('rota', ROTA_LEVELS, { sections: sec8(['Kısa Yol', 'Dört Kare', 'Beş Kare', 'İzsiz Yol', 'Altı Kare', 'Hızlı Robot', 'Çapraz Yol', 'Usta Rota']), tips: T8(['Yeşil bayrağa bas. Robot yürür, geçtiği yer renklenir. Sonra aynı yoldan sen dokun!', 'Dört kare.', 'Beş kare, büyük ızgara.', 'Robot iz bırakmıyor! Gözünle takip et.', 'Altı kare.', 'Robot hızlandı!', 'Robot çapraz da gidebilir.', 'Usta, en uzun rotalar!']), logo: lg('<path d="M6 32 H18 V18 H32 V6" stroke="#a066dc" stroke-width="4" fill="none" stroke-dasharray="4 3"/><circle cx="32" cy="7" r="5" fill="#ffd25a"/>', 'Rota Hafızası') }),
+      isik: ATTN_DEF('isik', ISIK_LEVELS, { sections: sec8(['İki Lamba', 'Üç Lamba', 'Büyük Pano', 'Kısa Işık', 'Beş Lamba', 'Kocaman Pano', 'Altı Lamba', 'Usta Desen']), tips: T8(['Yeşil bayrağa bas. Bazı lambalar yanar ve söner. Hangileriydi? Onlara dokun!', 'Üç lamba.', 'Pano büyüdü.', 'Işıklar çok kısa yanıyor!', 'Beş lamba.', 'Kocaman pano.', 'Altı lamba!', 'Usta: çok lamba, kısa süre!']), logo: lg([0, 1, 2].flatMap(x => [0, 1, 2].map(y => `<circle cx="${8 + x * 12}" cy="${8 + y * 12}" r="4.5" fill="${(x + y) % 2 ? '#dfe6f0' : '#ffe36e'}" stroke="#c99300" stroke-width="${(x + y) % 2 ? 0 : 1}"/>`)).join(''), 'Işık Deseni') }),
+      katla: ATTN_DEF('katla', KATLA_LEVELS, { sections: sec8(['Tek Delik', 'İki Delik', 'Yukarıdan Katla', 'Şekilli Delik', 'Karışık Katlama', 'Üç Delik', 'Dört Seçenek', 'Usta Katlayıcı']), tips: T8(['Yeşil bayrağa bas. Kağıdı ortadan katladık, delik açtık. Açınca delikler nerede olur?', 'İki delik: aynada gibi karşı tarafa da geçer.', 'Bu kez yukarıdan aşağı katladık.', 'Delikler kare ve üçgen de olabilir.', 'Bazen dik, bazen yatay katlıyoruz.', 'Üç delik!', 'Dört seçenek: tuzaklara dikkat.', 'Usta katlayıcı!']), logo: lg('<path d="M4 6 H20 V34 H4Z" fill="#fffdf6" stroke="#c9b28a" stroke-width="2"/><path d="M20 6 H36 V34 H20Z" fill="#f3e9d2" stroke="#c9b28a" stroke-width="2"/><path d="M20 4 V36" stroke="#a066dc" stroke-width="2" stroke-dasharray="3 2"/><circle cx="12" cy="16" r="3" fill="#55657e"/><circle cx="28" cy="16" r="3" fill="#55657e"/>', 'Katla-Aç') }),
+      ustten: ATTN_DEF('ustten', USTTEN_LEVELS, { sections: sec8(['İki Küp', 'Üç Küp', 'Kuleler', 'Önden Bak', 'Çok Renk', 'Ayna Tuzağı', 'Büyük Yapı', 'Usta Mimar']), tips: T8(['Yeşil bayrağa bas. Kuş küplere yukarıdan bakıyor. Ne görür? Önündeki küpler alt sırada!', 'Üç küp, üç renk.', 'Kuleler: yukarıdan yalnızca en üstteki küp görünür!', 'Şimdi önden bak: kaç kat yüksek?', 'Çok renkli kuleler.', 'Dikkat: ters dönmüş seçenekler var.', 'Büyük yapılar.', 'Usta mimar: önden ve üstten!']), logo: lg('<path d="M20 4 L34 11 L20 18 L6 11Z" fill="#f6c512"/><path d="M6 11 L20 18 V34 L6 27Z" fill="#c99300"/><path d="M34 11 L20 18 V34 L34 27Z" fill="#e3b40f"/>', 'Üstten Görünüş') }),
+      ters: ATTN_DEF('ters', TERS_LEVELS, { sections: sec8(['Gece Gündüz', 'Büyük Küçük', 'Ters Ok', 'Sıcak Soğuk', 'Karışık Ters', 'Hızlı Ters', 'Renk Çerçeve', 'Usta Ters']), tips: T8(['Yeşil bayrağa bas. Güneş gelirse <b>aya</b>, ay gelirse <b>güneşe</b> dokun!', 'Fil gelirse fareye, fare gelirse file!', 'Ok sola bakarsa <b>sağa</b> dokun!', 'Ateş gelirse buza, buz gelirse ateşe!', 'Hepsi karışık. Her zaman tersi!', 'Daha hızlı!', 'Yeşil çerçeve: <b>aynısına</b>. Kırmızı çerçeve: <b>tersine</b>!', 'Usta: hızlı ve çerçeveli!']), logo: lg('<text x="11" y="27" font-size="16" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">☀️</text><text x="29" y="27" font-size="16" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">🌙</text><path d="M12 33 Q20 38 28 33" stroke="#e8504a" stroke-width="2" fill="none"/>', 'Ters Kural') }),
+      zit: ATTN_DEF('zit', ZIT_LEVELS, { sections: sec8(['Büyük Küçük', 'Hızlı Yavaş', 'Yaz Kış', 'Dört Seçenek', 'Dolu Boş', 'Hepsi Karışık', 'Dinle ve Bul', 'Hızlı Zıtlar']), tips: T8(['Yeşil bayrağa bas. Resmin zıttını bul: büyük → küçük!', 'Yeni zıtlar: hızlı-yavaş, mutlu-üzgün…', 'Yaz-kış, uzun-kısa, açık-kapalı.', 'Dört seçenek.', 'Dolu-boş, tatlı-ekşi…', 'Hepsi karışık!', 'Resim yok: sadece dinle!', 'Hızlı ol, süre var!']), logo: lg('<text x="11" y="27" font-size="16" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">🐘</text><text x="30" y="27" font-size="10" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">🐭</text>', 'Zıtlık Avı') }),
+      ilkharf: ATTN_DEF('ilkharf', ILKHARF_LEVELS, { sections: sec8(['A ve E', 'Sesli Harfler', 'K M T', 'B S D', 'Ç Ş G', 'Harften Resme', 'Karışık Harfler', 'Hızlı Harf']), tips: T8(['Yeşil bayrağa bas. Resmin adını söyle: ilk sesi hangi harf?', 'Sesli harfler: A, E, İ, O, U, Ö, Ü.', 'Yeni harfler: K, M, T.', 'B, S, D.', 'Türkçe harfler: Ç, Ş, G…', 'Ters oyun: harf verildi, o harfle başlayan resmi bul!', 'Hepsi karışık.', 'Hızlı ol!']), logo: lg('<rect x="3" y="5" width="34" height="30" rx="6" fill="#fff" stroke="#35b878" stroke-width="2"/><text x="13" y="28" font-size="18" font-weight="800" fill="#35b878" text-anchor="middle">A</text><text x="28" y="27" font-size="13" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">🐝</text>', 'İlk Harf') }),
+      alisveris: ATTN_DEF('alisveris', ALIS_LEVELS, { sections: sec8(['Param Yeter mi?', 'İki Şey', 'Para Üstü', 'Tam Paraya', 'Karışık', 'On Lira', 'Büyük Para Üstü', 'Usta Alışverişçi']), tips: T8(['Yeşil bayrağa bas. Her bozuk para 1 lira. Cebindeki para hangisine yeter?', 'İki şeyin toplam fiyatını bul.', 'Para üstü: verdiğin paradan fiyatı çıkar.', 'Tam parana iki şey seç.', 'Hepsi karışık.', 'Cebinde 10 liraya kadar para var.', '10 liradan para üstü.', 'Usta müşteri, süre de var!']), logo: lg('<path d="M6 12 H34 L31 32 H9Z" fill="#f3952a"/><path d="M12 12 Q20 2 28 12" stroke="#b8620f" stroke-width="2.5" fill="none"/><circle cx="20" cy="22" r="5" fill="#f6c512" stroke="#c99300"/>', 'Akıllı Alışveriş') })
+    });
+  }
+
   window.gridGame = {
     phrases: gridPhrases,
     show(key) { setGame(key); renderLevels(); renderScript(); },
@@ -6812,11 +7329,32 @@ tr.okp-bekle td { background: #fff8e8; }
       icon: `<path d='M8 108 H112' stroke='#c9b28a' stroke-width='4'/><path d='M14 104 L20 64 H40 L46 104Z' fill='#e8504a'/><path d='M74 104 L80 64 H100 L106 104Z' fill='#35b878'/><path d='M44 60 L50 20 H70 L76 60Z' fill='#3a8de6'/><path d='M44 104 L50 64 H70 L76 104Z' fill='#f6c512'/>` }
     ,{ name: "Ortaya Al", skill: 'Yön, renk, dikkat', c: C.o, href: '#ortaya', key: 'ortaya',
       icon: `<rect x='6' y='70' width='24' height='14' rx='3' fill='#e8504a'/><rect x='6' y='90' width='24' height='14' rx='3' fill='#f6c512'/><rect x='90' y='70' width='24' height='14' rx='3' fill='#3a8de6'/><rect x='90' y='90' width='24' height='14' rx='3' fill='#35b878'/><path d='M18 62 C18 30 36 22 54 24' stroke='#e8504a' stroke-width='8' fill='none' stroke-linecap='round'/><path d='M50 12 L66 24 L50 36Z' fill='#e8504a'/>` }
+
+    ,{ name: "İki Resim Bir Fark", skill: 'Görsel karşılaştırma', c: C.b, href: '#ikiresim', key: 'ikiresim',
+      icon: `<rect x='6' y='20' width='50' height='80' rx='8' fill='#f1fae8' stroke='#9ccc7c' stroke-width='3'/><rect x='64' y='20' width='50' height='80' rx='8' fill='#eef6ff' stroke='#8fbbe8' stroke-width='3'/><text x='31' y='58' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🌳</text><text x='31' y='90' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐶</text><text x='89' y='58' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🌳</text><text x='89' y='90' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐱</text><circle cx='89' cy='83' r='17' fill='none' stroke='#35b878' stroke-width='4'/>` }
+    ,{ name: "Gizli Nesneler", skill: 'Görsel tarama', c: C.y, href: '#gizli', key: 'gizli',
+      icon: `<text x='30' y='46' font-size='24' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🍎</text><text x='80' y='40' font-size='20' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🌸</text><text x='56' y='76' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐱</text><text x='24' y='96' font-size='20' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>⚽</text><text x='92' y='92' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🚗</text><circle cx='62' cy='62' r='24' fill='none' stroke='#3a8de6' stroke-width='6'/><path d='M80 80 L104 104' stroke='#3a8de6' stroke-width='8' stroke-linecap='round'/>` }
+    ,{ name: "Rota Hafızası", skill: 'Uzamsal bellek', c: C.p, href: '#rota', key: 'rota',
+      icon: `<rect x='10' y='14' width='22' height='22' rx='5' fill='#fff' stroke='#d9c8ef' stroke-width='2'/><rect x='10' y='40' width='22' height='22' rx='5' fill='#fff' stroke='#d9c8ef' stroke-width='2'/><rect x='10' y='66' width='22' height='22' rx='5' fill='#fff' stroke='#d9c8ef' stroke-width='2'/><rect x='10' y='92' width='22' height='22' rx='5' fill='#efe4fb' stroke='#d9c8ef' stroke-width='2'/><rect x='36' y='14' width='22' height='22' rx='5' fill='#fff' stroke='#d9c8ef' stroke-width='2'/><rect x='36' y='40' width='22' height='22' rx='5' fill='#fff' stroke='#d9c8ef' stroke-width='2'/><rect x='36' y='66' width='22' height='22' rx='5' fill='#efe4fb' stroke='#d9c8ef' stroke-width='2'/><rect x='36' y='92' width='22' height='22' rx='5' fill='#efe4fb' stroke='#d9c8ef' stroke-width='2'/><rect x='62' y='14' width='22' height='22' rx='5' fill='#fff' stroke='#d9c8ef' stroke-width='2'/><rect x='62' y='40' width='22' height='22' rx='5' fill='#efe4fb' stroke='#d9c8ef' stroke-width='2'/><rect x='62' y='66' width='22' height='22' rx='5' fill='#efe4fb' stroke='#d9c8ef' stroke-width='2'/><rect x='62' y='92' width='22' height='22' rx='5' fill='#fff' stroke='#d9c8ef' stroke-width='2'/><rect x='88' y='14' width='22' height='22' rx='5' fill='#fff' stroke='#d9c8ef' stroke-width='2'/><rect x='88' y='40' width='22' height='22' rx='5' fill='#efe4fb' stroke='#d9c8ef' stroke-width='2'/><rect x='88' y='66' width='22' height='22' rx='5' fill='#fff' stroke='#d9c8ef' stroke-width='2'/><rect x='88' y='92' width='22' height='22' rx='5' fill='#fff' stroke='#d9c8ef' stroke-width='2'/><circle cx='99' cy='51' r='10' fill='#ffd25a'/><circle cx='101' cy='51' r='4' fill='#22304a'/>` }
+    ,{ name: "Işık Deseni", skill: 'Görsel bellek', c: C.y, href: '#isik', key: 'isik',
+      icon: `<circle cx='26' cy='26' r='12' fill='#ffe36e' stroke='#c99300' stroke-width='3'/><circle cx='26' cy='60' r='12' fill='#dfe6f0' stroke='#c9d5e8' stroke-width='3'/><circle cx='26' cy='94' r='12' fill='#dfe6f0' stroke='#c9d5e8' stroke-width='3'/><circle cx='60' cy='26' r='12' fill='#dfe6f0' stroke='#c9d5e8' stroke-width='3'/><circle cx='60' cy='60' r='12' fill='#ffe36e' stroke='#c99300' stroke-width='3'/><circle cx='60' cy='94' r='12' fill='#dfe6f0' stroke='#c9d5e8' stroke-width='3'/><circle cx='94' cy='26' r='12' fill='#dfe6f0' stroke='#c9d5e8' stroke-width='3'/><circle cx='94' cy='60' r='12' fill='#dfe6f0' stroke='#c9d5e8' stroke-width='3'/><circle cx='94' cy='94' r='12' fill='#ffe36e' stroke='#c99300' stroke-width='3'/>` }
+    ,{ name: "Katla-Aç", skill: 'Simetri, uzamsal', c: C.o, href: '#katla', key: 'katla',
+      icon: `<path d='M10 16 H60 V104 H10Z' fill='#fffdf6' stroke='#c9b28a' stroke-width='3'/><path d='M60 16 H110 V104 H60Z' fill='#f3e9d2' stroke='#c9b28a' stroke-width='3'/><path d='M60 10 V110' stroke='#a066dc' stroke-width='4' stroke-dasharray='8 6'/><circle cx='36' cy='46' r='8' fill='#55657e'/><circle cx='84' cy='46' r='8' fill='#55657e'/><rect x='28' y='72' width='14' height='14' fill='#55657e'/><rect x='78' y='72' width='14' height='14' fill='#55657e'/>` }
+    ,{ name: "Üstten Görünüş", skill: 'Perspektif', c: C.g, href: '#ustten', key: 'ustten',
+      icon: `<path d='M30 60 L60 46 L90 60 L60 74Z' fill='#f6c512'/><path d='M30 60 L60 74 V104 L30 90Z' fill='#c99300'/><path d='M90 60 L60 74 V104 L90 90Z' fill='#e3b40f'/><text x='60' y='34' font-size='26' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐦</text>` }
+    ,{ name: "Ters Kural", skill: 'Dürtü kontrolü', c: C.r, href: '#ters', key: 'ters',
+      icon: `<text x='34' y='72' font-size='40' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>☀️</text><text x='88' y='72' font-size='40' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🌙</text><path d='M34 92 Q60 112 88 92' stroke='#e8504a' stroke-width='5' fill='none'/><path d='M80 86 L90 92 L80 100' stroke='#e8504a' stroke-width='5' fill='none'/>` }
+    ,{ name: "Zıtlık Avı", skill: 'Kavram, zıt anlam', c: C.g, href: '#zit', key: 'zit',
+      icon: `<text x='38' y='78' font-size='48' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐘</text><text x='92' y='82' font-size='26' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐭</text><path d='M64 40 L72 30 M64 40 L72 50 M64 40 H86' stroke='#55657e' stroke-width='4' fill='none'/>` }
+    ,{ name: "İlk Harf", skill: 'Ses, harf', c: C.b, href: '#ilkharf', key: 'ilkharf',
+      icon: `<rect x='10' y='20' width='100' height='80' rx='14' fill='#fff' stroke='#35b878' stroke-width='4'/><text x='40' y='80' font-size='50' font-weight='800' fill='#35b878' text-anchor='middle' font-family='Baloo 2, sans-serif'>A</text><text x='84' y='78' font-size='36' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐝</text>` }
+    ,{ name: "Akıllı Alışveriş", skill: 'Para, toplama', c: C.o, href: '#alisveris', key: 'alisveris',
+      icon: `<path d='M16 34 H104 L94 96 H26Z' fill='#f3952a'/><path d='M38 34 Q60 4 82 34' stroke='#b8620f' stroke-width='5' fill='none'/><circle cx='40' cy='68' r='9' fill='#f6c512' stroke='#c99300' stroke-width='3'/><circle cx='60' cy='68' r='9' fill='#f6c512' stroke='#c99300' stroke-width='3'/><circle cx='80' cy='68' r='9' fill='#f6c512' stroke='#c99300' stroke-width='3'/>` }
   ];
   const grid = document.getElementById('grid');
   // ---------- Eğitmen paneli ----------
   const $m = id => document.getElementById(id);
-  const NAMES = { okes: "Ok Eşle", asansor: "Renk Asansörü", karo: "Karo Bulmaca", cevir: "Çevir", donen: "Dönen Pullar", yerdeg: "Yer Değiştir", pultakip: "Pulu Takip Et", pulyakala: "Pul Yakala", bardak: "Bardak Kule", ortaya: "Ortaya Al", kart: "Kartların Sırrı", simon: "Sıra Sende", kayip: "Neler Kayboldu?", farkli: "Hangisi Farklı?", hedef: "Renkli Hedef", tangram: "Tangram", sekilav: "Şekil Avcısı", onluk: "10'u Tamamla", sonrenk: "Son Renk", kalem: "Kalemleri Diz", itme: 'Blok İten Robot', tren: 'Yük Treni', cop: 'Çöp Toplayan Robot', parca: 'Parça Birleştirici', pasta: 'Pastacı Robot', ayna: 'Ayna Robot', lamba: 'Lamba Yakıcı', ikimiz: 'İkimiz Birlikte', bahce: 'Bahçıvan Robot', duvar: 'Duvara Kadar Git', kurbaga: 'Kurbağa Nehri', kendi: 'Kendi Bölümünü Yap', dokun: 'Dokununca', trafik: 'Trafik Işığı', sis: 'Sisli Labirent', cit: 'Çit Ören Robot', sayi: 'Sayı Doğrusu', kodyol: 'Renk Kodlu Yol', rderse: 'Robot Derse', kutular: 'Kutular Karıştı', aynisi: 'Aynısını Bul', kackez: 'Kaç Kez?', ftarif: 'Tarif Bloğu', fcit: 'Şekil Bloğu', flamba: 'Desen Bloğu', bcit: 'Çit Böceği', btrafik: 'Işık Böceği', balon: 'Balon Patlat', rutin: 'Sabah Rutini', labirent: 'Labirent', hazine: 'Hazine Haritası', hata: 'Hata Avcısı', dans: 'Robot Dansı', muzik: 'Müzik Kutusu', ressam: 'Robot Ressam', yaris: 'Bayrak Yarışı', renk: 'Renk Yarışı', dedektif: 'Dedektif', postaci: 'Postacı Robot', oruntu: 'Renk Örüntüsü', grupla: 'Grupla', yagmur: 'Yağmur Gelirse' };
+  const NAMES = { ikiresim: "İki Resim Bir Fark", gizli: "Gizli Nesneler", rota: "Rota Hafızası", isik: "Işık Deseni", katla: "Katla-Aç", ustten: "Üstten Görünüş", ters: "Ters Kural", zit: "Zıtlık Avı", ilkharf: "İlk Harf", alisveris: "Akıllı Alışveriş", okes: "Ok Eşle", asansor: "Renk Asansörü", karo: "Karo Bulmaca", cevir: "Çevir", donen: "Dönen Pullar", yerdeg: "Yer Değiştir", pultakip: "Pulu Takip Et", pulyakala: "Pul Yakala", bardak: "Bardak Kule", ortaya: "Ortaya Al", kart: "Kartların Sırrı", simon: "Sıra Sende", kayip: "Neler Kayboldu?", farkli: "Hangisi Farklı?", hedef: "Renkli Hedef", tangram: "Tangram", sekilav: "Şekil Avcısı", onluk: "10'u Tamamla", sonrenk: "Son Renk", kalem: "Kalemleri Diz", itme: 'Blok İten Robot', tren: 'Yük Treni', cop: 'Çöp Toplayan Robot', parca: 'Parça Birleştirici', pasta: 'Pastacı Robot', ayna: 'Ayna Robot', lamba: 'Lamba Yakıcı', ikimiz: 'İkimiz Birlikte', bahce: 'Bahçıvan Robot', duvar: 'Duvara Kadar Git', kurbaga: 'Kurbağa Nehri', kendi: 'Kendi Bölümünü Yap', dokun: 'Dokununca', trafik: 'Trafik Işığı', sis: 'Sisli Labirent', cit: 'Çit Ören Robot', sayi: 'Sayı Doğrusu', kodyol: 'Renk Kodlu Yol', rderse: 'Robot Derse', kutular: 'Kutular Karıştı', aynisi: 'Aynısını Bul', kackez: 'Kaç Kez?', ftarif: 'Tarif Bloğu', fcit: 'Şekil Bloğu', flamba: 'Desen Bloğu', bcit: 'Çit Böceği', btrafik: 'Işık Böceği', balon: 'Balon Patlat', rutin: 'Sabah Rutini', labirent: 'Labirent', hazine: 'Hazine Haritası', hata: 'Hata Avcısı', dans: 'Robot Dansı', muzik: 'Müzik Kutusu', ressam: 'Robot Ressam', yaris: 'Bayrak Yarışı', renk: 'Renk Yarışı', dedektif: 'Dedektif', postaci: 'Postacı Robot', oruntu: 'Renk Örüntüsü', grupla: 'Grupla', yagmur: 'Yağmur Gelirse' };
   const api = k => window.cardGame.keys.includes(k) ? { stats: () => window.cardGame.stats(k), reset: () => window.cardGame.reset(k), progress: () => window.cardGame.progress(k), total: () => window.cardGame.total(k) } : { stats: () => window.gridGame.stats(k), reset: () => window.gridGame.reset(k), progress: () => window.gridGame.progress(k), total: () => window.gridGame.total(k) };
   let answer = 0;
   function openGate() {
@@ -6872,10 +7410,11 @@ tr.okp-bekle td { background: #fff8e8; }
     { id: 'sart', name: 'Şart Blokları', emo: '🚦', c: C.y, games: ['yagmur', 'bahce', 'trafik', 'sis'] },
     { id: 'olay', name: 'Olaylar ve Takım', emo: '👆', c: C.g, games: ['dokun', 'yaris', 'renk', 'ikimiz', 'ayna', 'kurbaga'] },
     { id: 'fonk', name: 'Fonksiyon', emo: '⭐', c: C.r, games: ['ressam', 'ftarif', 'fcit', 'flamba'] },
-    { id: 'sayi', name: 'Sayı ve Uzay', emo: '🔢', c: C.g, games: ['hazine', 'sayi', 'onluk', 'grupla', 'pasta'] },
-    { id: 'dikkat', name: 'Dikkat', emo: '👀', c: C.b, games: ['rderse', 'kutular', 'aynisi', 'kackez', 'farkli', 'hedef'] },
-    { id: 'hafiza', name: 'Hafıza', emo: '🧠', c: C.p, games: ['kart', 'simon', 'kayip'] },
-    { id: 'uzam', name: 'Şekil ve Uzam', emo: '🧩', c: C.o, games: ['tangram', 'sekilav'] },
+    { id: 'sayi', name: 'Sayı ve Uzay', emo: '🔢', c: C.g, games: ['hazine', 'sayi', 'onluk', 'alisveris', 'grupla', 'pasta'] },
+    { id: 'dikkat', name: 'Dikkat', emo: '👀', c: C.b, games: ['rderse', 'kutular', 'aynisi', 'kackez', 'farkli', 'hedef', 'ikiresim', 'gizli', 'ters'] },
+    { id: 'hafiza', name: 'Hafıza', emo: '🧠', c: C.p, games: ['kart', 'simon', 'kayip', 'rota', 'isik'] },
+    { id: 'uzam', name: 'Şekil ve Uzam', emo: '🧩', c: C.o, games: ['tangram', 'sekilav', 'katla', 'ustten'] },
+    { id: 'soz', name: 'Kelime ve Kavram', emo: '🔤', c: C.y, games: ['zit', 'ilkharf'] },
     { id: 'masa', name: 'Masada Dikkat', emo: '🖐️', c: C.g, games: ['sonrenk', 'kalem', 'okes', 'asansor', 'karo', 'cevir', 'donen', 'yerdeg', 'pultakip', 'pulyakala', 'bardak', 'ortaya'] }
   ];
   window.MK_CATS = CATS; window.MK_GAMES = GAMES;
@@ -6908,7 +7447,7 @@ tr.okp-bekle td { background: #fff8e8; }
 
   // ---------- Rapor ----------
   const CAT_OF = {}; CATS.forEach(c => c.games.forEach(k => { CAT_OF[k] = c.id; }));
-  const ATTN = new Set(['rderse', 'kutular', 'aynisi', 'kackez', 'kart', 'simon', 'kayip', 'farkli', 'hedef', 'tangram', 'sekilav', 'onluk', 'sonrenk', 'kalem', 'okes', 'asansor', 'karo', 'cevir', 'donen', 'yerdeg', 'pultakip', 'pulyakala', 'bardak', 'ortaya']);
+  const ATTN = new Set(['rderse', 'kutular', 'aynisi', 'kackez', 'kart', 'simon', 'kayip', 'farkli', 'hedef', 'tangram', 'sekilav', 'onluk', 'sonrenk', 'kalem', 'okes', 'asansor', 'karo', 'cevir', 'donen', 'yerdeg', 'pultakip', 'pulyakala', 'bardak', 'ortaya', 'ikiresim', 'gizli', 'rota', 'isik', 'katla', 'ustten', 'ters', 'zit', 'ilkharf', 'alisveris']);
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
   const bar = (v, c) => `<span class="rbar"><b style="width:${Math.max(0, Math.min(100, Math.round(v * 100)))}%;background:${c || 'var(--c-blue)'}"></b></span>`;
   const pct = v => isFinite(v) ? Math.round(v * 100) + '%' : '–';
@@ -7640,7 +8179,7 @@ tr.okp-bekle td { background: #fff8e8; }
 (() => {
   const menu = document.getElementById('view-menu'), balon = document.getElementById('view-balon'), rutin = document.getElementById('view-rutin');
   function route() {
-    const ROUTES = { okes: 'okes', asansor: 'asansor', karo: 'karo', cevir: 'cevir', donen: 'donen', yerdeg: 'yerdeg', pultakip: 'pultakip', pulyakala: 'pulyakala', bardak: 'bardak', ortaya: 'ortaya', kart: 'kart', simon: 'simon', kayip: 'kayip', farkli: 'farkli', hedef: 'hedef', tangram: 'tangram', sekilav: 'sekilav', onluk: 'onluk', sonrenk: 'sonrenk', kalem: 'kalem', itme: 'itme', tren: 'tren', cop: 'cop', parca: 'parca', pasta: 'pasta', ayna: 'ayna', lamba: 'lamba', ikimiz: 'ikimiz', bahce: 'bahce', duvar: 'duvar', kurbaga: 'kurbaga', kendi: 'kendi', dokun: 'dokun', trafik: 'trafik', sis: 'sis', cit: 'cit', sayi: 'sayi', kodyol: 'kodyol', rderse: 'rderse', kutular: 'kutular', aynisi: 'aynisi', kackez: 'kackez', ftarif: 'ftarif', fcit: 'fcit', flamba: 'flamba', bcit: 'bcit', btrafik: 'btrafik', 'balon-patlat': 'balon', 'labirent': 'labirent', 'hazine': 'hazine', 'hata': 'hata', 'dans': 'dans', 'muzik': 'muzik', 'ressam': 'ressam', 'yaris': 'yaris', 'renk': 'renk', 'dedektif': 'dedektif', 'postaci': 'postaci' };
+    const ROUTES = { ikiresim: 'ikiresim', gizli: 'gizli', rota: 'rota', isik: 'isik', katla: 'katla', ustten: 'ustten', ters: 'ters', zit: 'zit', ilkharf: 'ilkharf', alisveris: 'alisveris', okes: 'okes', asansor: 'asansor', karo: 'karo', cevir: 'cevir', donen: 'donen', yerdeg: 'yerdeg', pultakip: 'pultakip', pulyakala: 'pulyakala', bardak: 'bardak', ortaya: 'ortaya', kart: 'kart', simon: 'simon', kayip: 'kayip', farkli: 'farkli', hedef: 'hedef', tangram: 'tangram', sekilav: 'sekilav', onluk: 'onluk', sonrenk: 'sonrenk', kalem: 'kalem', itme: 'itme', tren: 'tren', cop: 'cop', parca: 'parca', pasta: 'pasta', ayna: 'ayna', lamba: 'lamba', ikimiz: 'ikimiz', bahce: 'bahce', duvar: 'duvar', kurbaga: 'kurbaga', kendi: 'kendi', dokun: 'dokun', trafik: 'trafik', sis: 'sis', cit: 'cit', sayi: 'sayi', kodyol: 'kodyol', rderse: 'rderse', kutular: 'kutular', aynisi: 'aynisi', kackez: 'kackez', ftarif: 'ftarif', fcit: 'fcit', flamba: 'flamba', bcit: 'bcit', btrafik: 'btrafik', 'balon-patlat': 'balon', 'labirent': 'labirent', 'hazine': 'hazine', 'hata': 'hata', 'dans': 'dans', 'muzik': 'muzik', 'ressam': 'ressam', 'yaris': 'yaris', 'renk': 'renk', 'dedektif': 'dedektif', 'postaci': 'postaci' };
     const CARDS = { 'sabah': 'rutin', 'oruntu': 'oruntu', 'grupla': 'grupla', 'yagmur': 'yagmur' };
     const h = location.hash.slice(1), game = ROUTES[h], card = CARDS[h];
     window.mkForget && window.mkForget();

@@ -10,7 +10,7 @@ Tablette en iyi yatay tutularak çalışır. Kurulum gerekmez; bağlantıyı tar
 
 ## Oyunlar
 
-42 oyun, 9 kategoride. Oyunların çoğunda 40 bölüm var.
+72 oyun, 13 kategoride. Ekran oyunlarının çoğunda 40 bölüm var; Masada Dikkat oyunlarında 4-8 seviye.
 
 | Kategori | Oyunlar |
 |---|---|
@@ -21,8 +21,14 @@ Tablette en iyi yatay tutularak çalışır. Kurulum gerekmez; bağlantıyı tar
 | 🚦 Şart Blokları | Yağmur Gelirse, Bahçıvan Robot, Trafik Işığı, Sisli Labirent |
 | 👆 Olaylar ve Takım | Dokununca, Bayrak Yarışı, Renk Yarışı, İkimiz Birlikte, Ayna Robot, Kurbağa Nehri |
 | ⭐ Fonksiyon | Robot Ressam, Tarif Bloğu, Şekil Bloğu, Desen Bloğu |
-| 🔢 Sayı ve Uzay | Hazine Haritası, Sayı Doğrusu, Grupla, Pastacı Robot |
-| 👀 Dikkat | Robot Derse, Kutular Karıştı, Aynısını Bul, Kaç Kez? |
+| 🔢 Sayı ve Uzay | Hazine Haritası, Sayı Doğrusu, 10'u Tamamla, Akıllı Alışveriş, Grupla, Pastacı Robot |
+| 👀 Dikkat | Robot Derse, Kutular Karıştı, Aynısını Bul, Kaç Kez?, Hangisi Farklı?, Renkli Hedef, İki Resim Bir Fark, Gizli Nesneler, Ters Kural |
+| 🧠 Hafıza | Kartların Sırrı, Sıra Sende, Neler Kayboldu?, Rota Hafızası, Işık Deseni |
+| 🧩 Şekil ve Uzam | Tangram, Şekil Avcısı, Katla-Aç, Üstten Görünüş |
+| 🔤 Kelime ve Kavram | Zıtlık Avı, İlk Harf |
+| 🖐️ Masada Dikkat | Son Renk, Kalemleri Diz, Ok Eşle, Renk Asansörü, Karo Bulmaca, Çevir, Dönen Pullar, Yer Değiştir, Pulu Takip Et, Pul Yakala, Bardak Kule, Ortaya Al |
+
+Masada Dikkat oyunlarında ekran kart gösterir, çocuk masadaki gerçek materyalle (karo ve board, pul tablası, kalem, bardak, blok) cevap verir.
 
 ## Okul sistemi
 
