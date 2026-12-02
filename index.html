@@ -1194,6 +1194,39 @@ body.menu-on { background-image: radial-gradient(#d3dff0 1.4px, transparent 1.6p
 .xlight.on-g i.g, .xlight.on-g2 i.r { background: #35b878; box-shadow: 0 0 3cqw #35b878; }
 .xcar { position: absolute; z-index: 20; display: grid; place-items: center; font-size: 16cqw; cursor: pointer; background: #eef2f8; border-radius: 30px; }
 .xcar.xgo { animation: xgo .4s; } @keyframes xgo { 50% { transform: translateX(12%); } }
+/* eğlence: şapkalar + konfeti */
+.hat-btn { display: inline-flex; align-items: center; gap: 4px; border: 3px solid var(--line, #dfe6f0); background: #fff; border-radius: 999px; padding: 3px 12px 3px 6px; font: inherit; font-weight: 800; cursor: pointer; position: relative; }
+.hat-btn span { font-size: 24px; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; } .hat-btn b { color: #c99300; }
+.hatnew { position: absolute; top: -10px; right: -6px; background: #e8504a; color: #fff; font-style: normal; font-size: 11px; border-radius: 999px; padding: 1px 6px; animation: hgot 1s infinite; }
+.hatcard { width: min(620px, 94vw); } .hatst { color: var(--ink-soft, #55657e); }
+.hatlist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 14px; }
+.hatlist button { display: grid; place-items: center; gap: 2px; padding: 10px 4px; border-radius: 16px; border: 3px solid #e3e9f2; background: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.hatlist button span { font-size: 40px; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.hatlist button.on { border-color: var(--c-green, #35b878); background: #e9f8ef; } .hatlist button.lock { opacity: .45; cursor: default; } .hatlist button.lock span { filter: grayscale(1); }
+.hatclose { width: 100%; padding: 10px; border-radius: 14px; border: 0; background: var(--c-blue, #3a8de6); color: #fff; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; }
+.hello svg .mk-hat { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.sprite.robot:not(.xemo-bot)::after { content: var(--mk-hat, ""); position: absolute; left: 50%; top: -14%; transform: translateX(-50%); font-size: 4.4cqw; line-height: 1; pointer-events: none; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.mkc { position: absolute; top: -12px; width: 10px; height: 14px; border-radius: 3px; z-index: 5; pointer-events: none; animation: mkc 2.2s ease-in forwards; }
+@keyframes mkc { to { transform: translate(var(--dx), 105vh) rotate(var(--dr)); opacity: .9; } }
+/* 11. tur kodlama oyunları */
+.stage.ice { --tile-a: #eef8ff; --tile-b: #dff0fc; }
+.xgoal svg, .xport svg, .xsnow svg { width: 100%; height: 100%; } .xgoal, .xport, .xsnow, .xcatpath { position: absolute; z-index: 2; }
+.xcatpath { background: rgba(232,80,74,.08); border-radius: 10px; }
+.sprite.xball { transition: left .5s ease-out, top .5s ease-out; } .sprite.xball .emo { font-size: 6.4cqw; }
+.sprite.xball.xspinb .emo { animation: xspinb .6s linear 2; } @keyframes xspinb { to { transform: rotate(360deg); } }
+.sprite.xball.gol .emo { animation: hgot .6s 2; }
+.sprite.xstar.taken, .sprite.xkeyw.taken, .sprite.xfish.taken, .sprite.xcheese.taken { opacity: 0; transform: scale(1.6); transition: opacity .4s, transform .4s; }
+.xsky { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; opacity: .7; z-index: 1; }
+.xst { font-size: 22px; filter: grayscale(1) opacity(.45); } .xst.got { filter: none; }
+.sprite.robot.xcrash { animation: xspinb .5s 2; }
+.xkey { background: radial-gradient(circle, var(--kc) 0 46%, transparent 48%); border-radius: 50%; font-size: 5.4cqw !important; }
+.sprite.xdoor.open { opacity: .25; } .sprite.xdoor.open .lock { display: none; }
+.xhold { font-size: 22px; padding: 0 4px; border-radius: 10px; border: 3px solid var(--kc); opacity: .35; } .xhold.on { opacity: 1; }
+.sprite.robot.xslide { filter: drop-shadow(-6px 0 4px rgba(143,187,232,.8)); }
+.xport svg .spin { transform-origin: 50px 56px; animation: xspinb 2s linear infinite; }
+.sprite.robot.xwarp { animation: xwarp .5s; } @keyframes xwarp { 0% { opacity: 0; transform: scale(.2) rotate(-180deg); } 100% { opacity: 1; transform: none; } }
+.sprite.xcat { transition: left .45s, top .45s; } .sprite.xcat.face-l .emo { transform: scaleX(-1); }
+.sprite.robot.xemo-bot .emo { font-size: 7.4cqw; }
 /* ---------- Okul: çocuk girişi ---------- */
 body.ok-kilit { overflow: hidden; }
 .okg { position: fixed; inset: 0; z-index: 90; background: linear-gradient(160deg, #e9f3ff, #fff6e3); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
@@ -2408,6 +2441,117 @@ tr.okp-bekle td { background: #fff8e8; }
       fail: (L, S) => ({ ask: 'Kavşakta robot hangi yöne gideceğini bilemedi. Oraya bir kod koy!', end: 'Robot yolun sonuna geldi ama yıldız orada değil.', off: 'Bu kod robotu yolun dışına çevirdi. Robot hangi yöne bakıyor?', loop: 'Robot dönüp duruyor! Kodları değiştir.' })[S.dead] || 'Robot yıldıza ulaşamadı.'
     };
 
+    // ===== 11. tur kodlama oyunları (kurallar; üreteç de aynı kodu kullanır) =====
+    // ---- Robot Futbolcu: O top, G kale, # kaya. Robot topa yürüyünce top o yöne engele kadar kayar; kaleye girince durur.
+    G.futbol = {
+      parse([name, rows, par]) { const L = { name, par, rows, rock: rockSet(rows), balls: [], goals: [], pin: null }; grid(rows, (ch, c, r) => { if (ch === 'R') L.pin = [c, r]; if (ch === 'O') L.balls.push([c, r]); if (ch === 'G') L.goals.push([c, r]); }); L.goalSet = new Set(L.goals.map(k)); return L; },
+      init: L => ({ p: [...L.pin], balls: L.balls.map(b => [...b]), in: L.balls.map(() => 0) }),
+      robots: (L, S) => [S.p],
+      act(L, S, a, t) {
+        const d = D[t]; if (!d) return [{ t: 'no', a: 0 }];
+        const n = add(S.p, d), blocked = q => !inb(...q) || L.rock.has(k(q)) || (L.goalSet.has(k(q)) && false);
+        if (!inb(...n) || L.rock.has(k(n)) || L.goalSet.has(k(n))) return [{ t: 'bump', a: 0, d }];
+        const bi = S.balls.findIndex((b, i) => !S.in[i] && eq(b, n));
+        if (bi < 0) { S.p = n; return [{ t: 'move', a: 0 }]; }
+        let q = n, path = [];
+        for (; ;) { const m = add(q, d); if (!inb(...m) || L.rock.has(k(m)) || eq(m, S.p) || S.balls.some((b, i) => i !== bi && !S.in[i] && eq(b, m))) break; q = m; path.push(m); if (L.goalSet.has(k(m))) break; }
+        if (!path.length) return [{ t: 'bump', a: 0, d }, { t: 'stuck', i: bi }];
+        S.balls[bi] = q; const gol = L.goalSet.has(k(q)); if (gol) S.in[bi] = 1;
+        return [{ t: 'kick', a: 0, d }, { t: 'roll', i: bi, n: path.length, gol }];
+      },
+      done: (L, S) => S.in.every(Boolean),
+      fail: (L, S) => { const n = S.in.filter(x => !x).length; return n > 1 ? `${n} top kaleye girmedi.` : 'Top kaleye girmedi. Topa hangi yönden vurmalısın?'; },
+      key: S => k(S.p) + '|' + S.balls.map(k).join(';')
+    };
+    // ---- Uzay Gemisi: * yıldız, A göktaşı (çarpınca biter), # gezegen (engel)
+    G.uzay = {
+      parse([name, rows, par]) { const L = { name, par, rows, rock: rockSet(rows), stars: [], ast: new Set(), pin: null }; grid(rows, (ch, c, r) => { if (ch === 'R') L.pin = [c, r]; if (ch === '*') L.stars.push([c, r]); if (ch === 'A') L.ast.add(k([c, r])); }); return L; },
+      init: L => ({ p: [...L.pin], got: 0, dead: false }),
+      robots: (L, S) => [S.p],
+      act(L, S, a, t) {
+        const d = D[t]; if (!d) return [{ t: 'no', a: 0 }];
+        const n = add(S.p, d); if (!inb(...n) || L.rock.has(k(n))) return [{ t: 'bump', a: 0, d }];
+        S.p = n; const ev = [{ t: 'move', a: 0 }];
+        if (L.ast.has(k(n))) { S.dead = true; ev.push({ t: 'crash' }); return ev; }
+        const si = L.stars.findIndex((s, i) => eq(s, n) && !(S.got >> i & 1)); if (si > -1) { S.got |= 1 << si; ev.push({ t: 'star', i: si }); }
+        return ev;
+      },
+      done: (L, S) => !S.dead && S.got === (1 << L.stars.length) - 1,
+      dead: S => !!S.dead,
+      fail: (L, S) => S.dead ? 'Göktaşına çarptın! Etrafından dolaş.' : `${L.stars.length - [...Array(L.stars.length).keys()].filter(i => S.got >> i & 1).length} yıldız kaldı.`,
+      key: S => k(S.p) + '|' + S.got
+    };
+    // ---- Kaçış Odası: a/b anahtar (kırmızı/mavi), A/B kapı, E çıkış. Al ile anahtar alınır; anahtarla kapıya yürüyünce kapı açılır.
+    G.kacis = {
+      parse([name, rows, par]) { const L = { name, par, rows, rock: rockSet(rows), keys: [], doors: [], exit: null, pin: null }; grid(rows, (ch, c, r) => { if (ch === 'R') L.pin = [c, r]; if (ch === 'E') L.exit = [c, r]; const ki = 'ab'.indexOf(ch); if (ki > -1) L.keys.push({ p: [c, r], c: ki }); const di = 'AB'.indexOf(ch); if (di > -1) L.doors.push({ p: [c, r], c: di }); }); return L; },
+      init: L => ({ p: [...L.pin], has: 0, open: 0, took: 0 }),
+      robots: (L, S) => [S.p],
+      act(L, S, a, t) {
+        const d = D[t];
+        if (t === 'take') { const ki = L.keys.findIndex((q, i) => eq(q.p, S.p) && !(S.took >> i & 1)); if (ki < 0) return [{ t: 'no', a: 0 }]; S.took |= 1 << ki; S.has |= 1 << L.keys[ki].c; return [{ t: 'key', i: ki }]; }
+        if (!d) return [{ t: 'no', a: 0 }];
+        const n = add(S.p, d); if (!inb(...n) || L.rock.has(k(n))) return [{ t: 'bump', a: 0, d }];
+        const di = L.doors.findIndex((q, i) => eq(q.p, n) && !(S.open >> i & 1));
+        if (di > -1) { if (!(S.has >> L.doors[di].c & 1)) return [{ t: 'bump', a: 0, d }, { t: 'locked', i: di }]; S.open |= 1 << di; S.p = n; return [{ t: 'move', a: 0 }, { t: 'open', i: di }]; }
+        S.p = n; return [{ t: 'move', a: 0 }];
+      },
+      done: (L, S) => eq(S.p, L.exit),
+      fail: (L, S) => S.took ? 'Çıkışa ulaşamadın.' : L.keys.length ? 'Kapı kilitli! Önce anahtarın üstüne git ve <b>Al</b>.' : 'Çıkışa ulaşamadın.',
+      key: S => k(S.p) + '|' + S.took + '|' + S.open
+    };
+    // ---- Buz Pateni: penguen kayar; # kaya, s kar (kar üstünde durur), F balık (varınca durur)
+    G.buz = {
+      parse([name, rows, par]) { const L = { name, par, rows, rock: rockSet(rows), snow: new Set(), fish: null, pin: null }; grid(rows, (ch, c, r) => { if (ch === 'R') L.pin = [c, r]; if (ch === 's') L.snow.add(k([c, r])); if (ch === 'F') L.fish = [c, r]; }); return L; },
+      init: L => ({ p: [...L.pin] }),
+      robots: (L, S) => [S.p],
+      act(L, S, a, t) {
+        const d = D[t]; if (!d) return [{ t: 'no', a: 0 }];
+        let q = S.p, n = 0;
+        for (; ;) { const m = add(q, d); if (!inb(...m) || L.rock.has(k(m))) break; q = m; n++; if (L.snow.has(k(m)) || eq(m, L.fish)) break; }
+        if (!n) return [{ t: 'bump', a: 0, d }];
+        S.p = q; return [{ t: 'slide', a: 0, n }];
+      },
+      done: (L, S) => eq(S.p, L.fish),
+      fail: () => 'Penguen balığa ulaşamadı. Nerede duracağını düşün: kaya ve kar onu durdurur.',
+      key: S => k(S.p)
+    };
+    // ---- Işınlanma: 1/2/3 portal çiftleri (aynı rakam), G yıldız. Portala giren eşinden çıkar.
+    G.isin = {
+      parse([name, rows, par]) { const L = { name, par, rows, rock: rockSet(rows), port: {}, goal: null, pin: null }; const tmp = {}; grid(rows, (ch, c, r) => { if (ch === 'R') L.pin = [c, r]; if (ch === 'G') L.goal = [c, r]; if ('123'.includes(ch)) (tmp[ch] = tmp[ch] || []).push([c, r]); }); Object.entries(tmp).forEach(([ch, [a, b]]) => { L.port[k(a)] = { to: b, ch }; L.port[k(b)] = { to: a, ch }; }); return L; },
+      init: L => ({ p: [...L.pin] }),
+      robots: (L, S) => [S.p],
+      act(L, S, a, t) {
+        const d = D[t]; if (!d) return [{ t: 'no', a: 0 }];
+        const n = add(S.p, d); if (!inb(...n) || L.rock.has(k(n))) return [{ t: 'bump', a: 0, d }];
+        const pt = L.port[k(n)];
+        if (pt) { S.p = [...pt.to]; return [{ t: 'move', a: 0, via: n }, { t: 'warp', from: n, to: pt.to, ch: pt.ch }]; }
+        S.p = n; return [{ t: 'move', a: 0 }];
+      },
+      done: (L, S) => eq(S.p, L.goal),
+      fail: () => 'Robot yıldıza ulaşamadı. Portallar seni nereye götürüyor?',
+      key: S => k(S.p)
+    };
+    // ---- Sessiz Fare: C kedi devriyesi (yatay ya da dikey, gidip gelir), P peynir. Kediyle aynı kareye gelmek ya da yer değiştirmek = yakalandın.
+    G.fare = {
+      parse([name, rows, par, cats]) { const L = { name, par, rows, rock: rockSet(rows), cheese: null, pin: null, cats: cats || [] }; grid(rows, (ch, c, r) => { if (ch === 'R') L.pin = [c, r]; if (ch === 'P') L.cheese = [c, r]; }); return L; },
+      catAt(cat, t) { const [path] = [cat.path]; const n = path.length, per = 2 * (n - 1), m = t % per, i = m < n ? m : per - m; return path[i]; },
+      init: L => ({ p: [...L.pin], t: 0, dead: false }),
+      robots: (L, S) => [S.p],
+      act(L, S, a, t) {
+        const d = D[t], ev = [], old = [...S.p];
+        if (t === 'wait') ev.push({ t: 'wait' });
+        else if (!d) return [{ t: 'no', a: 0 }];
+        else { const n = add(S.p, d); if (!inb(...n) || L.rock.has(k(n))) ev.push({ t: 'bump', a: 0, d }); else { S.p = n; ev.push({ t: 'move', a: 0 }); } }
+        const t0 = S.t; S.t++;
+        for (const cat of L.cats) { const c0 = G.fare.catAt(cat, t0), c1 = G.fare.catAt(cat, S.t); if (eq(c1, S.p) || (eq(c0, S.p) && eq(c1, old))) { S.dead = true; ev.push({ t: 'caught' }); break; } }
+        ev.push({ t: 'tick' }); return ev;
+      },
+      done: (L, S) => !S.dead && eq(S.p, L.cheese),
+      dead: S => !!S.dead,
+      fail: (L, S) => S.dead ? 'Kedi seni yakaladı! Kedi geçene kadar <b>Bekle</b>.' : 'Fare peynire ulaşamadı.',
+      key: S => k(S.p) + '|' + S.t
+    };
+
     return { G, D, W, H, MIRROR };
   })();
 
@@ -3495,7 +3639,7 @@ tr.okp-bekle td { background: #fff8e8; }
     $('winStars').innerHTML = [1, 2, 3].map(n => ICON.star(n <= stars)).join('');
     $('winText').textContent = L.detect ? (tapMiss === 0 ? 'İlk tahminde buldun, usta dedektif!' : `Buldun! ${tapMiss + 1}. tahminde çözdün.`) : byFails ? (fails === 0 ? 'İlk denemede düzelttin, usta avcı!' : fails === 1 ? 'Böceği yakaladın!' : `Böceği ${fails + 1}. denemede yakaladın!`) : G.attn ? (stars === 3 ? (used ? 'Çok iyi! Neredeyse hatasız.' : 'Hatasız! Çok dikkatlisin.') : `${used} hata yaptın. Bir daha dener misin?`) : tap ? (tapMiss === 0 ? 'Hepsini ilk denemede buldun!' : `Hepsini buldun! ${tapMiss} kez yanlış kareye dokundun.`) : stars === 3 ? `${used} blokla başardın. Süper kısa kod!` : `${used} blok kullandın. ${L.par} blokla da olur, dener misin?`;
     $('nextBtn').textContent = last ? 'Baştan oyna' : 'Sonraki bölüm';
-    const p = $('prog'); p.classList.remove('go'); void p.offsetWidth; $('win').hidden = false; p.classList.add('go');
+    const p = $('prog'); p.classList.remove('go'); void p.offsetWidth; $('win').hidden = false; p.classList.add('go'); window.mkConfetti && window.mkConfetti($('win'));
     winTimer = setTimeout(goNext, 2700);
   }
   function goNext() { clearTimeout(winTimer); $('win').hidden = true; loadLevel(level === LEVELS.length - 1 ? 0 : level + 1); }
@@ -6852,6 +6996,137 @@ tr.okp-bekle td { background: #fff8e8; }
     });
   }
 
+  // ======================================================================
+  // 11. tur kodlama oyunlarının çizimi (kurallar SIMS.G içinde)
+  // ======================================================================
+  {
+    const EM = (s, cls = '') => `<span class="emo ${cls}">${s}</span>`;
+    const rocks = (st, L, svg = ROCK_SVG) => L.rock.forEach(kk => { const [c, r] = kk.split(',').map(Number); spr(st, svg, c, r, '', 5); });
+    const GOAL_SVG = `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="6" fill="#fff" opacity=".85"/><path d="M8 8 H92 V92 H8Z" fill="none" stroke="#e8504a" stroke-width="7"/><path d="M8 30 H92 M8 52 H92 M8 74 H92 M30 8 V92 M52 8 V92 M74 8 V92" stroke="#c9d5e8" stroke-width="2.5"/></svg>`;
+    const DOOR_SVG = col => `<svg viewBox="0 36 100 112" aria-hidden="true"><ellipse cx="50" cy="139" rx="40" ry="5" fill="rgba(30,50,90,.2)"/><rect x="14" y="50" width="72" height="88" rx="8" fill="${col}" stroke="rgba(0,0,0,.25)" stroke-width="3"/><rect x="24" y="62" width="52" height="30" rx="4" fill="rgba(255,255,255,.25)"/><rect x="24" y="98" width="52" height="30" rx="4" fill="rgba(255,255,255,.25)"/><circle cx="72" cy="96" r="5" fill="#f6c512"/><g class="lock"><rect x="38" y="84" width="24" height="20" rx="4" fill="#55657e"/><path d="M42 84 V78 a8 8 0 0 1 16 0 V84" stroke="#55657e" stroke-width="4" fill="none"/></g></svg>`;
+    const KEY_COL = ['#e8504a', '#3a8de6'];
+    const PORT_COL = { 1: '#a066dc', 2: '#35b878', 3: '#f3952a' };
+    const PORTAL_SVG = n => `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="56" rx="40" ry="30" fill="${PORT_COL[n]}" opacity=".3"/><ellipse cx="50" cy="56" rx="34" ry="24" fill="none" stroke="${PORT_COL[n]}" stroke-width="7"/><ellipse cx="50" cy="56" rx="20" ry="13" fill="none" stroke="${PORT_COL[n]}" stroke-width="4" stroke-dasharray="6 5" class="spin"/><text x="50" y="64" font-size="22" font-weight="800" fill="#fff" text-anchor="middle" font-family="Baloo 2, sans-serif">${n}</text></svg>`;
+    const SNOW_SVG = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 70 Q20 44 40 52 Q52 30 70 46 Q92 44 90 70 Q50 84 10 70Z" fill="#fff" stroke="#cfe0f6" stroke-width="3"/></svg>`;
+
+    SIM_UI.futbol = {
+      build(st, L, S) {
+        rocks(st, L);
+        L.goals.forEach(([c, r]) => tile(st, c, r, 'xgoal', GOAL_SVG));
+        simEls.balls = S.balls.map(([c, r]) => spr(st, EM('⚽'), c, r, 'xball', 5));
+      },
+      fx(ev, L, S) {
+        let dur = 0;
+        ev.forEach(e => {
+          if (e.t === 'roll') { const b = S.balls[e.i], el = simEls.balls[e.i]; el.style.transitionDuration = (.18 * e.n + .2) + 's'; moveTo(el, b[0], b[1], 5); retrigger(el, 'xspinb'); tone(300, .12, 'triangle', .09); dur = 400 + e.n * 180; if (e.gol) setTimeout(() => { burst(b[0], b[1], '#35b878', 'GOL!'); [523, 659, 784, 1047].forEach((f, i) => tone(f, .12, 'triangle', .1, i * .07)); el.classList.add('gol'); }, dur - 150); }
+          if (e.t === 'stuck') retrigger(simEls.balls[e.i], 'wiggle');
+        });
+        return dur ? Math.max(950, dur + 200) : 0;
+      }
+    };
+    SIM_UI.uzay = {
+      build(st, L, S) {
+        rocks(st, L, EM('🪐'));
+        L.ast.forEach(kk => { const [c, r] = kk.split(',').map(Number); spr(st, EM('☄️'), c, r, 'xast', 4); });
+        simEls.stars = L.stars.map(([c, r]) => spr(st, EM('⭐'), c, r, 'xstar', 3));
+        for (let i = 0; i < 14; i++) { const d = document.createElement('i'); d.className = 'xsky'; d.style.left = (i * 37 % 100) + '%'; d.style.top = (i * 53 % 100) + '%'; st.appendChild(d); }
+      },
+      ask(L, S) { return `<span class="ask-lbl">Topla</span>${L.stars.map((s, i) => `<span class="xst${S.got >> i & 1 ? ' got' : ''}">⭐</span>`).join('')}`; },
+      fx(ev, L, S) {
+        ev.forEach(e => {
+          if (e.t === 'star') { simEls.stars[e.i].classList.add('taken'); const p = L.stars[e.i]; burst(p[0], p[1], '#f6c512', ''); tone(990, .1, 'triangle', .08); $('ask').innerHTML = this.ask(L, S); }
+          if (e.t === 'crash') { burst(S.p[0], S.p[1], '#e8504a', 'ÇARP!'); tone(120, .3, 'sawtooth', .06); retrigger(simRobots[0], 'xcrash'); }
+        });
+      }
+    };
+    SIM_UI.kacis = {
+      build(st, L, S) {
+        rocks(st, L, WALL_SVG);
+        simEls.doors = L.doors.map(d => spr(st, DOOR_SVG(KEY_COL[d.c]), ...d.p, 'xdoor', 5));
+        simEls.keys = L.keys.map(q => spr(st, `<span class="emo xkey" style="--kc:${KEY_COL[q.c]}">🔑</span>`, ...q.p, 'xkeyw', 3));
+        simEls.exit = spr(st, EM('🏁'), ...L.exit, 'xexit', 3);
+      },
+      ask(L, S) { return L.keys.length ? `<span class="ask-lbl">Anahtarlar</span>${[0, 1].filter(c => L.keys.some(q => q.c === c)).map(c => `<span class="xhold${S.has >> c & 1 ? ' on' : ''}" style="--kc:${KEY_COL[c]}">🔑</span>`).join('')}` : ''; },
+      fx(ev, L, S) {
+        ev.forEach(e => {
+          if (e.t === 'key') { simEls.keys[e.i].classList.add('taken'); burst(...S.p, KEY_COL[L.keys[e.i].c], 'ANAHTAR!'); tone(880, .1, 'triangle', .09); $('ask').innerHTML = this.ask(L, S); }
+          if (e.t === 'open') { simEls.doors[e.i].classList.add('open'); tone(520, .12, 'triangle', .08); tone(780, .12, 'triangle', .08, .1); }
+          if (e.t === 'locked') { retrigger(simEls.doors[e.i], 'wiggle'); burst(...L.doors[e.i].p, '#e8504a', 'KİLİTLİ'); }
+        });
+      },
+      won(L, S) { burst(...L.exit, '#35b878', 'KURTULDUN!'); }
+    };
+    SIM_UI.buz = {
+      build(st, L, S) {
+        rocks(st, L);
+        L.snow.forEach(kk => { const [c, r] = kk.split(',').map(Number); tile(st, c, r, 'xsnow', SNOW_SVG); });
+        simEls.fish = spr(st, EM('🐟'), ...L.fish, 'xfish', 3);
+      },
+      fx(ev, L, S) {
+        let dur = 0; ev.forEach(e => { if (e.t === 'slide') { simRobots[0].style.transitionDuration = (.16 * e.n + .2) + 's'; dur = 350 + e.n * 170; tone(620, .25, 'sine', .05); retrigger(simRobots[0], 'xslide'); } });
+        if (dur) setTimeout(() => { if (simRobots[0]) simRobots[0].style.transitionDuration = ''; }, dur);
+        return dur ? Math.max(950, dur + 150) : 0;
+      },
+      won(L, S) { simEls.fish.classList.add('taken'); burst(...L.fish, '#3a8de6', 'HAM!'); }
+    };
+    SIM_UI.isin = {
+      build(st, L, S) {
+        rocks(st, L, WALL_SVG);
+        Object.entries(L.port).forEach(([kk, p]) => { const [c, r] = kk.split(',').map(Number); tile(st, c, r, 'xport', PORTAL_SVG(p.ch)); });
+        simEls.goal = spr(st, EM('⭐'), ...L.goal, 'xgoalstar', 3);
+      },
+      fx(ev, L, S) {
+        ev.forEach(e => { if (e.t === 'warp') { burst(...e.from, PORT_COL[e.ch], ''); setTimeout(() => burst(...e.to, PORT_COL[e.ch], 'VIIN!'), 250); retrigger(simRobots[0], 'xwarp'); tone(300, .25, 'sine', .07); tone(900, .2, 'sine', .06, .15); } });
+      },
+      won(L, S) { burst(...L.goal, '#f6c512', 'BRAVO!'); }
+    };
+    SIM_UI.uzay.after = () => { simRobots[0].innerHTML = EM('🚀'); simRobots[0].classList.add('xemo-bot'); };
+    SIM_UI.buz.after = () => { simRobots[0].innerHTML = EM('🐧'); simRobots[0].classList.add('xemo-bot'); };
+    SIM_UI.fare = {
+      build(st, L, S) {
+        rocks(st, L, `<span class="emo">🪑</span>`);
+        L.cats.forEach(cat => cat.path.forEach(([c, r]) => tile(st, c, r, 'xcatpath', '')));
+        simEls.cheese = spr(st, EM('🧀'), ...L.cheese, 'xcheese', 3);
+        simEls.cats = L.cats.map(cat => { const p = SIMS.G.fare.catAt(cat, S.t); return spr(st, EM('🐈'), p[0], p[1], 'xcat', 7); });
+      },
+      fx(ev, L, S) {
+        ev.forEach(e => {
+          if (e.t === 'tick') L.cats.forEach((cat, i) => { const p = SIMS.G.fare.catAt(cat, S.t), el = simEls.cats[i]; const old = +el.dataset.c; el.classList.toggle('face-l', p[0] < old); el.dataset.c = p[0]; moveTo(el, p[0], p[1], 7); });
+          if (e.t === 'caught') { burst(...S.p, '#e8504a', 'YAKALANDIN!'); tone(180, .3, 'sawtooth', .06); }
+          if (e.t === 'wait') tone(392, .1, 'sine', .05);
+        });
+      },
+      won(L, S) { simEls.cheese.classList.add('taken'); burst(...L.cheese, '#f6c512', 'NAM NAM!'); },
+      after() { simRobots[0].innerHTML = EM('🐭'); simRobots[0].classList.add('xemo-bot'); }
+    };
+
+    const lg = (inner, name) => `<svg viewBox="0 0 40 40" aria-hidden="true">${inner}</svg><span>${name}</span>`;
+    const E = (s, x = 20, y = 29, sz = 24) => `<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">${s}</text>`;
+    const LV = {"futbol": [["İlk Gol", ["........", "........", "..R.....", "........", "...O....", "..GG...."], 4], ["Vur Gol Olsun", ["........", "........", ".......G", ".O.....G", "R.......", "........"], 3], ["Kaleye", ["........", "........", ".......G", "..R..O.G", "........", "........"], 3], ["Şut", ["....GG..", "........", "....O...", "......R.", "........", "........"], 4], ["Gooool", ["........", "........", ".....OR.", "........", "........", "....GG.."], 4], ["Topa Yürü", ["...GG...", "........", "....OR..", "........", "........", "........"], 4], ["Koş ve Vur", ["...GG...", "...O....", "........", "........", ".R......", "........"], 5], ["Topa Git", ["...GG...", "........", "........", "........", ".R.O....", "........"], 5], ["Hazırlan", ["........", "........", "...R....", ".....O..", "........", "....GG.."], 4], ["Isınma", ["........", "........", "....R...", "........", "......O.", ".....GG."], 4], ["Kaya Durdurur", ["...GG...", "....O...", "........", ".....#..", ".......R", "..#....."], 5], ["Taşlı Saha", ["..#.....", "G.O.....", "G...#...", "........", "........", "..R....."], 5], ["Engel", ["..GG....", "..O#....", ".....#..", "........", "...R....", "........"], 4], ["Dur Top", ["..#.GG..", "........", "..#.....", "........", ".....O.#", "R......."], 4], ["Kayalık", ["..#.#...", ".....R..", "..O.....", "...#....", "........", "..GG...."], 4], ["Arkasına Geç", [".....##.", "........", "R.......", "....O..G", ".......G", "........"], 4], ["Dolaş", ["........", "........", "G.R.O...", "G.......", "........", "........"], 6], ["Doğru Taraf", ["......#.", ".....O..", "........", "........", "........", "....RGG."], 5], ["Yan Vuruş", ["......#.", "........", ".......G", "....O..G", "......R.", "........"], 5], ["Dönüp Vur", ["....GG..", ".R..O...", "........", "........", "........", "........"], 5], ["Uzun Koşu", [".R.GG...", "........", "....O...", "#.......", "........", "..#....."], 5], ["Saha Boyu", ["........", "G.......", "G...R...", "........", "...O....", ".......#"], 8], ["Koş Koş", ["........", "........", ".....R.G", "....#..G", ".....O..", "........"], 10], ["Uzak Top", ["........", "......#.", "........", "R.......", "....O#..", "..GG...."], 10], ["Maraton", ["....#...", "G.......", "G.R.....", "........", "..O.....", "........"], 8], ["İki Vuruş", ["#......#", "....#...", "........", "........", ".R.O....", ".....GG."], 9], ["Bant", ["........", ".......G", "......#G", "..#.....", ".#....O.", ".R......"], 8], ["Paslaş", ["........", "........", "...O...#", ".#.R....", "........", "..#..GG."], 8], ["Çift Şut", ["..GG...#", "........", "........", "...#.O.R", "........", "......#."], 9], ["Kombine", [".....#..", "....R...", "...O....", "G.....#.", "G.......", "..#....."], 7], ["İki Top", ["..#....R", "........", ".....O..", "......O.", "........", ".....GG."], 7], ["Çifte Gol", ["........", "...O....", "........", "...O....", "R.......", "..GG...."], 11], ["Top Top", ["..GG....", ".O......", "..O....#", "........", "..R.....", "........"], 7], ["İkisini de", ["........", "GO......", "G.......", "........", ".O......", "..R....."], 8], ["Hat-trick Yolu", ["....R...", "...O....", "........", "....O...", "........", "..GG...."], 9], ["Usta Golcü", ["...GG...", ".....OR.", "....O...", ".....#..", ".......#", "........"], 12], ["Final Maçı", ["........", "........", "....RO..", "#O.#....", "........", ".....GG."], 11], ["Kupa", ["...GG...", "....#...", ".O.O....", "R......#", ".....#..", "........"], 10], ["Şampiyon", ["........", "..O.....", "G.......", "G.O..#..", "...R....", "...#...."], 8], ["Yılın Golü", ["........", "........", "..O.....", ".O...R..", ".....#..", "..GG#..."], 9]], "uzay": [["Kalkış", ["........", "......R.", "........", "........", ".....*..", "........"], 4], ["İlk Yıldız", ["........", "........", "..R.....", "........", "...*....", "........"], 4], ["Uzaya", ["........", "........", "........", "R.*.....", "........", "........"], 3], ["Parla", ["........", "........", "...R.*..", "........", "........", "........"], 3], ["Yıldız Avı", ["........", "........", "....R...", "......*.", "........", "........"], 4], ["İki Yıldız", [".....R..", ".....*..", ".......*", "........", "........", ".....A.."], 4], ["Takımyıldız", ["........", "*.....*.", "......R.", "........", "........", "........"], 4], ["Yıldız Yolu", ["........", "....R...", "........", "........", ".....*..", ".....*.."], 4], ["Işık Hızı", ["........", "...*....", "..*.....", "R.......", "........", "........"], 5], ["Gökyüzü", ["*.......", "........", "...*A...", "...R....", "........", "........"], 4], ["Göktaşı", ["........", "...A...A", "........", "........", "A.A.....", ".*..A..R"], 7], ["Dikkat Taş!", ["........", "..R.....", "..A.....", ".AA.A..A", "........", ".*......"], 6], ["Kaçış", [".A......", "...R....", "...A....", "...*A...", "........", "...A.*.."], 6], ["Dolanma", ["...A...A", "........", "........", "........", "........", "*...A.R."], 5], ["Taş Yağmuru", ["...*A..R", "..A.....", ".A.*A...", "....A...", "........", "........"], 7], ["Uzun Yolculuk", ["AA......", ".R...A..", ".*......", ".....*..", ".......*", "........"], 5], ["Galaksi", ["..*....*", "........", "......R.", "........", "..A.....", "A......."], 6], ["Uzak Yıldız", [".R......", ".....A..", ".*......", "........", ".....*.*", "........"], 5], ["Samanyolu", [".....A..", ".....*..", "........", "..*.*...", "....R...", "........"], 8], ["Derin Uzay", [".......*", "..A.....", ".....R..", "........", "........", ".....*.."], 7], ["Gezegenler", ["...#...#", "A.A...*#", "....A...", "........", "..R*....", "........"], 5], ["Halka", [".....AA.", "....*.*.", "R.A.....", "........", "...#....", "..#A#..."], 4], ["Yörünge", [".......*", "..R.A...", ".....*..", "..#A....", "........", "#..A...#"], 6], ["Ay Turu", ["..*A..A.", "..R.....", ".#......", "A.....#.", ".......#", "......*."], 6], ["Gezegen Yolu", ["....#...", "......*A", "...A.*..", "........", "...*.##.", "..R....."], 4], ["Yıldız Tozu", ["........", ".*......", "..R..*..", "......A.", "...*....", "...*A..."], 9], ["Dört Yıldız", ["..A.....", "........", ".*......", "R.A...*.", "*......*", ".....A.A"], 9], ["Yıldız Kümesi", ["......A.", "........", "*A.*....", "...R....", ".*......", "A.*....."], 7], ["Parlak Gece", ["..A.....", ".....*.*", "A.......", ".R...*..", "...*A..A", "........"], 9], ["Işıltı", ["...A....", "..*.....", "........", ".RA*....", "......A.", "...*.*.."], 8], ["Göktaşı Kuşağı", [".AR.*..A", "......AA", "...A.A*.", "A.*....A", "........", "A......."], 10], ["Dar Geçit", ["........", ".*...A..", "A..*A.*A", "...R....", "..A..A..", "..A.A..."], 9], ["Taş Labirent", ["........", ".AA*.AA.", ".*A..A..", "........", "...*....", "RA......"], 9], ["Kuşak", ["A...A..*", "..AA.A.A", ".......*", "A.......", "...R....", "...AA..."], 9], ["Tehlikeli Yol", ["...A..A.", "......*.", "A.......", "A..A....", "A....RA*", "......A."], 7], ["Usta Kaptan", [".AAA*...", "..A.....", ".*...A..", "........", ".......*", ".A..*..R"], 11], ["Son Görev", ["........", "...*A..*", "..*....A", "........", "A....R.*", "A......."], 13], ["Yıldız Filosu", ["......A.", "...*....", ".A.....*", ".....AA.", "..R.*.A.", "....A*.."], 10], ["Eve Dönüş", ["A.A.....", "........", "A....*..", "*....*..", ".*A....A", ".*.A..R."], 10], ["Uzay Kahramanı", ["AAA..A..", "....*...", "...**...", ".R....A*", "A.......", "........"], 8]], "kacis": [["Kapı Kilitli", ["...#....", "...#....", "..RAE...", "..a#....", "...#....", "...#...."], 6], ["Anahtar Burada", ["...#....", "...#....", ".a.AE...", "R..#....", "...#....", "...#...."], 6], ["İlk Kaçış", [".....#..", ".....AE.", "....a#..", "...R.#..", ".....#..", ".....#.."], 7], ["Al ve Aç", [".....#..", ".....#..", ".....#..", "...RaA..", ".....#E.", ".....#.."], 6], ["Dışarı", [".....#..", ".....#E.", "....aA..", "...R.#..", ".....#..", ".....#.."], 7], ["Anahtarı Bul", [".....#..", "....aA..", ".R...#E.", ".....#..", ".....#..", ".....#.."], 8], ["Saklı Anahtar", ["...#....", "...#....", "...A....", "R..#E...", "..a#....", "...#...."], 10], ["Önce Anahtar", ["....#...", "....#...", "....#...", "R..a#...", "....A.E.", "....#..."], 7], ["Ters Yön", ["...#....", "...#....", "..R#....", "...#....", "...A.E..", "..a#...."], 7], ["Geri Dön", ["...#....", "...#.E..", "..aA....", "...#....", "...#....", ".R.#...."], 8], ["Uzun Koridor", [".....#..", ".....#..", ".....#..", ".....#..", "R..a.A.E", ".....#.."], 6], ["Kocaman Oda", [".....#..", ".....#..", ".R...#E.", ".....#..", ".....#..", "...a.A.."], 10], ["Uzak Kapı", ["....#...", "....#...", "....#...", ".R..#...", "..a.A...", "....#E.."], 7], ["Koş Koş", [".....AE.", ".....#..", "aR...#..", ".....#..", ".....#..", ".....#.."], 7], ["Uzun Kaçış", ["....#...", "....#...", "...R#...", "....#...", "....#...", "a...AE.."], 7], ["Mavi Kapı", ["....#...", "....#...", "..a.#...", "....#.E.", "..RbB...", "....#..."], 6], ["Mavi Anahtar", ["....#...", ".a..#...", ".b..B...", "....#...", ".R..#.E.", "....#..."], 8], ["Yanlış Anahtar", [".....#..", "...b.#..", ".....B.E", ".a...#..", "..R..#..", ".....#.."], 8], ["Renk Önemli", [".b.#....", ".R.B.E..", "...#....", ".a.#....", "...#....", "...#...."], 6], ["Mavi Oda", ["....b#..", ".....#..", ".....BE.", "....R#..", ".....#..", ".a...#.."], 8], ["İki Kapı", ["...#.#..", "...#.#..", "...#.#..", ".R.#.B.E", ".a.#.#..", "...Ab#.."], 11], ["Kırmızı Mavi", [".R#..#..", "..#..#..", "..#..#E.", "..A.bB..", ".a#..#..", "..#..#.."], 11], ["İki Anahtar", ["..#..#..", "..#..#..", "..#..#..", ".a#..#..", "..Ab.#E.", ".R#..B.."], 10], ["Sırayla Aç", ["..#..#..", "..#..#..", "..#..BE.", "..Ab.#..", "aR#..#..", "..#..#.."], 8], ["Çift Kilit", ["...#.#..", "R..#bB..", "..aA.#..", "...#.#..", "...#.#E.", "...#.#.."], 13], ["Dolambaç", ["....#.#.", "...a#.#.", "....A...", "....#..#", "..#R#...", ".#..#..E"], 9], ["Taşlı Oda", [".....#E.", "..#..A..", ".R...#..", "..a..##.", ".#...#..", "..#.##.."], 9], ["Engeller", ["..#.#..#", "....#..E", ".#..#...", "....A...", "..R.###.", "...a#..."], 9], ["Labirent Oda", [".....#..", "#..#.##.", ".....#..", ".....A..", "R....#.E", "a#.#.#.."], 8], ["Kıvrık Yol", ["#..#....", "#..#....", ".RaA....", "...##...", "##.#E...", "...#...."], 8], ["Büyük Kaçış", [".R#..#..", "#.#..#..", "#.#..#..", "..#..#..", "a.Ab.#.#", "..#..B.E"], 11], ["İki Oda", ["...#.#..", "...####.", "a..#.#..", ".#.#.#E.", "...AbB..", "R..#.#.."], 12], ["Zindan", [".a#.#.B.", "..A.b.#.", ".R##..#E", "..#..##.", "..#...#.", "..#...#."], 14], ["Kale", ["...#..BE", "..##b.##", "aR.A..#.", "...#..#.", ".#.#..#.", "...#..#."], 10], ["Gizli Geçit", [".##..#..", "..#..#..", "R.#.##.#", "..#b.#..", "..#..#..", "a.A..BE."], 13], ["Usta Kaçışçı", ["..#..#..", "Ra##.#..", "..#..B..", "..A..#..", ".##b.##E", "..##.#.."], 15], ["Son Kapı", ["...#.B..", ".R.#b#..", "#..#.#E.", "..a#.#..", ".#.A.#..", "##.#.#.."], 16], ["Şato", [".a#..##.", "R.A...#.", "..#...BE", "..#b..#.", "#.##..#.", "..#..##."], 13], ["Hazine Odası", ["..##..B.", "..#...#E", ".a#..##.", ".RA.b.#.", "..#.#.#.", "..##..#."], 12], ["Özgürlük", [".##..#..", "#.#b.##.", ".##..B.E", "..A..#..", "aR#..#..", "..#..#.."], 12]], "buz": [["Kay!", ["........", "........", "........", "..#.....", ".....#RF", "........"], 2], ["İlk Kayış", [".....#..", "........", "..R.....", "..#.....", "F..#....", "...#...."], 3], ["Buz Gibi", [".....F..", "#.R.....", "........", "........", "........", "...#...."], 3], ["Vıııın", [".....F.R", "...#....", "........", "........", "..#.....", ".....#.."], 2], ["Pürüzsüz", [".....F..", "#...R...", "........", "...#....", ".....#..", "....#..."], 3], ["İki Kayış", [".....R..", ".......#", "......#.", "....#...", ".......#", "F......."], 3], ["Dönemeç", ["........", "F.....#.", "..R.....", "........", ".#....#.", "........"], 3], ["Köşe", ["........", "......#.", "...R....", "........", "....#...", "#....F.."], 3], ["Kay ve Dön", ["F.......", ".....#..", ".....#R.", "....#...", "........", "........"], 3], ["Buz Pisti", ["...#...#", "F.......", "..#.....", "........", ".......#", "..R....."], 3], ["Kaya Fren", ["R.......", "......F.", "..##...#", "#.......", "...#....", ".......#"], 4], ["Durmak Lazım", ["#.....#.", "...R....", "#.....F.", ".......#", "........", "...#...."], 4], ["Taşa Çarp", ["...R....", ".....#..", "...#.#..", ".......#", ".......#", ".F...#.."], 4], ["Buz Kayası", [".#......", "........", ".F..#...", "..R.....", "...#....", "..#....."], 5], ["Fren Taşı", [".F#.....", "#.......", "#.......", "#.......", ".#......", "..R.#..."], 4], ["Kar Yaması", ["..#.....", "s......#", ".F.....s", "........", "#..#....", ".....R.."], 4], ["Karda Dur", ["..##....", "......R#", ".......#", ".s.F....", "..s.....", "........"], 5], ["Yumuşak Kar", ["........", "..#.....", "#.......", ".F....s.", "...R...#", "......s."], 4], ["Kar Topu", ["....s..F", "....s...", ".....#..", "#...R..#", ".....#.#", "........"], 4], ["Kar Fren", [".....s..", "...#..s.", "...#....", "R.......", "........", "....#.F#"], 5], ["Uzun Pist", ["...R#...", "s.......", "...###..", "#....#..", "..F.....", ".#......"], 6], ["Beş Kayış", ["..#.....", ".#..#...", ".#......", ".s..F...", "...#.#..", "R......."], 6], ["Kıvrım", ["..R#....", ".....#..", "#.......", "...#....", ".s#.....", "...F.#.."], 5], ["Buz Labirenti", ["#..R.#..", "#.......", ".#...#F.", "........", "......s.", ".#......"], 6], ["Kaygan Yol", ["#...R...", "##..#...", "...F....", ".....s..", ".#......", "#..#...."], 6], ["Buz Bulmaca", ["..#..#..", "...F...#", "...#..#.", "#.#.....", "........", "..R#s..."], 8], ["Düşün Taşın", [".....R.s", "....#...", "#....#..", "......#.", "#.##....", ".#F..#.."], 8], ["Doğru Sıra", ["...#....", ".......#", "..R..#..", "#.......", "....##.s", "#...#.F."], 6], ["Akıllı Penguen", ["#.R.#F.#", "........", "......s.", "...##...", "#......#", ".......#"], 6], ["Planla", [".#......", "........", "s....#..", "..#....#", "....#..#", ".R#.F..."], 6], ["Kutup", ["........", ".s.#....", "#.F#..#.", "#.#...#.", "........", "R...s..."], 8], ["Buzul", ["F.##....", "#...#...", ".....#..", "..s.sR..", "...#....", "...#...."], 6], ["Kar Fırtınası", ["...#....", "..#.....", ".#..F...", "...s..##", "s.#...#.", ".R......"], 6], ["Soğuk Yol", ["........", "...s....", "..s#...R", ".#.##...", "...F..##", "..##...."], 6], ["Antarktika", [".#.....#", "F#R#....", "..#..#..", "..#.....", "s.......", "#..s...."], 8], ["Usta Patenci", ["......s.", ".#......", ".#..##..", "...#Fs#.", ".#......", ".R.#...."], 8], ["Son Pist", ["..s.#...", "...#.s#F", "#..#....", "....#...", ".....#..", "#R#....."], 7], ["Altın Paten", ["...#..s.", "..#.#...", "...##...", "......s.", "...###..", "..F#R..."], 7], ["Buz Kraliçesi", ["..#.sF#R", ".#...#.s", "...#....", "........", "..##....", "....#..."], 7], ["Penguen Ustası", [".#...F#.", ".....#.#", "..s.#...", "....#...", "....s.#.", "...#.R.."], 9]], "isin": [["İlk Portal", ["....#...", "....#...", "....#...", "1R..#...", "....#.1G", "....#..."], 3], ["Işınlan", ["....#...", "....#...", ".1.R#...", "....#...", "....#.G.", "....#.1."], 4], ["Vınn", ["..1#....", "..R#....", "...#....", "...#....", "...#....", "...#.G1."], 3], ["Kapıdan Geç", ["....#...", "....#...", "..1.#...", "R...#..G", "....#..1", "....#..."], 4], ["Sihirli Kapı", ["...#....", "1.R#....", "...#....", "...#....", "...#....", "...#G.1."], 3], ["Portal Yolu", ["....#...", "....#..G", "....#...", "....#.1.", ".R..#...", "1...#..."], 6], ["Öteye Geç", ["1...#...", "....#...", "....#...", "R...#...", "....#G..", "....#.1."], 4], ["Kısa Yol", ["...#....", "...#.G..", "...#....", "...#....", "1.R#..1.", "...#...."], 5], ["Uzaktan", ["....#G..", "...R#1..", ".1..#...", "....#...", "....#...", "....#..."], 5], ["Hop!", ["....#...", "...R#...", "..1.#...", "....#...", "....#G..", "....#.1."], 5], ["Yürü ve Işınlan", ["1...#...", "....#...", "....#..1", "..R.#...", "....#..G", "....#..."], 7], ["Uzun Yol", ["R..#....", "...#....", "...#....", "...#....", ".1.#...G", "...#...1"], 5], ["Portala Koş", ["1..#....", "...#....", "..R#..G.", "...#....", "...#1...", "...#...."], 7], ["Gidip Gel", ["....#...", "....#...", ".R..#..1", "....#...", "...1#...", "....#G.."], 7], ["Portal Turu", ["..R#1...", ".1.#....", "...#....", "...#....", "...#....", "...#G..."], 4], ["İki Portal", ["R..#....", "...#....", "2..#12..", "...#....", "1..#G...", "...#...."], 4], ["Mavi Yeşil", ["...#1...", "...#....", ".21#2...", "...#G...", "...#....", "R..#...."], 5], ["Çift Işınlanma", ["...#..G.", "...#....", "21.#...2", ".R.#....", "...#....", "...#...1"], 5], ["Hangisi?", ["...#.2..", "..2#....", "...#.G..", "...#....", "...#....", ".1R#...1"], 4], ["İki Kapı", [".R..#...", "...1#..1", "2...#2..", "....#...", "....#G..", "....#..."], 4], ["Duvarın Ardı", ["..#21#..", "..#..#.1", ".R#..#..", ".2#..#.G", "..#..#..", "..#..#.."], 5], ["Kapalı Oda", ["..#..#..", ".2#2.#.1", "R1#..#..", "..#..#..", "..#..#G.", "..#..#.."], 5], ["Kale", ["..#..#..", "..#..#..", "..#..#.2", "R2#..#1.", "..#1.#..", "..#..#.G"], 4], ["Hapis", ["..#.1#2.", "..#..#..", "2.#..#..", "..#..#..", "..#..#..", "R.#..#G1"], 5], ["Çıkış Yok mu?", [".2#..#..", "..#..#G.", "..#..#..", "..#..#..", "R.#.1#1.", "..#.2#.."], 4], ["Taşlı Evren", ["...#....", "...#.G..", "...#....", "2..#.##.", "1..#.1..", "##R#2..."], 7], ["Engeller", ["...#....", ".#.#.#1.", "#..#....", "2..#....", "1..#..2.", "R..#.#.G"], 5], ["Kayalık", ["2.#.#G..", "....#..#", "..R.#.1.", "1...#.2.", "#...#...", "....##.."], 6], ["Dolaş", ["..2.##G.", "...1#...", ".R..#...", "#...##1.", "....#.2.", "....#.#."], 5], ["Taş Yolu", [".#..#2..", "....#..#", "...R#..1", ".1..#G..", "....##..", "#2..#..."], 5], ["Üç Portal", ["..#..#12", "..#.2#3.", "1.#..#G.", "..#..#..", "..#3.#..", "R.#..#.."], 7], ["Portal Ağı", ["..#13#.G", ".1#..#2.", "..#..#..", "3.#..#..", ".R#..#..", "..#2.#.."], 7], ["Işınlanma Ağı", [".3#..#G.", ".R#..#..", "..#.3#..", "1.#..#..", "2.#..#12", "..#..#.."], 6], ["Zıp Zıp", ["..#1.#..", "3.#..#13", ".R#.2#.2", "..#..#G.", "..#..#..", "..#..#.."], 7], ["Karmaşa", ["..#..#3G", ".3#.2#..", ".1#..#..", "..#..#1.", ".2#..#..", "R.#..#.."], 5], ["Usta Işınlanıcı", ["R.#..#..", "3.#..#.#", ".##.3#12", "..#..#..", "1.#..#..", "2.##.#.G"], 6], ["Son Portal", ["..#.3##G", "..#..#..", ".1#2.#..", ".2#..#..", "..##.#..", ".R#1.##3"], 6], ["Boyut Kapısı", ["..#..#3.", "#1##.#.2", "..#.##..", "..#..#..", "R.#.2#..", "..#13#.G"], 7], ["Galaksi Ağı", [".2#3.#G.", ".R#.1#..", "..##.##.", "..#..#..", ".3#..#1.", "#.#.2#.."], 7], ["Zaman Yolcusu", [".2#1##.1", "..#..#..", ".##..#..", ".R#..#.#", "..#3.#G.", ".3#2.#.."], 8]], "fare": [["Kedi Uyuyor", ["........", ".....R..", "........", "........", "........", ".....P.."], 3, [{"path": [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "t0": 0}]], ["Sessizce", ["........", "........", "........", "........", ".R......", "......P."], 4, [{"path": [[3, 2], [4, 2], [5, 2], [6, 2]], "t0": 0}]], ["Pati Pati", ["........", ".R......", "........", "...P....", "........", "........"], 4, [{"path": [[6, 0], [6, 1], [6, 2], [6, 3]], "t0": 0}]], ["Peynir Kokusu", ["....R...", "........", ".....P..", "........", "........", "........"], 4, [{"path": [[3, 1], [3, 2], [3, 3]], "t0": 0}]], ["Fare Adımı", ["...P....", "........", "........", "........", "........", "...R...."], 3, [{"path": [[4, 0], [5, 0], [6, 0]], "t0": 0}]], ["Bekle!", ["........", ".....P..", "........", "...R....", "........", "........"], 5, [{"path": [[2, 2], [3, 2], [4, 2], [5, 2], [6, 2]], "t0": 0}]], ["Kedi Geçsin", ["...R....", "........", "........", "........", "...P....", "........"], 4, [{"path": [[2, 1], [3, 1], [4, 1]], "t0": 0}]], ["Sabırlı Fare", ["........", "....P...", "........", "........", "....R...", "........"], 4, [{"path": [[2, 2], [3, 2], [4, 2], [5, 2]], "t0": 0}]], ["Dur Bekle", ["........", "........", "......R.", "...P....", "........", "........"], 5, [{"path": [[5, 1], [5, 2], [5, 3], [5, 4], [5, 5]], "t0": 0}]], ["Doğru An", ["......P.", "........", "........", "........", "....R...", "........"], 6, [{"path": [[3, 3], [4, 3], [5, 3], [6, 3], [7, 3]], "t0": 0}]], ["Uzun Koridor", [".......R", "........", "........", "........", "......P.", "........"], 5, [{"path": [[4, 3], [5, 3], [6, 3], [7, 3]], "t0": 0}]], ["Kedi Yolu", ["........", "........", "........", "P.......", ".....R..", "........"], 6, [{"path": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4]], "t0": 0}]], ["Gece Turu", ["........", "........", "........", "........", "..P....R", "........"], 4, [{"path": [[6, 3], [6, 4], [6, 5]], "t0": 0}]], ["Mutfak", ["........", "........", "........", ".......R", "...P....", "........"], 5, [{"path": [[5, 1], [5, 2], [5, 3], [5, 4]], "t0": 0}]], ["Kiler", ["........", "..P.....", "........", "........", "........", ".R......"], 5, [{"path": [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4]], "t0": 0}]], ["İki Kedi", ["........", "........", ".....P..", "........", "........", "...R...."], 5, [{"path": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], "t0": 0}, {"path": [[1, 3], [1, 4], [1, 5]], "t0": 0}]], ["Çifte Devriye", ["........", "........", "...P....", "........", "........", "......R."], 5, [{"path": [[7, 2], [7, 3], [7, 4], [7, 5]], "t0": 0}, {"path": [[6, 0], [6, 1], [6, 2], [6, 3], [6, 4]], "t0": 0}]], ["Kedi Kedi", ["........", "........", ".P......", "........", ".....R..", "........"], 5, [{"path": [[0, 2], [0, 3], [0, 4], [0, 5]], "t0": 0}, {"path": [[6, 0], [6, 1], [6, 2], [6, 3]], "t0": 0}]], ["Gözcüler", ["........", "........", "........", "........", "......R.", "..P....."], 4, [{"path": [[0, 2], [0, 3], [0, 4]], "t0": 0}, {"path": [[1, 4], [2, 4], [3, 4], [4, 4]], "t0": 0}]], ["İki Bekçi", ["........", "........", "....R...", "........", "........", ".P......"], 5, [{"path": [[2, 5], [3, 5], [4, 5], [5, 5], [6, 5]], "t0": 0}, {"path": [[3, 3], [4, 3], [5, 3], [6, 3], [7, 3]], "t0": 0}]], ["Bekle ve Koş", ["........", "........", "........", "........", "P....R..", "........"], 5, [{"path": [[4, 0], [4, 1], [4, 2], [4, 3]], "t0": 0}, {"path": [[1, 2], [1, 3], [1, 4], [1, 5]], "t0": 0}]], ["Zamanlama", ["........", "........", "R.......", ".......P", "........", "........"], 5, [{"path": [[5, 1], [5, 2], [5, 3], [5, 4], [5, 5]], "t0": 0}, {"path": [[2, 0], [2, 1], [2, 2]], "t0": 0}]], ["Tik Tak", ["........", "........", ".....R..", "........", "........", "...P...."], 6, [{"path": [[1, 0], [2, 0], [3, 0], [4, 0]], "t0": 0}, {"path": [[4, 1], [4, 2], [4, 3], [4, 4], [4, 5]], "t0": 0}]], ["Fırsat", ["........", "........", "........", ".R.....P", "........", "........"], 4, [{"path": [[4, 0], [4, 1], [4, 2], [4, 3]], "t0": 0}, {"path": [[3, 2], [4, 2], [5, 2], [6, 2], [7, 2]], "t0": 0}]], ["Şimdi!", ["...R....", "........", "........", "........", "........", ".....P.."], 6, [{"path": [[4, 3], [4, 4], [4, 5]], "t0": 0}, {"path": [[2, 3], [3, 3], [4, 3], [5, 3], [6, 3]], "t0": 0}]], ["Dolap Arkası", [".......P", ".......#", "........", "......#.", "R.#.....", "..#....."], 10, [{"path": [[4, 0], [4, 1], [4, 2], [4, 3], [4, 4]], "t0": 0}]], ["Engeller", ["..P.#...", "........", ".#......", ".....#..", ".....#R.", "........"], 8, [{"path": [[6, 0], [6, 1], [6, 2]], "t0": 0}]], ["Saklan", ["P.......", ".#.....#", "..#....R", "........", ".....#..", "........"], 8, [{"path": [[3, 0], [3, 1], [3, 2], [3, 3]], "t0": 0}]], ["Masa Altı", ["........", "........", "....#...", ".#..#...", "P......R", "...#...."], 5, [{"path": [[3, 0], [3, 1], [3, 2], [3, 3], [3, 4]], "t0": 0}]], ["Sandık", ["........", ".##....P", ".......#", "..R.....", "........", "...#...."], 7, [{"path": [[4, 1], [5, 1], [6, 1]], "t0": 0}]], ["Kedi Sarayı", [".......P", "...#....", "R..#....", "#.......", "........", "........"], 8, [{"path": [[6, 0], [6, 1], [6, 2], [6, 3], [6, 4]], "t0": 0}, {"path": [[0, 0], [1, 0], [2, 0], [3, 0]], "t0": 0}]], ["Büyük Ev", ["........", ".#..#.R.", "........", "........", ".....#..", "P......."], 8, [{"path": [[4, 5], [5, 5], [6, 5]], "t0": 0}, {"path": [[5, 0], [5, 1], [5, 2], [5, 3]], "t0": 0}]], ["Halı Altı", ["........", ".R......", "........", "......#.", "...#....", "..#....P"], 6, [{"path": [[4, 4], [5, 4], [6, 4], [7, 4]], "t0": 0}, {"path": [[0, 2], [1, 2], [2, 2], [3, 2]], "t0": 0}]], ["Koltuk", ["#..#..R.", "........", "........", "....#...", "P.......", "........"], 10, [{"path": [[1, 3], [1, 4], [1, 5]], "t0": 0}, {"path": [[3, 1], [3, 2], [3, 3]], "t0": 0}]], ["Kalabalık Ev", ["...#....", "..#.....", "R...#...", ".......P", "........", "........"], 5, [{"path": [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "t0": 0}, {"path": [[0, 4], [1, 4], [2, 4], [3, 4]], "t0": 0}]], ["Usta Fare", ["...P....", "......#.", "...#....", "........", "........", ".R......"], 6, [{"path": [[0, 4], [1, 4], [2, 4], [3, 4], [4, 4]], "t0": 0}, {"path": [[4, 5], [5, 5], [6, 5], [7, 5]], "t0": 0}]], ["Son Peynir", ["........", ".....R..", ".#...#..", "........", "........", "P......."], 6, [{"path": [[3, 5], [4, 5], [5, 5]], "t0": 0}, {"path": [[4, 0], [4, 1], [4, 2]], "t0": 0}]], ["Büyük Kaçış", ["........", "........", "P.......", "#......R", "........", "#......."], 6, [{"path": [[4, 2], [4, 3], [4, 4]], "t0": 0}, {"path": [[5, 1], [5, 2], [5, 3], [5, 4], [5, 5]], "t0": 0}]], ["Peynir Ziyafeti", ["...R....", "........", "..#.....", "..#.....", "........", ".....P.."], 6, [{"path": [[4, 3], [4, 4], [4, 5]], "t0": 0}, {"path": [[2, 1], [3, 1], [4, 1], [5, 1], [6, 1]], "t0": 0}]], ["Fare Kralı", ["........", "#.......", "........", "......R.", "........", "P......#"], 8, [{"path": [[2, 3], [2, 4], [2, 5]], "t0": 0}, {"path": [[2, 1], [3, 1], [4, 1]], "t0": 0}]]]};
+    const secOf = arr => [0, 5, 10, 15, 20, 25, 30, 35].map(i => [i, arr[i][0]]);
+    const T = a => Object.fromEntries(a.map((t, i) => [i * 5, t]));
+    Object.assign(GAME_DEFS, {
+      futbol: { key: 'futbol', storage: 'futbol-v1', mode: 'sim', sim: 'futbol', simLevels: LV.futbol, floor: 'grass', sections: secOf(LV.futbol),
+        tips: T(['Robot topa doğru yürüyünce top o yöne kayar. Topu kaleye gönder!', 'Önce topa yürü, sonra vur.', 'Top kayaya çarpınca durur. Kayayı kullan!', 'Top yanlış yöne gidiyor mu? Topun arkasına geç.', 'Uzun koşu: <b>tekrarla</b> kullan.', 'Bir vuruş yetmez: topa iki kez vur.', 'İki top, iki gol!', 'Usta golcü, final maçı!']),
+        logo: lg(E('⚽', 14, 30, 16) + '<rect x="24" y="8" width="14" height="24" rx="2" fill="none" stroke="#e8504a" stroke-width="3"/>', 'Robot Futbolcu'), blocks: ['flag', ...MOVE, 'repeat'], defaultTip: () => 'Topu kaleye gönder!' },
+      uzay: { key: 'uzay', storage: 'uzay-v1', mode: 'sim', sim: 'uzay', simLevels: LV.uzay, floor: 'night', sections: secOf(LV.uzay),
+        tips: T(['Uzay gemisiyle yıldızı topla!', 'İki yıldız: hepsini topla.', 'Göktaşına çarpma! Etrafından dolaş.', 'Uzun yolculuk: <b>tekrarla</b> işini kolaylaştırır.', 'Gezegenler yolu kapatır, göktaşları tehlikeli!', 'Dört yıldız!', 'Göktaşı kuşağı: dar geçitler.', 'Usta kaptan, son görev!']),
+        logo: lg(E('🚀', 16, 30, 20) + E('⭐', 32, 14, 10), 'Uzay Gemisi'), blocks: ['flag', ...MOVE, 'repeat'], defaultTip: () => 'Bütün yıldızları topla, göktaşına çarpma.' },
+      kacis: { key: 'kacis', storage: 'kacis-v1', mode: 'sim', sim: 'kacis', simLevels: LV.kacis, floor: 'depo', sections: secOf(LV.kacis),
+        tips: T(['Kapı kilitli! Anahtarın üstüne git, mor <b>Al</b> bloğuyla al. Sonra kapıdan geçip 🏁 çıkışa git.', 'Anahtar ters yönde: önce onu al.', 'Uzun koridorlar: <b>tekrarla</b> kullan.', 'Mavi kapı mavi anahtarla açılır. Yanlış anahtar işe yaramaz!', 'İki kapı, iki anahtar.', 'Taşlar arasında dolaş.', 'Büyük kaçış!', 'Usta kaçışçı, şatodan çık!']),
+        logo: lg('<rect x="6" y="6" width="18" height="28" rx="3" fill="#e8504a"/><circle cx="20" cy="21" r="2" fill="#f6c512"/>' + E('🔑', 31, 33, 13), 'Kaçış Odası'), blocks: ['flag', ...MOVE, 'take', 'repeat'], defaultTip: () => 'Anahtarı al, kapıyı aç, çıkışa ulaş.' },
+      buz: { key: 'buz', storage: 'buz-v1', mode: 'sim', sim: 'buz', simLevels: LV.buz, floor: 'ice', sections: secOf(LV.buz),
+        tips: T(['Buz kaygan! Penguen bir yöne gidince kayaya ya da kenara kadar kayar. Balığa ulaş!', 'İki kayış: önce nereye kaymalı?', 'Kayalar fren gibi: penguen kayanın önünde durur.', 'Kar yamasına gelince penguen durur.', 'Uzun pist: adım adım düşün.', 'Bulmaca: hangi sırayla kaymalı?', 'Kutup turu!', 'Usta patenci!']),
+        logo: lg(E('🐧', 14, 30, 20) + '<path d="M24 26 H38" stroke="#8fbbe8" stroke-width="3" stroke-dasharray="3 2"/>' + E('🐟', 33, 20, 10), 'Buz Pateni'), blocks: ['flag', ...MOVE, 'repeat'], defaultTip: () => 'Penguen kayar: kaya, kar ya da balıkta durur.', robot: 'penguen' },
+      isin: { key: 'isin', storage: 'isin-v1', mode: 'sim', sim: 'isin', simLevels: LV.isin, floor: 'mirrorf', sections: secOf(LV.isin),
+        tips: T(['Mor portala giren öbür mor portaldan çıkar! Yıldıza ulaş.', 'Portal kısa yol olabilir.', 'Portala kadar yürü, ışınlan, sonra devam et.', 'İki portal çifti: aynı renk ve sayı birbirine bağlı.', 'Duvarlar arası: tek yol portallar!', 'Taşları dolaş.', 'Üç portal çifti!', 'Usta ışınlanıcı!']),
+        logo: lg('<ellipse cx="12" cy="22" rx="9" ry="12" fill="none" stroke="#a066dc" stroke-width="3.5"/><ellipse cx="29" cy="22" rx="9" ry="12" fill="none" stroke="#a066dc" stroke-width="3.5"/><path d="M14 22 H27" stroke="#a066dc" stroke-width="2" stroke-dasharray="2 2"/>', 'Işınlanma'), blocks: ['flag', ...MOVE, 'repeat'], defaultTip: () => 'Portallarla yıldıza ulaş.' },
+      fare: { key: 'fare', storage: 'fare-v1', mode: 'sim', sim: 'fare', simLevels: LV.fare, floor: 'kitchen', sections: secOf(LV.fare),
+        tips: T(['Kedi devriye geziyor. Ona yakalanmadan peynire git!', 'Kedi yolunu kapatıyor: turuncu <b>Bekle</b> bloğuyla kedi geçene kadar bekle.', 'Uzun koridor: zamanı iyi ayarla.', 'İki kedi!', 'Bekle ve koş: doğru anı yakala.', 'Sandalyelerin arkasından dolaş.', 'Kalabalık ev, iki kedi.', 'Usta fare, son peynir!']),
+        logo: lg(E('🐭', 12, 30, 16) + E('🧀', 31, 30, 13) + E('🐈', 24, 14, 10), 'Sessiz Fare'), blocks: ['flag', ...MOVE, 'wait', 'repeat'], defaultTip: () => 'Kediye yakalanmadan peynire ulaş.' }
+    });
+  }
+
   window.gridGame = {
     phrases: gridPhrases,
     show(key) { setGame(key); renderLevels(); renderScript(); },
@@ -7741,11 +8016,24 @@ tr.okp-bekle td { background: #fff8e8; }
       icon: `<text x='36' y='74' font-size='40' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐘</text><g style='filter:brightness(0)' opacity='.8'><text x='90' y='90' font-size='32' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐘</text></g>` }
     ,{ name: "Dur ve Devam Et", skill: 'Dürtü kontrolü', c: C.r, href: '#durdevam', key: 'durdevam',
       icon: `<rect x='14' y='14' width='30' height='76' rx='10' fill='#2c3850'/><circle cx='29' cy='34' r='10' fill='#e8504a'/><circle cx='29' cy='70' r='10' fill='#35b878'/><text x='84' y='84' font-size='40' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🚗</text>` }
+
+    ,{ name: "Robot Futbolcu", skill: 'Sıralama, ileriyi düşün', c: C.g, href: '#futbol', key: 'futbol',
+      icon: `<rect x='8' y='14' width='104' height='92' rx='10' fill='#7ccf6a'/><path d='M60 14 V106' stroke='#fff' stroke-width='3'/><circle cx='60' cy='60' r='16' fill='none' stroke='#fff' stroke-width='3'/><rect x='92' y='40' width='20' height='40' fill='#fff' stroke='#e8504a' stroke-width='4'/><text x='38' y='72' font-size='30' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>⚽</text>` }
+    ,{ name: "Uzay Gemisi", skill: 'Plan, tekrar', c: C.p, href: '#uzay', key: 'uzay',
+      icon: `<rect x='8' y='8' width='104' height='104' rx='14' fill='#2c3850'/><text x='44' y='78' font-size='40' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🚀</text><text x='90' y='40' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>⭐</text><text x='86' y='96' font-size='20' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>☄️</text>` }
+    ,{ name: "Kaçış Odası", skill: 'Çok adımlı plan', c: C.r, href: '#kacis', key: 'kacis',
+      icon: `<rect x='58' y='20' width='40' height='80' rx='6' fill='#e8504a'/><circle cx='90' cy='62' r='4' fill='#f6c512'/><rect x='70' y='52' width='16' height='14' rx='3' fill='#55657e'/><text x='30' y='70' font-size='34' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🔑</text>` }
+    ,{ name: "Buz Pateni", skill: 'İleriyi düşün', c: C.b, href: '#buz', key: 'buz',
+      icon: `<rect x='8' y='20' width='104' height='80' rx='12' fill='#dff0fc'/><path d='M20 76 H70' stroke='#8fbbe8' stroke-width='5' stroke-dasharray='8 6'/><text x='86' y='82' font-size='36' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐧</text><text x='30' y='52' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐟</text>` }
+    ,{ name: "Işınlanma", skill: 'Kod okuma, plan', c: C.p, href: '#isin', key: 'isin',
+      icon: `<ellipse cx='32' cy='62' rx='22' ry='32' fill='none' stroke='#a066dc' stroke-width='7'/><ellipse cx='88' cy='62' rx='22' ry='32' fill='none' stroke='#a066dc' stroke-width='7'/><path d='M40 62 H80' stroke='#a066dc' stroke-width='4' stroke-dasharray='6 5'/><text x='60' y='40' font-size='20' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>✨</text>` }
+    ,{ name: "Sessiz Fare", skill: 'Zamanlama, bekle', c: C.o, href: '#fare', key: 'fare',
+      icon: `<text x='30' y='92' font-size='30' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐭</text><text x='92' y='92' font-size='28' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🧀</text><text x='62' y='44' font-size='34' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐈</text>` }
   ];
   const grid = document.getElementById('grid');
   // ---------- Eğitmen paneli ----------
   const $m = id => document.getElementById(id);
-  const NAMES = { hareket: "Hareketi Hatırla", kimnerede: "Kim Nerede?", hikaye: "Hikâye Sırası", once: "Önce Hangisi?", kategori: "Kategoriler", yon: "Yönünü Bul", denge: "Dengeyi Kur", paylas: "Paylaştır", golge: "Gölgeyi Bul", durdevam: "Dur ve Devam Et", ikiresim: "İki Resim Bir Fark", gizli: "Gizli Nesneler", rota: "Rota Hafızası", isik: "Işık Deseni", katla: "Katla-Aç", ustten: "Üstten Görünüş", ters: "Ters Kural", zit: "Zıtlık Avı", ilkharf: "İlk Harf", alisveris: "Akıllı Alışveriş", okes: "Ok Eşle", asansor: "Renk Asansörü", karo: "Karo Bulmaca", cevir: "Çevir", donen: "Dönen Pullar", yerdeg: "Yer Değiştir", pultakip: "Pulu Takip Et", pulyakala: "Pul Yakala", bardak: "Bardak Kule", ortaya: "Ortaya Al", kart: "Kartların Sırrı", simon: "Sıra Sende", kayip: "Neler Kayboldu?", farkli: "Hangisi Farklı?", hedef: "Renkli Hedef", tangram: "Tangram", sekilav: "Şekil Avcısı", onluk: "10'u Tamamla", sonrenk: "Son Renk", kalem: "Kalemleri Diz", itme: 'Blok İten Robot', tren: 'Yük Treni', cop: 'Çöp Toplayan Robot', parca: 'Parça Birleştirici', pasta: 'Pastacı Robot', ayna: 'Ayna Robot', lamba: 'Lamba Yakıcı', ikimiz: 'İkimiz Birlikte', bahce: 'Bahçıvan Robot', duvar: 'Duvara Kadar Git', kurbaga: 'Kurbağa Nehri', kendi: 'Kendi Bölümünü Yap', dokun: 'Dokununca', trafik: 'Trafik Işığı', sis: 'Sisli Labirent', cit: 'Çit Ören Robot', sayi: 'Sayı Doğrusu', kodyol: 'Renk Kodlu Yol', rderse: 'Robot Derse', kutular: 'Kutular Karıştı', aynisi: 'Aynısını Bul', kackez: 'Kaç Kez?', ftarif: 'Tarif Bloğu', fcit: 'Şekil Bloğu', flamba: 'Desen Bloğu', bcit: 'Çit Böceği', btrafik: 'Işık Böceği', balon: 'Balon Patlat', rutin: 'Sabah Rutini', labirent: 'Labirent', hazine: 'Hazine Haritası', hata: 'Hata Avcısı', dans: 'Robot Dansı', muzik: 'Müzik Kutusu', ressam: 'Robot Ressam', yaris: 'Bayrak Yarışı', renk: 'Renk Yarışı', dedektif: 'Dedektif', postaci: 'Postacı Robot', oruntu: 'Renk Örüntüsü', grupla: 'Grupla', yagmur: 'Yağmur Gelirse' };
+  const NAMES = { futbol: "Robot Futbolcu", uzay: "Uzay Gemisi", kacis: "Kaçış Odası", buz: "Buz Pateni", isin: "Işınlanma", fare: "Sessiz Fare", hareket: "Hareketi Hatırla", kimnerede: "Kim Nerede?", hikaye: "Hikâye Sırası", once: "Önce Hangisi?", kategori: "Kategoriler", yon: "Yönünü Bul", denge: "Dengeyi Kur", paylas: "Paylaştır", golge: "Gölgeyi Bul", durdevam: "Dur ve Devam Et", ikiresim: "İki Resim Bir Fark", gizli: "Gizli Nesneler", rota: "Rota Hafızası", isik: "Işık Deseni", katla: "Katla-Aç", ustten: "Üstten Görünüş", ters: "Ters Kural", zit: "Zıtlık Avı", ilkharf: "İlk Harf", alisveris: "Akıllı Alışveriş", okes: "Ok Eşle", asansor: "Renk Asansörü", karo: "Karo Bulmaca", cevir: "Çevir", donen: "Dönen Pullar", yerdeg: "Yer Değiştir", pultakip: "Pulu Takip Et", pulyakala: "Pul Yakala", bardak: "Bardak Kule", ortaya: "Ortaya Al", kart: "Kartların Sırrı", simon: "Sıra Sende", kayip: "Neler Kayboldu?", farkli: "Hangisi Farklı?", hedef: "Renkli Hedef", tangram: "Tangram", sekilav: "Şekil Avcısı", onluk: "10'u Tamamla", sonrenk: "Son Renk", kalem: "Kalemleri Diz", itme: 'Blok İten Robot', tren: 'Yük Treni', cop: 'Çöp Toplayan Robot', parca: 'Parça Birleştirici', pasta: 'Pastacı Robot', ayna: 'Ayna Robot', lamba: 'Lamba Yakıcı', ikimiz: 'İkimiz Birlikte', bahce: 'Bahçıvan Robot', duvar: 'Duvara Kadar Git', kurbaga: 'Kurbağa Nehri', kendi: 'Kendi Bölümünü Yap', dokun: 'Dokununca', trafik: 'Trafik Işığı', sis: 'Sisli Labirent', cit: 'Çit Ören Robot', sayi: 'Sayı Doğrusu', kodyol: 'Renk Kodlu Yol', rderse: 'Robot Derse', kutular: 'Kutular Karıştı', aynisi: 'Aynısını Bul', kackez: 'Kaç Kez?', ftarif: 'Tarif Bloğu', fcit: 'Şekil Bloğu', flamba: 'Desen Bloğu', bcit: 'Çit Böceği', btrafik: 'Işık Böceği', balon: 'Balon Patlat', rutin: 'Sabah Rutini', labirent: 'Labirent', hazine: 'Hazine Haritası', hata: 'Hata Avcısı', dans: 'Robot Dansı', muzik: 'Müzik Kutusu', ressam: 'Robot Ressam', yaris: 'Bayrak Yarışı', renk: 'Renk Yarışı', dedektif: 'Dedektif', postaci: 'Postacı Robot', oruntu: 'Renk Örüntüsü', grupla: 'Grupla', yagmur: 'Yağmur Gelirse' };
   const api = k => window.cardGame.keys.includes(k) ? { stats: () => window.cardGame.stats(k), reset: () => window.cardGame.reset(k), progress: () => window.cardGame.progress(k), total: () => window.cardGame.total(k) } : { stats: () => window.gridGame.stats(k), reset: () => window.gridGame.reset(k), progress: () => window.gridGame.progress(k), total: () => window.gridGame.total(k) };
   let answer = 0;
   function openGate() {
@@ -7795,6 +8083,7 @@ tr.okp-bekle td { background: #fff8e8; }
 
   const CATS = [
     { id: 'sira', name: 'Sıralama ve Plan', emo: '👣', c: C.b, games: ['rutin', 'hikaye', 'once', 'labirent', 'itme', 'tren', 'cop', 'parca', 'postaci', 'kendi'] },
+    { id: 'macera', name: 'Kodlama Macerası', emo: '🎮', c: C.r, games: ['futbol', 'uzay', 'kacis', 'buz', 'isin', 'fare'] },
     { id: 'oruntu', name: 'Örüntü', emo: '🌈', c: C.p, games: ['dans', 'oruntu', 'muzik', 'lamba'] },
     { id: 'tekrar', name: 'Tekrar', emo: '🔁', c: C.o, games: ['balon', 'cit', 'duvar', 'tekrar'] },
     { id: 'hata', name: 'Hata Ayıklama', emo: '🐞', c: C.r, games: ['hata', 'dedektif', 'kodyol', 'bcit', 'btrafik'] },
@@ -8570,7 +8859,7 @@ tr.okp-bekle td { background: #fff8e8; }
 (() => {
   const menu = document.getElementById('view-menu'), balon = document.getElementById('view-balon'), rutin = document.getElementById('view-rutin');
   function route() {
-    const ROUTES = { hareket: 'hareket', kimnerede: 'kimnerede', hikaye: 'hikaye', once: 'once', kategori: 'kategori', yon: 'yon', denge: 'denge', paylas: 'paylas', golge: 'golge', durdevam: 'durdevam', ikiresim: 'ikiresim', gizli: 'gizli', rota: 'rota', isik: 'isik', katla: 'katla', ustten: 'ustten', ters: 'ters', zit: 'zit', ilkharf: 'ilkharf', alisveris: 'alisveris', okes: 'okes', asansor: 'asansor', karo: 'karo', cevir: 'cevir', donen: 'donen', yerdeg: 'yerdeg', pultakip: 'pultakip', pulyakala: 'pulyakala', bardak: 'bardak', ortaya: 'ortaya', kart: 'kart', simon: 'simon', kayip: 'kayip', farkli: 'farkli', hedef: 'hedef', tangram: 'tangram', sekilav: 'sekilav', onluk: 'onluk', sonrenk: 'sonrenk', kalem: 'kalem', itme: 'itme', tren: 'tren', cop: 'cop', parca: 'parca', pasta: 'pasta', ayna: 'ayna', lamba: 'lamba', ikimiz: 'ikimiz', bahce: 'bahce', duvar: 'duvar', kurbaga: 'kurbaga', kendi: 'kendi', dokun: 'dokun', trafik: 'trafik', sis: 'sis', cit: 'cit', sayi: 'sayi', kodyol: 'kodyol', rderse: 'rderse', kutular: 'kutular', aynisi: 'aynisi', kackez: 'kackez', ftarif: 'ftarif', fcit: 'fcit', flamba: 'flamba', bcit: 'bcit', btrafik: 'btrafik', 'balon-patlat': 'balon', 'labirent': 'labirent', 'hazine': 'hazine', 'hata': 'hata', 'dans': 'dans', 'muzik': 'muzik', 'ressam': 'ressam', 'yaris': 'yaris', 'renk': 'renk', 'dedektif': 'dedektif', 'postaci': 'postaci' };
+    const ROUTES = { futbol: 'futbol', uzay: 'uzay', kacis: 'kacis', buz: 'buz', isin: 'isin', fare: 'fare', hareket: 'hareket', kimnerede: 'kimnerede', hikaye: 'hikaye', once: 'once', kategori: 'kategori', yon: 'yon', denge: 'denge', paylas: 'paylas', golge: 'golge', durdevam: 'durdevam', ikiresim: 'ikiresim', gizli: 'gizli', rota: 'rota', isik: 'isik', katla: 'katla', ustten: 'ustten', ters: 'ters', zit: 'zit', ilkharf: 'ilkharf', alisveris: 'alisveris', okes: 'okes', asansor: 'asansor', karo: 'karo', cevir: 'cevir', donen: 'donen', yerdeg: 'yerdeg', pultakip: 'pultakip', pulyakala: 'pulyakala', bardak: 'bardak', ortaya: 'ortaya', kart: 'kart', simon: 'simon', kayip: 'kayip', farkli: 'farkli', hedef: 'hedef', tangram: 'tangram', sekilav: 'sekilav', onluk: 'onluk', sonrenk: 'sonrenk', kalem: 'kalem', itme: 'itme', tren: 'tren', cop: 'cop', parca: 'parca', pasta: 'pasta', ayna: 'ayna', lamba: 'lamba', ikimiz: 'ikimiz', bahce: 'bahce', duvar: 'duvar', kurbaga: 'kurbaga', kendi: 'kendi', dokun: 'dokun', trafik: 'trafik', sis: 'sis', cit: 'cit', sayi: 'sayi', kodyol: 'kodyol', rderse: 'rderse', kutular: 'kutular', aynisi: 'aynisi', kackez: 'kackez', ftarif: 'ftarif', fcit: 'fcit', flamba: 'flamba', bcit: 'bcit', btrafik: 'btrafik', 'balon-patlat': 'balon', 'labirent': 'labirent', 'hazine': 'hazine', 'hata': 'hata', 'dans': 'dans', 'muzik': 'muzik', 'ressam': 'ressam', 'yaris': 'yaris', 'renk': 'renk', 'dedektif': 'dedektif', 'postaci': 'postaci' };
     const CARDS = { 'sabah': 'rutin', 'oruntu': 'oruntu', 'grupla': 'grupla', 'yagmur': 'yagmur' };
     const h = location.hash.slice(1), game = ROUTES[h], card = CARDS[h];
     window.mkForget && window.mkForget();
@@ -8585,6 +8874,57 @@ tr.okp-bekle td { background: #fff8e8; }
     const t = document.querySelector('#' + tip + ' > span'); t && t.textContent.trim() && window.mkSay(t.innerHTML);
   }));
   window.addEventListener('hashchange', route); route();
+})();
+</script>
+
+<script>
+// ---------- Eğlence: Yumurta'nın şapkaları (yıldızla açılır) + konfeti ----------
+(() => {
+  const HATS = [['🧢', 'Kep', 10], ['🎀', 'Fiyonk', 30], ['🌼', 'Çiçek', 50], ['🤠', 'Kovboy', 80], ['🎩', 'Silindir', 120], ['⛑️', 'Kask', 160], ['🎓', 'Mezuniyet', 220], ['👑', 'Taç', 300]];
+  const $ = id => document.getElementById(id);
+  const pid = () => { try { return (window.mkData && window.mkData.active && window.mkData.active()) || ''; } catch (e) { return ''; } };
+  const get = k => { try { return localStorage.getItem(k + '-' + pid()); } catch (e) { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k + '-' + pid(), v); } catch (e) {} };
+  function stars() {
+    let n = 0; (window.MK_GAMES || []).forEach(g => { if (!g.key) return; try { const C = window.cardGame, s = C && C.keys && C.keys.includes(g.key) ? C.stats(g.key) : window.gridGame.stats(g.key); n += s.stars || 0; } catch (e) {} }); return n;
+  }
+  function apply() {
+    const h = get('mk-hat') || '';
+    document.documentElement.style.setProperty('--mk-hat', h ? `"${h}"` : '""');
+    const t = document.querySelector('.hello svg .mk-hat'); if (t) t.textContent = h;
+  }
+  const hello = document.querySelector('.hello svg');
+  if (hello) { const t = document.createElementNS('http://www.w3.org/2000/svg', 'text'); t.setAttribute('class', 'mk-hat'); t.setAttribute('x', '50'); t.setAttribute('y', '66'); t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '26'); hello.appendChild(t); }
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'hat-btn'; btn.setAttribute('aria-label', 'Yumurta\'nın şapkaları');
+  const pb = $('profBtn'); pb && pb.parentNode.insertBefore(btn, pb);
+  const box = document.createElement('div'); box.className = 'win hatbox'; box.hidden = true;
+  box.innerHTML = '<div class="win-card hatcard"><h2>Yumurta\'nın Şapkaları</h2><p class="hatst"></p><div class="hatlist"></div><button type="button" class="hatclose">Tamam</button></div>';
+  document.body.appendChild(box);
+  function renderBtn() {
+    const n = stars(), open = HATS.filter(h => n >= h[2]).length, seen = +(get('mk-hat-seen') || 0);
+    btn.innerHTML = `<span>${get('mk-hat') || '🎩'}</span><b>${n}⭐</b>${open > seen ? '<i class="hatnew">Yeni!</i>' : ''}`;
+  }
+  function renderBox() {
+    const n = stars(), cur = get('mk-hat') || '', next = HATS.find(h => n < h[2]);
+    box.querySelector('.hatst').textContent = `${n} yıldızın var.` + (next ? ` ${next[2] - n} yıldız daha toplarsan ${next[1].toLowerCase()} açılır!` : ' Bütün şapkalar açık!');
+    box.querySelector('.hatlist').innerHTML = `<button type="button" data-h="" class="${cur ? '' : 'on'}"><span>🙂</span><b>Şapkasız</b></button>` + HATS.map(([e, nm, need]) => n >= need ? `<button type="button" data-h="${e}" class="${cur === e ? 'on' : ''}"><span>${e}</span><b>${nm}</b></button>` : `<button type="button" class="lock" disabled><span>${e}</span><b>🔒 ${need}⭐</b></button>`).join('');
+    set('mk-hat-seen', HATS.filter(h => n >= h[2]).length);
+  }
+  btn.addEventListener('click', () => { renderBox(); box.hidden = false; renderBtn(); window.mkSay && window.mkSay('Yumurta\'ya bir şapka seç!'); });
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) { if (e.target === box) box.hidden = true; return; }
+    if (b.classList.contains('hatclose')) { box.hidden = true; return; }
+    if (b.dataset.h !== undefined) { set('mk-hat', b.dataset.h); apply(); renderBox(); renderBtn(); }
+  });
+  const oldRender = window.renderMenu;
+  if (oldRender) window.renderMenu = (...a) => { const r = oldRender(...a); try { renderBtn(); apply(); } catch (e) {} return r; };
+  window.addEventListener('mk-profile', () => { apply(); renderBtn(); });
+  apply(); renderBtn();
+  // konfeti
+  window.mkConfetti = el => {
+    if (!el) return; const cols = ['#e8504a', '#f6c512', '#3a8de6', '#35b878', '#a066dc', '#f3952a'];
+    for (let i = 0; i < 40; i++) { const c = document.createElement('i'); c.className = 'mkc'; c.style.left = Math.random() * 100 + '%'; c.style.background = cols[i % cols.length]; c.style.animationDelay = Math.random() * .5 + 's'; c.style.setProperty('--dr', (Math.random() * 720 - 360) + 'deg'); c.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px'); el.appendChild(c); setTimeout(() => c.remove(), 2600); }
+  };
 })();
 </script>
 

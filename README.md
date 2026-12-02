@@ -10,11 +10,12 @@ Tablette en iyi yatay tutularak çalışır. Kurulum gerekmez; bağlantıyı tar
 
 ## Oyunlar
 
-82 oyun, 13 kategoride. Ekran oyunlarının çoğunda 40 bölüm var; Masada Dikkat oyunlarında 4-8 seviye.
+88 oyun, 14 kategoride. Ekran oyunlarının çoğunda 40 bölüm var; Masada Dikkat oyunlarında 4-8 seviye.
 
 | Kategori | Oyunlar |
 |---|---|
 | 👣 Sıralama ve Plan | Sabah Rutini, Hikâye Sırası, Önce Hangisi?, Labirent, Blok İten Robot, Yük Treni, Çöp Toplayan Robot, Parça Birleştirici, Postacı Robot, Kendi Bölümünü Yap |
+| 🎮 Kodlama Macerası | Robot Futbolcu, Uzay Gemisi, Kaçış Odası, Buz Pateni, Işınlanma, Sessiz Fare |
 | 🌈 Örüntü | Robot Dansı, Renk Örüntüsü, Müzik Kutusu, Lamba Yakıcı |
 | 🔁 Tekrar | Balon Patlat, Çit Ören Robot, Duvara Kadar Git |
 | 🐞 Hata Ayıklama | Hata Avcısı, Dedektif, Renk Kodlu Yol, Çit Böceği, Işık Böceği |
@@ -29,6 +30,8 @@ Tablette en iyi yatay tutularak çalışır. Kurulum gerekmez; bağlantıyı tar
 | 🖐️ Masada Dikkat | Son Renk, Kalemleri Diz, Ok Eşle, Renk Asansörü, Karo Bulmaca, Çevir, Dönen Pullar, Yer Değiştir, Pulu Takip Et, Pul Yakala, Bardak Kule, Ortaya Al |
 
 Masada Dikkat oyunlarında ekran kart gösterir, çocuk masadaki gerçek materyalle (karo ve board, pul tablası, kalem, bardak, blok) cevap verir.
+
+Ana menüdeki 🎩 düğmesi: toplanan yıldızlarla Yumurta için şapkalar açılır (10⭐ kep … 300⭐ taç); seçilen şapka menüde ve oyunlarda görünür. Her bölüm sonunda konfeti.
 
 ## Okul sistemi
 
