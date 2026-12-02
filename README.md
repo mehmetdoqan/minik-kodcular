@@ -10,14 +10,14 @@ Tablette en iyi yatay tutularak çalışır. Kurulum gerekmez; bağlantıyı tar
 
 ## Oyunlar
 
-88 oyun, 14 kategoride. Ekran oyunlarının çoğunda 40 bölüm var; Masada Dikkat oyunlarında 4-8 seviye.
+92 oyun, 14 kategoride. Ekran oyunlarının çoğunda 40 bölüm var; Masada Dikkat oyunlarında 4-8 seviye.
 
 | Kategori | Oyunlar |
 |---|---|
 | 👣 Sıralama ve Plan | Sabah Rutini, Hikâye Sırası, Önce Hangisi?, Labirent, Blok İten Robot, Yük Treni, Çöp Toplayan Robot, Parça Birleştirici, Postacı Robot, Kendi Bölümünü Yap |
 | 🎮 Kodlama Macerası | Robot Futbolcu, Uzay Gemisi, Kaçış Odası, Buz Pateni, Işınlanma, Sessiz Fare |
 | 🌈 Örüntü | Robot Dansı, Renk Örüntüsü, Müzik Kutusu, Lamba Yakıcı |
-| 🔁 Tekrar | Balon Patlat, Çit Ören Robot, Duvara Kadar Git |
+| 🔁 Tekrar | Balon Patlat (80 bölüm), Çit Ören Robot (80), Duvara Kadar Git (80), Bal Arısı (80), Engelli Parkur (80), Su Taşıyıcı (80), Yarış Pisti (80) |
 | 🐞 Hata Ayıklama | Hata Avcısı, Dedektif, Renk Kodlu Yol, Çit Böceği, Işık Böceği |
 | 🚦 Şart Blokları | Yağmur Gelirse, Bahçıvan Robot, Trafik Işığı, Sisli Labirent |
 | 👆 Olaylar ve Takım | Dokununca, Bayrak Yarışı, Renk Yarışı, İkimiz Birlikte, Ayna Robot, Kurbağa Nehri |
