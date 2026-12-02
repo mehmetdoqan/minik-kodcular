@@ -1143,7 +1143,7 @@ body.menu-on { background-image: radial-gradient(#d3dff0 1.4px, transparent 1.6p
 .xkt-b.v svg { width: 55%; } .xkt-b.h svg { width: 100%; max-height: 45%; }
 .xkt-c { font-size: 12cqw; font-weight: 800; color: #a066dc; } .xkt-ar { font-size: 5cqw; color: #8a97ab; }
 .xus { position: absolute; z-index: 20; display: grid; place-items: center; } .xus svg { width: 100%; height: 100%; }
-.achoice.xch2 button { display: grid; place-items: center; font-size: 6cqw; padding: .6cqw; gap: .2cqw; line-height: 1.1; }
+.achoice.xch2 button { width: var(--bw, 18%); font-size: var(--bf, 6cqw) !important; display: grid; place-items: center; font-size: 6cqw; padding: .6cqw; gap: .2cqw; line-height: 1.1; }
 .achoice.xch2 button svg { width: 100%; height: 100%; max-height: 100%; }
 .achoice.xch2 button small { display: block; font-size: 2.4cqw; color: #55657e; }
 .xts { position: absolute; z-index: 20; display: grid; place-items: center; font-size: 18cqw; border-radius: 30px; border: 1cqw solid transparent; }
@@ -1162,6 +1162,38 @@ body.menu-on { background-image: radial-gradient(#d3dff0 1.4px, transparent 1.6p
 .xbuy span { display: flex; flex-direction: column; align-items: center; background: #fff; border-radius: 18px; padding: 1cqw 2cqw; border: 3px solid #e3e9f2; font-size: 8cqw; }
 .xbuy small, .xshelf2 small { font-size: 2.6cqw; color: #b8620f; font-weight: 800; } .xbuy .q { color: #a066dc; font-size: 8cqw; }
 .xshelf2 { display: flex; gap: 2cqw; } .xshelf2 span { display: flex; flex-direction: column; align-items: center; font-size: 6.4cqw; background: #fff; border-radius: 14px; padding: .6cqw 1.6cqw; border: 3px solid #e3e9f2; }
+/* 10. tur */
+.xmv b { font-size: 4cqw; color: #2c3850; } .xq { font-size: 14cqw; }
+.xseq { display: flex; gap: .6cqw; font-size: 4.6cqw; flex-wrap: wrap; justify-content: center; }
+.xwin { position: absolute; z-index: 20; background: #ffe7c2; border: .7cqw solid #f3952a; border-radius: 14px; cursor: pointer; display: grid; place-items: center; overflow: hidden; }
+.xwin span { font-size: 8cqw; } .xwin i { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #8fbbe8 0 12%, #7aaee6 12% 24%); transform: scaleY(0); transform-origin: top; transition: transform .35s; z-index: 2; }
+.xwin.shut i { transform: scaleY(1); } .xwin.ok { border-color: #35b878; } .xwin.bad { border-color: #e8504a; }
+.xstrip { position: absolute; z-index: 18; display: flex; gap: 1.6cqw; justify-content: center; align-items: center; }
+.xstrip i { width: 9cqw; height: 9cqw; border-radius: 14px; border: 3px dashed #c9d5e8; display: grid; place-items: center; font-style: normal; font-weight: 800; color: #a4afc0; font-size: 3.6cqw; background: #fff; }
+.xstrip i.f { border: 3px solid #35b878; font-size: 6cqw; }
+.xhc { position: absolute; z-index: 20; background: #fff; border: 4px solid #d9e3f0; border-radius: 18px; display: grid; place-items: center; font-size: 9cqw; cursor: pointer; box-shadow: 0 4px 0 #e3e9f2; transition: opacity .3s; }
+.xhc.used { opacity: .2; pointer-events: none; }
+.xyc { position: absolute; z-index: 19; display: grid; place-items: center; font-size: 13cqw; }
+.xyo { position: absolute; z-index: 20; display: grid; place-items: center; font-size: 8cqw; background: #fff; border: 4px solid #e3e9f2; border-radius: 18px; cursor: pointer; }
+.xyo.right { border-color: #35b878; background: #e9f8ef; } .xyo.wrong { border-color: #e8504a; background: #fdeceb; }
+.xscale { position: absolute; z-index: 20; }
+.xbeam { position: absolute; left: 8%; right: 8%; top: 18%; height: 4%; background: #55657e; border-radius: 6px; display: flex; justify-content: space-between; transition: transform .5s; }
+.xbeam.tilt { transform: rotate(-6deg); }
+.xkef { position: relative; top: 100%; width: 40%; min-height: 26cqw; border-bottom: 1.4cqw solid #c99300; border-radius: 0 0 40% 40%; display: flex; flex-wrap: wrap-reverse; align-content: flex-start; justify-content: center; gap: .4cqw; padding: .6cqw; }
+.xkef .xq { font-size: 8cqw; color: #a066dc; }
+.xpan2 { display: contents; } .xpan2 i { width: 4.6cqw; height: 4.6cqw; border-radius: 6px; border: 2px solid rgba(0,0,0,.2); }
+.xpost { position: absolute; left: 49%; width: 2%; top: 20%; bottom: 2%; background: #55657e; border-radius: 4px; }
+.xshare { position: absolute; z-index: 20; display: flex; flex-direction: column; align-items: center; gap: 2cqw; }
+.xpile { display: flex; flex-wrap: wrap; justify-content: center; gap: .4cqw; font-size: 4.6cqw; max-width: 70cqw; min-height: 6cqw; }
+.xkids { display: flex; gap: 3cqw; } .xkids span { display: flex; flex-direction: column; align-items: center; font-size: 8cqw; background: #fff; border-radius: 18px; padding: .6cqw 1.4cqw; border: 3px solid #e3e9f2; }
+.xkids i { font-style: normal; font-size: 3cqw; min-height: 3.6cqw; max-width: 16cqw; display: flex; flex-wrap: wrap; justify-content: center; }
+.xshadow .xe { filter: brightness(0); opacity: .82; } .xshadow.flip { display: inline-block; transform: scaleX(-1); } .xshadow.blur .xe { filter: brightness(0) blur(2px); }
+.xlight { position: absolute; z-index: 20; background: #2c3850; border-radius: 22px; display: flex; flex-direction: column; justify-content: space-around; align-items: center; padding: 1cqw 0; }
+.xlight i { width: 9cqw; height: 9cqw; border-radius: 50%; background: #55657e; }
+.xlight.on-r i.r, .xlight.on-r2 i.g { background: #e8504a; box-shadow: 0 0 3cqw #e8504a; }
+.xlight.on-g i.g, .xlight.on-g2 i.r { background: #35b878; box-shadow: 0 0 3cqw #35b878; }
+.xcar { position: absolute; z-index: 20; display: grid; place-items: center; font-size: 16cqw; cursor: pointer; background: #eef2f8; border-radius: 30px; }
+.xcar.xgo { animation: xgo .4s; } @keyframes xgo { 50% { transform: translateX(12%); } }
 /* ---------- Okul: çocuk girişi ---------- */
 body.ok-kilit { overflow: hidden; }
 .okg { position: fixed; inset: 0; z-index: 90; background: linear-gradient(160deg, #e9f3ff, #fff6e3); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
@@ -6482,6 +6514,344 @@ tr.okp-bekle td { background: #fff8e8; }
     });
   }
 
+  // ======================================================================
+  // 10. tur (2 Aralık 2026): Hareketi Hatırla, Kim Nerede?, Hikâye Sırası, Önce Hangisi?,
+  // Kategoriler, Yönünü Bul, Dengeyi Kur, Paylaştır, Gölgeyi Bul, Dur ve Devam Et
+  // ======================================================================
+  {
+    const xsh = (R, a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const xpick = (R, a) => a[Math.floor(R() * a.length)];
+    const xEmo = s => `<span class="xe">${s}</span>`;
+    const fast = () => bot() ? .04 : 1;
+    const xsleep = ms => sleep(Math.max(10, ms * fast()));
+    const say = s => { if (!bot() && window.mkSay) mkSay(s); };
+    const good = () => tone(880, .1, 'triangle', .09), bad = () => tone(200, .15, 'square', .05);
+    const center = (word, color) => burst(3.5, 2, color, word);
+    const setQ = (id, t) => { const e = $(id); if (e) e.innerHTML = t; };
+    async function pickOne(st, tok, opts, html, ci, ms, box) {
+      const c = absEl(st, 'achoice xch2', box || pctBox(4, 66, 92, 30)); c.innerHTML = opts.map((o, i) => `<button type="button">${html(o, i)}</button>`).join('');
+      const bs = [...c.querySelectorAll('button')].map((b, i) => [b, i]);
+      const r = await waitTap(bs, ms || 0, ci, tok); if (tok !== runToken) return null;
+      bs[ci][0].classList.add('right');
+      if (r.v === ci) { trial(true, r.rt, 'hit'); good(); } else if (r.v === null) { trial(false, null, 'miss'); tone(260, .15, 'square', .04); } else { bs[r.v][0].classList.add('wrong'); trial(false, r.rt, 'wrong'); bad(); }
+      await xsleep(1200); c.remove(); return r.v === ci;
+    }
+    const top = (st, cls = 'xzt') => { if (!simEls.top) simEls.top = absEl(st, cls, pctBox(14, 3, 72, 58)); return simEls.top; };
+    const ask = (lbl, id) => `<span class="ask-lbl">${lbl}</span><span class="ask-q" id="${id}"></span><span class="adots"></span>`;
+    const lev = (names, fn, base) => mkLevels(names, (g, i) => Object.assign({ seed: base + g * 10 + i, pass: .74 }, fn(g, i)));
+    const NAMES8 = (a) => a; // okunurluk
+
+    // 1) Hareketi Hatırla: hareket dizisini izle, hangi sırayla olduğunu seç
+    const MOVES = [['🦘', 'zıpla'], ['👏', 'alkışla'], ['🙌', 'eller yukarı'], ['🔄', 'dön'], ['🙇', 'eğil'], ['👋', 'el salla'], ['🦶', 'ayak vur'], ['🤸', 'takla']];
+    SIM_UI.hareket = {
+      build(st) { st.classList.add('attn'); simEls.top = null; top(st, 'xzt xmv'); },
+      ask: () => ask('İzle ve hatırla', 'xq41'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage');
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const pool = MOVES.slice(0, P.pool); let seq = []; while (seq.length < P.len) { const m = xpick(R, pool); if (m !== seq[seq.length - 1]) seq.push(m); }
+          setQ('xq41', `${P.len} hareket. İyi izle!`); if (t === 0) say('Robotun hareketlerini izle. İstersen sen de yap!');
+          for (const m of seq) { if (tok !== runToken) return; simEls.top.innerHTML = `${xEmo(m[0])}<b>${m[1]}</b>`; retrigger(simEls.top, 'pop'); tone(520, .08, 'triangle', .07); await xsleep(P.ms); simEls.top.innerHTML = ''; await xsleep(250); }
+          simEls.top.innerHTML = '<b class="xq">❓</b>';
+          const key = s => s.map(m => m[1]).join();
+          const opts = [seq], seen = new Set([key(seq)]); let g = 0;
+          while (opts.length < P.opts && g++ < 80) { const v = [...seq]; const k = R(); if (k < .4 && v.length > 1) { const i = Math.floor(R() * (v.length - 1)); [v[i], v[i + 1]] = [v[i + 1], v[i]]; } else { const i = Math.floor(R() * v.length); v[i] = xpick(R, pool.filter(m => m !== v[i])); } if (!seen.has(key(v))) { seen.add(key(v)); opts.push(v); } }
+          const ord = xsh(R, opts.map((_, i) => i)); setQ('xq41', 'Hangi sırayla oldu?'); say('Hangi sırayla oldu?');
+          if (await pickOne(st, tok, ord.map(i => opts[i]), s => `<span class="xseq">${s.map(m => xEmo(m[0])).join('')}</span>`, ord.indexOf(0), 0, pctBox(3, 63, 94, 34)) === null) return;
+        }
+      }
+    };
+    const HAREKET_LEVELS = lev([
+      ['İki Hareket', 'Zıpla Alkışla', 'İzle Yap', 'Hareket Hareket', 'İkili Dans'], ['Üç Hareket', 'Üçlü Dans', 'Sırayı Tut', 'Hatırla', 'Hop Hop'],
+      ['Yeni Hareketler', 'El Salla', 'Eğil Kalk', 'Beden Dili', 'Hareket Bahçesi'], ['Dört Hareket', 'Uzun Dans', 'Sıra Sıra', 'Dikkatli İzle', 'Dörtlü Dans'],
+      ['Hızlı Hareket', 'Çabuk Dans', 'Hızlı Robot', 'Göz Kırpma', 'Şimşek Dans'], ['Benzer Diziler', 'Yer Değişti', 'Tuzaklı Sıra', 'Neredeyse Aynı', 'Dikkat!'],
+      ['Beş Hareket', 'Uzun Gösteri', 'Büyük Dans', 'Sahne', 'Beşli Dans'], ['Usta Dansçı', 'Altı Hareket', 'Son Gösteri', 'Büyük Final', 'Hareket Ustası']
+    ], (g, i) => ({ trials: 5, len: [2, 3, 3, 4, 4, 4, 5, 6][g], pool: g < 2 ? 4 : 8, ms: [1300, 1200, 1200, 1100, 650, 1000, 1000, 800][g], opts: g < 2 ? 3 : 4 }), 13100);
+
+    // 2) Kim Nerede?: pencerelerdeki hayvanları hatırla
+    const PETS = ['🐶', '🐱', '🐰', '🐻', '🐸', '🐵', '🦊', '🐼', '🐷', '🐮', '🐯', '🐔'];
+    SIM_UI.kimnerede = {
+      build(st, L) { st.classList.add('attn'); const [W, H] = L.P.grid; simEls.win = Array.from({ length: W * H }, (_, i) => absEl(st, 'xwin', pctBox(14 + (i % W) * (72 / W) + 1, 4 + Math.floor(i / W) * (76 / H) + 1, 72 / W - 2, 76 / H - 2), '<i></i><span></span>')); },
+      ask: () => ask('Kim nerede?', 'xq42'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), [W, H] = P.grid;
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const cells = xsh(R, simEls.win.map((_, i) => i)).slice(0, P.n), pets = xsh(R, PETS).slice(0, P.n);
+          simEls.win.forEach(w => { w.classList.remove('shut', 'ok', 'bad'); w.querySelector('span').innerHTML = ''; });
+          cells.forEach((c, k) => { simEls.win[c].querySelector('span').innerHTML = xEmo(pets[k]); });
+          setQ('xq42', 'Kim hangi pencerede? İyi bak!'); if (t === 0) say('Hayvanlar hangi pencerede? İyi bak!');
+          await xsleep(P.show); if (tok !== runToken) return;
+          simEls.win.forEach(w => w.classList.add('shut')); tone(300, .15, 'sine', .05); await xsleep(500);
+          const asks = xsh(R, pets.map((p, k) => k)).slice(0, P.asks);
+          for (const k of asks) {
+            if (tok !== runToken) return;
+            setQ('xq42', `${xEmo(pets[k])} nerede?`); say('Bu hayvan hangi pencerede?');
+            const live = simEls.win.map((w, i) => [w, i]).filter(([w]) => w.classList.contains('shut'));
+            const r = await waitTap(live, 0, cells[k], tok); if (tok !== runToken || r.v === null) return;
+            const ok = r.v === cells[k]; trial(ok, r.rt, ok ? 'hit' : 'wrong'); ok ? good() : bad();
+            simEls.win[cells[k]].classList.remove('shut'); simEls.win[cells[k]].classList.add(ok ? 'ok' : 'bad');
+            if (!ok) { simEls.win[r.v].classList.add('bad'); await xsleep(700); simEls.win[r.v].classList.remove('bad'); }
+            await xsleep(600);
+          }
+          await xsleep(700);
+        }
+      }
+    };
+    const KIM_LEVELS = lev([
+      ['İki Pencere', 'Kedi Nerede?', 'Pencereden Bak', 'Saklambaç', 'İlk Ev'], ['Üç Hayvan', 'Apartman', 'Komşular', 'Kim Kimdi?', 'Üçlü Ev'],
+      ['Dört Hayvan', 'Büyük Ev', 'Kalabalık Ev', 'Dört Komşu', 'Pencere Pencere'], ['Kısa Bakış', 'Çabuk Bak', 'Göz Kırp', 'Hızlı Ev', 'Flaş'],
+      ['Beş Hayvan', 'Altı Pencere', 'Geniş Ev', 'Mahalle', 'Beşli Ev'], ['Hepsi Sorulur', 'Herkes Nerede?', 'Tam Liste', 'Bir Bir', 'Hepsini Bul'],
+      ['Büyük Apartman', 'Dokuz Pencere', 'Altı Hayvan', 'Kocaman Ev', 'Apartman Ustası'], ['Usta Hafıza', 'Yedi Hayvan', 'Kısa ve Çok', 'Son Ev', 'Kim Nerede Ustası']
+    ], (g, i) => ({ trials: 3, grid: g < 2 ? [2, 2] : g < 4 ? [3, 2] : g < 6 ? [3, 2] : [3, 3], n: [2, 3, 4, 3, 5, 4, 6, 7][g], asks: [2, 2, 2, 2, 3, 4, 3, 4][g], show: [3000, 3000, 3200, 1500, 3500, 3200, 3800, 3000][g] - i * 60 }), 13200);
+
+    // 3) Hikâye Sırası: resimleri olay sırasıyla dokun
+    const STORIES = [['🥚', '🐣', '🐥', '🐔'], ['🌱', '🌿', '🌳', '🍎'], ['☁️', '🌧️', '🌈'], ['🐛', '🛌', '🦋'], ['🍞', '🧈', '🥪'], ['🌑', '🌓', '🌕'], ['🌅', '☀️', '🌇', '🌙'], ['🧒', '🧑', '🧓'], ['🥣', '🥄', '😋'], ['🌰', '🌱', '🌻'], ['🎁', '🎀', '🧸'], ['🧱', '🏗️', '🏠'], ['🍋', '🔪', '🥤'], ['🧦', '👟', '🏃'], ['🪥', '😁', '🛏️'], ['🌾', '🍞', '🥪'], ['❄️', '⛄', '💧'], ['🐟', '🎣', '🍽️']];
+    SIM_UI.hikaye = {
+      build(st) { st.classList.add('attn'); simEls.cards = []; simEls.strip = absEl(st, 'xstrip', pctBox(6, 68, 88, 26)); },
+      ask: () => ask('Hikâye sırası', 'xq43'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage');
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const story = xpick(R, STORIES.filter(s => s.length >= P.min && s.length <= P.max)); let ord; do { ord = xsh(R, story.map((_, i) => i)); } while (ord.every((v, i) => v === i));
+          const n = story.length, w = Math.min(20, 88 / n - 3);
+          simEls.cards.forEach(c => c.remove()); simEls.strip.innerHTML = story.map((_, i) => `<i>${i + 1}</i>`).join('');
+          simEls.cards = ord.map((si, k) => { const e = absEl(st, 'xhc', pctBox((100 - n * (w + 3)) / 2 + k * (w + 3), 10, w, w * 4 / 3 * 1.1), xEmo(story[si])); e._si = si; return e; });
+          setQ('xq43', 'Önce olan ilk: sırayla dokun'); if (t === 0) say('Hangisi önce olur? Resimlere sırayla dokun!');
+          let ok = true, rt0 = null;
+          for (let k = 0; k < n; k++) {
+            const live = simEls.cards.filter(c => !c.classList.contains('used'));
+            const r = await waitTap(live.map((c, i) => [c, i]), 0, live.findIndex(c => c._si === k), tok); if (tok !== runToken || r.v === null) return;
+            if (rt0 === null) rt0 = r.rt; const c = live[r.v];
+            if (c._si === k) { c.classList.add('used'); simEls.strip.children[k].innerHTML = xEmo(story[k]); simEls.strip.children[k].classList.add('f'); tone(560 + k * 60, .07, 'triangle', .07); }
+            else { retrigger(c, 'xno'); ok = false; bad(); story.forEach((s, j) => { simEls.strip.children[j].innerHTML = xEmo(s); simEls.strip.children[j].classList.add('f'); }); setTip('Doğru sıra aşağıda.'); break; }
+          }
+          trial(ok, rt0, ok ? 'hit' : 'wrong'); if (ok) { good(); center('SÜPER!', '#35b878'); }
+          await xsleep(1600);
+        }
+      }
+    };
+    const HIKAYE_LEVELS = lev([
+      ['Üç Resim', 'Ne Oldu?', 'Önce Sonra', 'Kısa Hikâye', 'Üçlü Hikâye'], ['Doğada', 'Büyüme', 'Mevsim', 'Gün Boyu', 'Değişim'],
+      ['Dört Resim', 'Uzun Hikâye', 'Yumurtadan', 'Tohumdan', 'Dörtlü Hikâye'], ['Karışık Hikâyeler', 'Mutfakta', 'Evde', 'Hepsi Bir Arada', 'Hikâyeci'],
+      ['Hızlı Hikâye', 'Çabuk Sırala', 'Hızlı Kartlar', 'Tik Tak', 'Hızlı Anlat'], ['Zor Sıra', 'Dikkatli Düşün', 'Ne Önce?', 'Neden Sonra?', 'Mantık'],
+      ['Uzun Hikâyeler', 'Dört Kart', 'Gün Batımı', 'Civciv', 'Elma Ağacı'], ['Usta Hikâyeci', 'Son Hikâye', 'Masal Saati', 'Büyük Final', 'Hikâye Ustası']
+    ], (g, i) => ({ trials: 4, min: g < 2 ? 3 : g === 2 || g === 6 ? 4 : 3, max: g < 2 ? 3 : 4 }), 13300);
+
+    // 4) Önce Hangisi?
+    const PAIRS = [['🥚', '🐔'], ['🌱', '🌳'], ['🌧️', '🌈'], ['🧦', '👟'], ['🛁', '😴'], ['🍳', '🍽️'], ['🌑', '🌕'], ['🐛', '🦋'], ['🌅', '🌙'], ['👶', '🧓'], ['🎈', '💥'], ['🧊', '💧'], ['🌸', '🍎'], ['✉️', '📬'], ['🛒', '🍳'], ['🪥', '🛏️'], ['❄️', '⛄'], ['🍦', '😋'], ['📖', '😴'], ['🧺', '🧺👕']];
+    SIM_UI.once = {
+      build(st) { st.classList.add('attn'); },
+      ask: () => ask('Önce hangisi?', 'xq44'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'), pool = PAIRS.slice(0, P.pool);
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const p = xpick(R, pool), q = P.ask === 'mix' ? xpick(R, ['once', 'sonra']) : P.ask, flip = R() < .5, opts = flip ? [p[1], p[0]] : [p[0], p[1]];
+          const ans = q === 'once' ? p[0] : p[1];
+          setQ('xq44', q === 'once' ? '<b>Önce</b> hangisi olur?' : '<b>Sonra</b> hangisi olur?'); say(q === 'once' ? 'Önce hangisi olur?' : 'Sonra hangisi olur?');
+          if (await pickOne(st, tok, opts, o => xEmo(o), opts.indexOf(ans), P.ms, pctBox(14, 14, 72, 64) + ';--bw:40%;--bf:16cqw') === null) return;
+        }
+      }
+    };
+    const ONCE_LEVELS = lev([
+      ['Önce Ne?', 'Yumurta Tavuk', 'Tohum Ağaç', 'Önce Sonra', 'İlk Olan'], ['Gün İçinde', 'Sabah Akşam', 'Giyinirken', 'Banyo', 'Mutfakta'],
+      ['Sonra Ne?', 'Sonra Olan', 'Ardından', 'Peki Sonra?', 'Son Olan'], ['Karışık Soru', 'Önce mi Sonra mı?', 'Dikkatli Dinle', 'Soruya Bak', 'İkisi de'],
+      ['Doğa', 'Mevsimler', 'Büyüme', 'Değişim', 'Zaman'], ['Çok Kart', 'Hepsi Karışık', 'Zaman Treni', 'Saat', 'Takvim'],
+      ['Hızlı Karar', 'Çabuk Seç', 'Zamana Karşı', 'Tik Tak', 'Hızlı Zaman'], ['Usta', 'Son Soru', 'Zaman Ustası', 'Büyük Test', 'Önce Hangisi Ustası']
+    ], (g, i) => ({ trials: 6, pool: [6, 10, 10, 12, 16, 20, 20, 20][g], ask: g < 2 || g === 4 ? 'once' : g === 2 ? 'sonra' : 'mix', ms: g >= 6 ? 5000 - i * 200 : 0 }), 13400);
+
+    // 5) Kategoriler: eşya gelir, doğru sepete dokun (hızlı sınıflama)
+    const CATS2 = { meyve: ['🍎', ['🍎', '🍌', '🍓', '🍇', '🍊', '🍐', '🍒', '🍉']], hayvan: ['🐾', ['🐶', '🐱', '🐰', '🐻', '🐸', '🐵', '🦊', '🐮']], tasit: ['🚦', ['🚗', '🚌', '🚲', '✈️', '🚂', '⛵', '🚁', '🚜']], giysi: ['👕', ['👕', '👖', '🧦', '👟', '🧢', '🧤', '🧣', '👗']], oyuncak: ['🧸', ['🧸', '⚽', '🪁', '🎈', '🪀', '🧩', '🎲', '🪃']], sebze: ['🥕', ['🥕', '🥦', '🌽', '🍅', '🥒', '🧅', '🥔', '🫑']] };
+    const CNAME = { meyve: 'meyve', hayvan: 'hayvan', tasit: 'taşıt', giysi: 'giysi', oyuncak: 'oyuncak', sebze: 'sebze' };
+    SIM_UI.kategori = {
+      build(st) { st.classList.add('attn'); simEls.top = null; top(st); },
+      ask: () => ask('Hangi gruba?', 'xq45'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'), cats = xsh(R, P.cats).slice(0, P.k);
+        const box = absEl(st, 'achoice xch2', pctBox(4, 66, 92, 30)); box.innerHTML = cats.map(c => `<button type="button">${xEmo(CATS2[c][0])}<small>${CNAME[c]}</small></button>`).join('');
+        const bs = [...box.querySelectorAll('button')].map((b, i) => [b, i]); say('Her eşyayı doğru gruba koy!');
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const ci = Math.floor(R() * cats.length), it = xpick(R, CATS2[cats[ci]][1]);
+          simEls.top.innerHTML = xEmo(it); retrigger(simEls.top, 'pop'); setQ('xq45', 'Bu hangi gruba girer?');
+          const r = await waitTap(bs, P.ms || 0, ci, tok); if (tok !== runToken) return;
+          bs.forEach(([b]) => b.classList.remove('right', 'wrong')); bs[ci][0].classList.add('right');
+          if (r.v === ci) { trial(true, r.rt, 'hit'); tone(760, .07, 'triangle', .07); } else if (r.v === null) { trial(false, null, 'miss'); tone(260, .15, 'square', .04); } else { bs[r.v][0].classList.add('wrong'); trial(false, r.rt, 'wrong'); bad(); }
+          await xsleep(r.v === ci ? 450 : 1000); bs.forEach(([b]) => b.classList.remove('right', 'wrong'));
+        }
+        box.remove();
+      }
+    };
+    const KATEGORI_LEVELS = lev([
+      ['Meyve mi Hayvan mı?', 'İki Sepet', 'Ayır', 'Grupla', 'İlk Ayrım'], ['Taşıt ve Giysi', 'Giyin Bin', 'Yeni Gruplar', 'Ayıkla', 'İki Grup'],
+      ['Üç Sepet', 'Üçlü Ayrım', 'Karışık Sepet', 'Pazar', 'Üç Grup'], ['Meyve mi Sebze mi?', 'Manav', 'Bahçeden', 'Tarladan', 'Zor Ayrım'],
+      ['Hızlı Ayır', 'Çabuk Grupla', 'Hızlı Sepet', 'Tik Tak', 'Şimşek'], ['Dört Sepet', 'Büyük Ayrım', 'Kalabalık', 'Dörtlü', 'Ev Toplama'],
+      ['Oyuncak Kutusu', 'Odayı Topla', 'Dolap', 'Her Şey Yerine', 'Düzenli Oda'], ['Usta Ayırıcı', 'Hızlı Dörtlü', 'Son Ayrım', 'Büyük Final', 'Grup Ustası']
+    ], (g, i) => ({ trials: 10, k: [2, 2, 3, 2, 3, 4, 4, 4][g], cats: [['meyve', 'hayvan'], ['tasit', 'giysi'], ['meyve', 'hayvan', 'tasit', 'giysi'], ['meyve', 'sebze'], ['meyve', 'hayvan', 'tasit', 'giysi'], ['meyve', 'hayvan', 'tasit', 'giysi'], ['oyuncak', 'giysi', 'meyve', 'tasit'], ['meyve', 'sebze', 'hayvan', 'oyuncak', 'giysi', 'tasit']][g], ms: g === 4 || g === 7 ? 3000 - i * 100 : 0, pass: .75 }), 13500);
+
+    // 6) Yönünü Bul: ağacın sağındaki / solundaki / üstündeki / altındaki hangisi?
+    const REL = { sag: ['sağındaki', 'right'], sol: ['solundaki', 'left'], ust: ['üstündeki', 'up'], alt: ['altındaki', 'down'] };
+    const ANCH = [['🌳', 'Ağacın'], ['🏠', 'Evin'], ['📦', 'Kutunun'], ['🪑', 'Sandalyenin']];
+    SIM_UI.yon = {
+      build(st) { st.classList.add('attn'); simEls.its = []; },
+      ask: () => ask('Nerede?', 'xq46'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage');
+        const POS = { right: [62, 34], left: [22, 34], up: [42, 2], down: [42, 66] };
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const a = xpick(R, ANCH), rel = xpick(R, P.rels), objs = xsh(R, PETS).slice(0, 4);
+          simEls.its.forEach(e => e.remove());
+          simEls.its = [absEl(st, 'xyc', pctBox(40, 34, 20, 30), xEmo(a[0]))];
+          const dirs = ['right', 'left', 'up', 'down'], items = dirs.map((d, k) => { const e = absEl(st, 'xyo', pctBox(POS[d][0], POS[d][1], 16, 28), xEmo(objs[k])); e._d = d; return e; });
+          simEls.its.push(...items);
+          const want = REL[rel][1]; const q = `${a[1]} <b>${REL[rel][0]}</b> hangisi?`;
+          setQ('xq46', q + (P.mirror ? ' <small>(ağacın kendi sağı değil, senin sağın)</small>' : '')); say(`${a[1]} ${REL[rel][0]} hangisi?`);
+          const r = await waitTap(items.map((e, i) => [e, i]), P.ms || 0, dirs.indexOf(want), tok); if (tok !== runToken) return;
+          const ci = dirs.indexOf(want); items[ci].classList.add('right');
+          if (r.v === ci) { trial(true, r.rt, 'hit'); good(); } else if (r.v === null) { trial(false, null, 'miss'); } else { items[r.v].classList.add('wrong'); trial(false, r.rt, 'wrong'); bad(); }
+          await xsleep(1100);
+        }
+      }
+    };
+    const YON_LEVELS = lev([
+      ['Üstünde', 'Yukarı Bak', 'Tepede', 'Yukarıdaki', 'Üst'], ['Altında', 'Aşağı Bak', 'Dipte', 'Aşağıdaki', 'Alt'],
+      ['Üst mü Alt mı?', 'Yukarı Aşağı', 'İkisi Karışık', 'Dikkat Et', 'Dikey'], ['Sağında', 'Sağ Elin', 'Sağa Bak', 'Sağdaki', 'Sağ'],
+      ['Solunda', 'Sol Elin', 'Sola Bak', 'Soldaki', 'Sol'], ['Sağ mı Sol mu?', 'İki Yan', 'Karıştırma', 'Yanlar', 'Yatay'],
+      ['Dört Yön', 'Her Yer', 'Hepsi Karışık', 'Yön Avı', 'Pusula'], ['Hızlı Yön', 'Zamana Karşı', 'Çabuk Bul', 'Son Test', 'Yön Ustası']
+    ], (g, i) => ({ trials: 6, rels: [['ust'], ['alt'], ['ust', 'alt'], ['sag'], ['sol'], ['sag', 'sol'], ['sag', 'sol', 'ust', 'alt'], ['sag', 'sol', 'ust', 'alt']][g], ms: g === 7 ? 5000 - i * 200 : 0 }), 13600);
+
+    // 7) Dengeyi Kur: terazinin iki kefesi eşit olsun
+    const pan = (n, col) => `<span class="xpan2">${Array.from({ length: n }, () => `<i style="background:${col}"></i>`).join('')}</span>`;
+    SIM_UI.denge = {
+      build(st) { st.classList.add('attn'); simEls.top = absEl(st, 'xscale', pctBox(8, 2, 84, 60)); },
+      ask: () => ask('Dengeyi kur', 'xq47'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage');
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const leftN = P.lo + Math.floor(R() * (P.hi - P.lo + 1)), has = P.right ? Math.floor(R() * leftN) : 0, need = leftN - has;
+          const leftHtml = P.two ? (() => { const a = 1 + Math.floor(R() * (leftN - 1 || 1)); return pan(a, '#e8504a') + pan(leftN - a, '#3a8de6'); })() : pan(leftN, '#e8504a');
+          simEls.top.innerHTML = `<div class="xbeam tilt"><div class="xkef">${leftHtml}</div><div class="xkef">${pan(has, '#f6c512')}<b class="xq">?</b></div></div><div class="xpost"></div>`;
+          setQ('xq47', 'Sağ kefeye kaç küp koymalı?'); if (t === 0) say('Terazi dengede olsun! Sağa kaç küp koymalısın?');
+          const opts = new Set([need]); let g = 0; while (opts.size < 4 && g++ < 40) { const v = need + xpick(R, [-2, -1, 1, 2, 3]); if (v >= 0) opts.add(v); }
+          const list = [...opts].sort((a, b) => a - b);
+          const ok = await pickOne(st, tok, list, v => `<b>${v}</b>`, list.indexOf(need), P.ms, pctBox(10, 66, 80, 30)); if (ok === null) return;
+          simEls.top.innerHTML = `<div class="xbeam"><div class="xkef">${leftHtml}</div><div class="xkef">${pan(has, '#f6c512')}${pan(need, '#35b878')}</div></div><div class="xpost"></div>`; setTip(`${leftN} = ${has ? has + ' + ' : ''}${need}`); await xsleep(900);
+        }
+      }
+    };
+    const DENGE_LEVELS = lev([
+      ['Bir İki Üç', 'Terazi', 'Eşit Olsun', 'Denge', 'Küçük Terazi'], ['Beşe Kadar', 'Biraz Daha', 'Küp Say', 'Dengede', 'Beşlik'],
+      ['Sağda da Var', 'Eksiği Tamamla', 'Ne Kadar Daha?', 'Biraz Eksik', 'Tamamla'], ['Yediye Kadar', 'Ağır Kefe', 'Çok Küp', 'Büyük Terazi', 'Yedili'],
+      ['İki Renk', 'Kırmızı Mavi', 'Topla Dengele', 'Renkli Kefe', 'İkisini Say'], ['Ona Kadar', 'Kocaman Terazi', 'Çok Ağır', 'Onluk', 'Dev Kefe'],
+      ['Zor Denge', 'Hepsi Karışık', 'İki Renk Eksik', 'Dikkatli Say', 'Usta Hesap'], ['Hızlı Denge', 'Zamana Karşı', 'Son Terazi', 'Büyük Final', 'Denge Ustası']
+    ], (g, i) => ({ trials: 5, lo: [1, 2, 3, 4, 3, 5, 5, 3][g], hi: [3, 5, 6, 7, 7, 10, 10, 10][g], right: g === 2 || g >= 6, two: g === 4 || g === 6, ms: g === 7 ? 7000 - i * 300 : 0 }), 13700);
+
+    // 8) Paylaştır: eşit paylaş, herkese kaç tane?
+    const KIDS = ['🧒', '👧', '👦', '🧑'];
+    SIM_UI.paylas = {
+      build(st) { st.classList.add('attn'); simEls.top = absEl(st, 'xshare', pctBox(4, 2, 92, 62)); },
+      ask: () => ask('Eşit paylaş', 'xq48'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage');
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const k = xpick(R, P.kids), each = 1 + Math.floor(R() * P.max), rest = P.rest ? Math.floor(R() * k) : 0, total = k * each + rest, emo = xpick(R, ['🍪', '🍓', '🍬', '🍎', '⭐']);
+          simEls.top.innerHTML = `<div class="xpile">${Array.from({ length: total }, () => xEmo(emo)).join('')}</div><div class="xkids">${KIDS.slice(0, k).map(c => `<span>${xEmo(c)}<i></i></span>`).join('')}</div>`;
+          const q = P.ask === 'rest' ? 'Eşit paylaşınca kaç tane artar?' : 'Herkes kaç tane alır?'; setQ('xq48', `${total} ${xEmo(emo)} · ${k} çocuk: ${q}`); say(`${total} tane var, ${k} çocuk eşit paylaşacak. ${q}`);
+          const ans = P.ask === 'rest' ? rest : each; const opts = new Set([ans]); let g = 0; while (opts.size < 4 && g++ < 40) { const v = ans + xpick(R, [-2, -1, 1, 2]); if (v >= 0) opts.add(v); }
+          const list = [...opts].sort((a, b) => a - b);
+          const ok = await pickOne(st, tok, list, v => `<b>${v}</b>`, list.indexOf(ans), P.ms, pctBox(10, 68, 80, 28)); if (ok === null) return;
+          simEls.top.querySelectorAll('.xkids i').forEach(i => { i.innerHTML = Array.from({ length: each }, () => xEmo(emo)).join(''); }); simEls.top.querySelector('.xpile').innerHTML = rest ? Array.from({ length: rest }, () => xEmo(emo)).join('') : '';
+          setTip(`${total} = ${k} × ${each}${rest ? ' + ' + rest : ''}`); await xsleep(1300);
+        }
+      }
+    };
+    const PAYLAS_LEVELS = lev([
+      ['İki Arkadaş', 'Yarı Yarıya', 'Kurabiye', 'Bölüş', 'Adil Pay'], ['Biraz Daha', 'Çok Kurabiye', 'İkiye Böl', 'Paylaşalım', 'İkili Pay'],
+      ['Üç Arkadaş', 'Üçe Böl', 'Üçlü Masa', 'Herkese', 'Üçlü Pay'], ['Dört Arkadaş', 'Kalabalık Masa', 'Dörde Böl', 'Parti', 'Dörtlü Pay'],
+      ['Karışık Masa', 'Kaç Kişi?', 'Say ve Böl', 'Doğum Günü', 'Karışık Pay'], ['Artan Var', 'Kaç Artar?', 'Fazlalık', 'Kalan', 'Artık'],
+      ['Büyük Paylaşım', 'Çok Şeker', 'Büyük Parti', 'Kocaman Tabak', 'Büyük Pay'], ['Usta Paylaşımcı', 'Son Parti', 'Adalet', 'Büyük Final', 'Paylaşma Ustası']
+    ], (g, i) => ({ trials: 5, kids: [[2], [2], [3], [4], [2, 3, 4], [2, 3], [2, 3, 4], [2, 3, 4]][g], max: [3, 5, 3, 3, 4, 3, 5, 5][g], rest: g === 5 || g === 7, ask: g === 5 ? 'rest' : 'each' }), 13800);
+
+    // 9) Gölgeyi Bul
+    const GOLGE = ['🐘', '🦒', '🐢', '🐇', '🦆', '🐈', '🐕', '🦀', '🐌', '🦋', '✈️', '🚲', '🎸', '☂️', '🔑', '⛵', '🌵', '🍐', '🍄', '🦕', '🐓', '🐿️', '🐬', '🚁'];
+    SIM_UI.golge = {
+      build(st) { st.classList.add('attn'); simEls.top = absEl(st, 'xzt', pctBox(34, 3, 32, 52)); },
+      ask: () => ask('Gölgesi hangisi?', 'xq49'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage');
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          const it = xpick(R, GOLGE), others = xsh(R, GOLGE.filter(x => x !== it)).slice(0, P.opts - 1);
+          const opts = [{ e: it, f: 0 }, ...others.map(e => ({ e, f: 0 }))]; if (P.mirror) opts[1] = { e: it, f: 1 };
+          const ord = xsh(R, opts.map((_, i) => i));
+          simEls.top.innerHTML = xEmo(it); if (t === 0) say(P.mirror ? 'Dikkat, ters dönmüş gölge de var! Doğru gölgeyi bul.' : 'Bu resmin gölgesi hangisi?'); setQ('xq49', P.mirror ? 'Gölgesi hangisi? <small>(ters dönmüş olan değil)</small>' : 'Gölgesi hangisi?');
+          if (await pickOne(st, tok, ord.map(i => opts[i]), o => `<span class="xshadow${o.f ? ' flip' : ''}${P.blur ? ' blur' : ''}">${xEmo(o.e)}</span>`, ord.indexOf(0), P.ms, pctBox(4, 60, 92, 36)) === null) return;
+        }
+      }
+    };
+    const GOLGE_LEVELS = lev([
+      ['Gölge Gölge', 'Kimin Gölgesi?', 'Siyah Resim', 'Karanlıkta', 'İlk Gölge'], ['Üç Gölge', 'Hayvan Gölgesi', 'Eşya Gölgesi', 'Gölge Avı', 'Üçlü'],
+      ['Dört Gölge', 'Kalabalık', 'Benzer Gölgeler', 'Dikkatli Bak', 'Dörtlü'], ['Bulanık Gölge', 'Sisli', 'Flu', 'Gözlük Lazım', 'Puslu'],
+      ['Ters Gölge', 'Aynada Değil', 'Yön Önemli', 'Tuzak', 'Ters Dönmüş'], ['Beş Gölge', 'Büyük Seçim', 'Çok Gölge', 'Gölge Denizi', 'Beşli'],
+      ['Ters ve Bulanık', 'Zor Gölge', 'Her Şey Var', 'Usta Göz', 'Karma'], ['Hızlı Gölge', 'Zamana Karşı', 'Son Gölge', 'Büyük Final', 'Gölge Ustası']
+    ], (g, i) => ({ trials: 6, opts: [2, 3, 4, 4, 4, 5, 5, 5][g], blur: g === 3 || g === 6, mirror: g === 4 || g === 6 || (g === 7 && i % 2), ms: g === 7 ? 5000 - i * 200 : 0 }), 13900);
+
+    // 10) Dur ve Devam Et: yeşilde dokun, kırmızıda dur (git/gitme)
+    SIM_UI.durdevam = {
+      build(st) { st.classList.add('attn'); simEls.light = absEl(st, 'xlight', pctBox(4, 8, 16, 60), '<i class="r"></i><i class="g"></i>'); simEls.car = absEl(st, 'xcar', pctBox(40, 30, 24, 36), xEmo('🚗')); },
+      ask: () => ask('Dur ve devam et', 'xq50'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed);
+        setQ('xq50', '🟢 yeşilde arabaya dokun · 🔴 kırmızıda dokunma'); say('Yeşil yanınca arabaya dokun. Kırmızıda dokunma!');
+        let gStreak = 0;
+        for (let t = 0; t < P.trials; t++) {
+          if (tok !== runToken) return;
+          simEls.light.className = 'xlight'; await xsleep(400 + R() * P.jit); if (tok !== runToken) return;
+          let go = R() < P.go; if (gStreak >= 4) go = false; gStreak = go ? gStreak + 1 : 0;
+          const cue = P.swap && R() < .3 ? (go ? 'g2' : 'r2') : (go ? 'g' : 'r');
+          simEls.light.className = 'xlight on-' + cue; tone(go ? 660 : 330, .06, 'triangle', .05);
+          const r = await waitTap([[simEls.car, 1]], P.ms, go ? 1 : undefined, tok); if (tok !== runToken) return;
+          if (go) { if (r.v) { trial(true, r.rt, 'hit'); retrigger(simEls.car, 'xgo'); tone(880, .06, 'triangle', .07); } else { trial(false, null, 'miss'); center('Kaçırdın!', '#f3952a'); } }
+          else { if (r.v) { trial(false, r.rt, 'false'); bad(); center('Kırmızı!', '#e8504a'); } else { trial(true, null, 'reject'); } }
+          simEls.light.className = 'xlight';
+        }
+      }
+    };
+    const DUR_LEVELS = lev([
+      ['Yeşil Işık', 'Bas Gaza', 'Hazır Ol', 'Yeşilde Git', 'İlk Sürüş'], ['Kırmızı Geldi', 'Dur!', 'Bekle', 'Kırmızıda Dur', 'Dur Kalk'],
+      ['Karışık Işıklar', 'Dikkatli Sürücü', 'Işığa Bak', 'Şehirde', 'Trafik'], ['Hızlı Işık', 'Çabuk Ol', 'Kısa Yeşil', 'Şimşek', 'Hızlı Yol'],
+      ['Çok Yeşil', 'Tuzak Kırmızı', 'Elini Tut', 'Sabırlı Sürücü', 'Fren'], ['Uzun Yol', 'Uzun Sürüş', 'Dikkatini Topla', 'Otoyol', 'Sürekli Dikkat'],
+      ['Değişen Işık', 'Sağdan Soldan', 'Yer Değişti', 'Şaşırtmaca', 'Dikkat!'], ['Usta Sürücü', 'Hızlı ve Uzun', 'Son Yol', 'Büyük Final', 'Ehliyet']
+    ], (g, i) => ({ trials: [10, 12, 14, 14, 16, 22, 16, 22][g], go: [1, .6, .6, .65, .8, .7, .7, .75][g], ms: Math.max(700, [2600, 2400, 2200, 1300, 1800, 1800, 1800, 1200][g] - i * 40), jit: 900, swap: g >= 6, pass: .78 }), 14000);
+
+    // ------------------------------------------------------------------
+    const K4 = ['hareket', 'kimnerede', 'hikaye', 'once', 'kategori', 'yon', 'denge', 'paylas', 'golge', 'durdevam'];
+    K4.forEach(k => { SIMS.G[k] = { parse: ([name, P]) => ({ name, par: 0, P }), init: () => ({}), robots: () => [], act: () => [], done: () => false }; });
+    const lg = (inner, name) => `<svg viewBox="0 0 40 40" aria-hidden="true">${inner}</svg><span>${name}</span>`;
+    const E = (s, x = 20, y = 28, sz = 22) => `<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">${s}</text>`;
+    const sec8 = names => names.map((n, i) => [i * 5, n]);
+    const T8 = arr => Object.fromEntries(arr.map((t, i) => [i * 5, t]));
+    const D = (k, L, secs, tips, logo) => ATTN_DEF(k, L, { sections: sec8(secs), tips: T8(tips), logo });
+    Object.assign(GAME_DEFS, {
+      hareket: D('hareket', HAREKET_LEVELS, ['İki Hareket', 'Üç Hareket', 'Yeni Hareketler', 'Dört Hareket', 'Hızlı Hareket', 'Benzer Diziler', 'Beş Hareket', 'Usta Dansçı'], ['Yeşil bayrağa bas. Hareketleri izle (istersen sen de yap!), sonra hangi sırayla olduğunu seç.', 'Üç hareket.', 'Yeni hareketler geldi: el salla, eğil, takla…', 'Dört hareket.', 'Hareketler hızlandı!', 'Seçenekler çok benzer: sıraya dikkat!', 'Beş hareket.', 'Usta dansçı!'], lg(E('🦘', 14, 26, 16) + E('👏', 28, 34, 14), 'Hareketi Hatırla')),
+      kimnerede: D('kimnerede', KIM_LEVELS, ['İki Pencere', 'Üç Hayvan', 'Dört Hayvan', 'Kısa Bakış', 'Beş Hayvan', 'Hepsi Sorulur', 'Büyük Apartman', 'Usta Hafıza'], ['Yeşil bayrağa bas. Hayvanlar hangi pencerede? Pencereler kapanınca sorulan hayvanı bul!', 'Üç hayvan.', 'Dört hayvan, altı pencere.', 'Çok kısa bakış!', 'Beş hayvan.', 'Hepsi tek tek sorulacak.', 'Dokuz pencere!', 'Usta hafıza!'], lg('<rect x="5" y="4" width="30" height="32" rx="3" fill="#f3952a"/><rect x="9" y="9" width="9" height="9" rx="1.5" fill="#fff"/><rect x="22" y="9" width="9" height="9" rx="1.5" fill="#8fbbe8"/><rect x="9" y="22" width="9" height="9" rx="1.5" fill="#8fbbe8"/><rect x="22" y="22" width="9" height="9" rx="1.5" fill="#fff"/>' + E('🐱', 13.5, 17, 7), 'Kim Nerede?')),
+      hikaye: D('hikaye', HIKAYE_LEVELS, ['Üç Resim', 'Doğada', 'Dört Resim', 'Karışık Hikâyeler', 'Hızlı Hikâye', 'Zor Sıra', 'Uzun Hikâyeler', 'Usta Hikâyeci'], ['Yeşil bayrağa bas. Hangisi önce olur? Resimlere olay sırasıyla dokun!', 'Doğada neler olur?', 'Dört resimli hikâyeler.', 'Her türlü hikâye.', 'Hızlı ol!', 'Biraz düşün: ne önce olur?', 'Uzun hikâyeler.', 'Usta hikâyeci!'], lg(E('🥚', 8, 26, 11) + E('🐣', 20, 26, 11) + E('🐔', 32, 26, 11), 'Hikâye Sırası')),
+      once: D('once', ONCE_LEVELS, ['Önce Ne?', 'Gün İçinde', 'Sonra Ne?', 'Karışık Soru', 'Doğa', 'Çok Kart', 'Hızlı Karar', 'Usta'], ['Yeşil bayrağa bas. İki resim: hangisi önce olur?', 'Gün içinde neler önce olur?', 'Şimdi soru değişti: <b>sonra</b> hangisi?', 'Bazen önce, bazen sonra sorulur. Dinle!', 'Doğada önce ne olur?', 'Çok kart, karışık soru.', 'Hızlı karar ver!', 'Usta!'], lg(E('🌱', 12, 28, 14) + E('🌳', 29, 28, 16), 'Önce Hangisi?')),
+      kategori: D('kategori', KATEGORI_LEVELS, ['Meyve mi Hayvan mı?', 'Taşıt ve Giysi', 'Üç Sepet', 'Meyve mi Sebze mi?', 'Hızlı Ayır', 'Dört Sepet', 'Oyuncak Kutusu', 'Usta Ayırıcı'], ['Yeşil bayrağa bas. Gelen eşya hangi gruba girer? Doğru sepete dokun!', 'Taşıt mı giysi mi?', 'Üç sepet.', 'Meyve mi sebze mi? Dikkat!', 'Hızlı ol, süre var!', 'Dört sepet.', 'Odayı topla: oyuncak, giysi…', 'Usta ayırıcı!'], lg(E('🍎', 12, 18, 12) + E('🐶', 28, 18, 12) + '<path d="M6 24 H34 L31 36 H9Z" fill="#c98f4f"/>', 'Kategoriler')),
+      yon: D('yon', YON_LEVELS, ['Üstünde', 'Altında', 'Üst mü Alt mı?', 'Sağında', 'Solunda', 'Sağ mı Sol mu?', 'Dört Yön', 'Hızlı Yön'], ['Yeşil bayrağa bas. Ağacın <b>üstündeki</b> hangisi?', 'Altındaki hangisi?', 'Üst mü alt mı? Dinle!', 'Sağındaki: senin sağ elin tarafı.', 'Solundaki: senin sol elin tarafı.', 'Sağ mı sol mu? Karıştırma!', 'Dört yön birden.', 'Hızlı ol!'], lg(E('🌳', 20, 26, 14) + '<path d="M3 20 H9 M31 20 H37 M20 3 V7 M20 33 V37" stroke="#3a8de6" stroke-width="3" stroke-linecap="round"/>', 'Yönünü Bul')),
+      denge: D('denge', DENGE_LEVELS, ['Bir İki Üç', 'Beşe Kadar', 'Sağda da Var', 'Yediye Kadar', 'İki Renk', 'Ona Kadar', 'Zor Denge', 'Hızlı Denge'], ['Yeşil bayrağa bas. Terazi dengede olsun: sağa kaç küp koymalı?', 'Beşe kadar küp.', 'Sağda da küp var: eksiği bul.', 'Yediye kadar.', 'Solda iki renk: hepsini say.', 'Ona kadar!', 'Her şey karışık.', 'Hızlı ol!'], lg('<path d="M20 6 V34 M8 34 H32" stroke="#55657e" stroke-width="3"/><path d="M5 12 H35" stroke="#55657e" stroke-width="3"/><path d="M3 12 Q8 22 13 12 M27 12 Q32 22 37 12" fill="#f6c512" stroke="#c99300"/>', 'Dengeyi Kur')),
+      paylas: D('paylas', PAYLAS_LEVELS, ['İki Arkadaş', 'Biraz Daha', 'Üç Arkadaş', 'Dört Arkadaş', 'Karışık Masa', 'Artan Var', 'Büyük Paylaşım', 'Usta Paylaşımcı'], ['Yeşil bayrağa bas. Kurabiyeleri iki arkadaş eşit paylaşacak. Herkese kaç tane?', 'Daha çok kurabiye.', 'Üç arkadaş.', 'Dört arkadaş.', 'Kaç kişi var? Say, sonra paylaştır.', 'Bu kez artan var: kaç tane artar?', 'Büyük parti!', 'Usta paylaşımcı!'], lg(E('🍪', 20, 16, 12) + E('🧒', 11, 34, 12) + E('👧', 29, 34, 12), 'Paylaştır')),
+      golge: D('golge', GOLGE_LEVELS, ['Gölge Gölge', 'Üç Gölge', 'Dört Gölge', 'Bulanık Gölge', 'Ters Gölge', 'Beş Gölge', 'Ters ve Bulanık', 'Hızlı Gölge'], ['Yeşil bayrağa bas. Bu resmin gölgesi hangisi?', 'Üç gölge.', 'Dört gölge.', 'Gölgeler bulanık!', 'Dikkat: ters dönmüş gölge de var. O değil!', 'Beş gölge.', 'Ters ve bulanık!', 'Hızlı ol!'], lg(E('🐘', 14, 26, 14) + `<g style="filter:brightness(0)" opacity=".75">${E('🐘', 30, 34, 12)}</g>`, 'Gölgeyi Bul')),
+      durdevam: D('durdevam', DUR_LEVELS, ['Yeşil Işık', 'Kırmızı Geldi', 'Karışık Işıklar', 'Hızlı Işık', 'Çok Yeşil', 'Uzun Yol', 'Değişen Işık', 'Usta Sürücü'], ['Yeşil bayrağa bas. Işık yeşil yanınca arabaya hızla dokun!', 'Kırmızı yanarsa <b>dokunma</b>, bekle!', 'Yeşil ve kırmızı karışık.', 'Yeşil çok kısa yanıyor!', 'Hep yeşil geliyor… ama arada kırmızı var, elini tut!', 'Uzun yol: dikkatini sona kadar koru.', 'Işıklar yer değiştirebilir: rengine bak, yerine değil!', 'Usta sürücü!'], lg('<rect x="13" y="3" width="14" height="30" rx="5" fill="#2c3850"/><circle cx="20" cy="11" r="4.5" fill="#e8504a"/><circle cx="20" cy="25" r="4.5" fill="#35b878"/>', 'Dur ve Devam Et'))
+    });
+  }
+
   window.gridGame = {
     phrases: gridPhrases,
     show(key) { setGame(key); renderLevels(); renderScript(); },
@@ -7350,11 +7720,32 @@ tr.okp-bekle td { background: #fff8e8; }
       icon: `<rect x='10' y='20' width='100' height='80' rx='14' fill='#fff' stroke='#35b878' stroke-width='4'/><text x='40' y='80' font-size='50' font-weight='800' fill='#35b878' text-anchor='middle' font-family='Baloo 2, sans-serif'>A</text><text x='84' y='78' font-size='36' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐝</text>` }
     ,{ name: "Akıllı Alışveriş", skill: 'Para, toplama', c: C.o, href: '#alisveris', key: 'alisveris',
       icon: `<path d='M16 34 H104 L94 96 H26Z' fill='#f3952a'/><path d='M38 34 Q60 4 82 34' stroke='#b8620f' stroke-width='5' fill='none'/><circle cx='40' cy='68' r='9' fill='#f6c512' stroke='#c99300' stroke-width='3'/><circle cx='60' cy='68' r='9' fill='#f6c512' stroke='#c99300' stroke-width='3'/><circle cx='80' cy='68' r='9' fill='#f6c512' stroke='#c99300' stroke-width='3'/>` }
+
+    ,{ name: "Hareketi Hatırla", skill: 'Sıralı bellek', c: C.p, href: '#hareket', key: 'hareket',
+      icon: `<text x='36' y='70' font-size='40' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🦘</text><text x='86' y='90' font-size='34' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>👏</text><path d='M60 30 h40' stroke='#a066dc' stroke-width='5' stroke-dasharray='6 5'/>` }
+    ,{ name: "Kim Nerede?", skill: 'Konum belleği', c: C.o, href: '#kimnerede', key: 'kimnerede',
+      icon: `<rect x='14' y='10' width='92' height='100' rx='8' fill='#f3952a'/><rect x='24' y='22' width='32' height='34' rx='5' fill='#fff'/><rect x='24' y='66' width='32' height='34' rx='5' fill='#8fbbe8'/><rect x='64' y='22' width='32' height='34' rx='5' fill='#8fbbe8'/><rect x='64' y='66' width='32' height='34' rx='5' fill='#fff'/><text x='40' y='48' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐱</text><text x='80' y='92' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐶</text>` }
+    ,{ name: "Hikâye Sırası", skill: 'Olay sırası', c: C.b, href: '#hikaye', key: 'hikaye',
+      icon: `<text x='22' y='70' font-size='28' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🥚</text><text x='60' y='70' font-size='28' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐣</text><text x='98' y='70' font-size='28' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐔</text><path d='M36 86 H48 M74 86 H86' stroke='#55657e' stroke-width='4'/>` }
+    ,{ name: "Önce Hangisi?", skill: 'Zaman kavramı', c: C.g, href: '#once', key: 'once',
+      icon: `<text x='34' y='74' font-size='36' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🌱</text><text x='86' y='78' font-size='44' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🌳</text><text x='34' y='30' font-size='18' font-weight='800' fill='#35b878' text-anchor='middle'>1</text>` }
+    ,{ name: "Kategoriler", skill: 'Sınıflama', c: C.y, href: '#kategori', key: 'kategori',
+      icon: `<text x='36' y='48' font-size='28' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🍎</text><text x='84' y='48' font-size='28' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐶</text><path d='M12 64 H108 L98 108 H22Z' fill='#c98f4f'/>` }
+    ,{ name: "Yönünü Bul", skill: 'Konum kavramı', c: C.b, href: '#yon', key: 'yon',
+      icon: `<text x='60' y='74' font-size='40' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🌳</text><text x='20' y='74' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐱</text><text x='100' y='74' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐶</text><text x='60' y='26' font-size='22' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐦</text>` }
+    ,{ name: "Dengeyi Kur", skill: 'Eşitlik', c: C.g, href: '#denge', key: 'denge',
+      icon: `<path d='M60 20 V100 M30 104 H90 M14 36 H106' stroke='#55657e' stroke-width='6' stroke-linecap='round'/><path d='M6 36 Q24 66 42 36 M78 36 Q96 66 114 36' fill='#f6c512' stroke='#c99300' stroke-width='3'/><rect x='14' y='24' width='10' height='10' fill='#e8504a'/><rect x='26' y='24' width='10' height='10' fill='#e8504a'/><rect x='88' y='24' width='10' height='10' fill='#35b878'/><rect x='100' y='24' width='10' height='10' fill='#35b878'/>` }
+    ,{ name: "Paylaştır", skill: 'Eşit paylaşım', c: C.o, href: '#paylas', key: 'paylas',
+      icon: `<text x='60' y='44' font-size='26' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🍪</text><text x='30' y='96' font-size='30' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🧒</text><text x='90' y='96' font-size='30' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>👧</text>` }
+    ,{ name: "Gölgeyi Bul", skill: 'Şekil eşleme', c: C.p, href: '#golge', key: 'golge',
+      icon: `<text x='36' y='74' font-size='40' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐘</text><g style='filter:brightness(0)' opacity='.8'><text x='90' y='90' font-size='32' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐘</text></g>` }
+    ,{ name: "Dur ve Devam Et", skill: 'Dürtü kontrolü', c: C.r, href: '#durdevam', key: 'durdevam',
+      icon: `<rect x='14' y='14' width='30' height='76' rx='10' fill='#2c3850'/><circle cx='29' cy='34' r='10' fill='#e8504a'/><circle cx='29' cy='70' r='10' fill='#35b878'/><text x='84' y='84' font-size='40' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🚗</text>` }
   ];
   const grid = document.getElementById('grid');
   // ---------- Eğitmen paneli ----------
   const $m = id => document.getElementById(id);
-  const NAMES = { ikiresim: "İki Resim Bir Fark", gizli: "Gizli Nesneler", rota: "Rota Hafızası", isik: "Işık Deseni", katla: "Katla-Aç", ustten: "Üstten Görünüş", ters: "Ters Kural", zit: "Zıtlık Avı", ilkharf: "İlk Harf", alisveris: "Akıllı Alışveriş", okes: "Ok Eşle", asansor: "Renk Asansörü", karo: "Karo Bulmaca", cevir: "Çevir", donen: "Dönen Pullar", yerdeg: "Yer Değiştir", pultakip: "Pulu Takip Et", pulyakala: "Pul Yakala", bardak: "Bardak Kule", ortaya: "Ortaya Al", kart: "Kartların Sırrı", simon: "Sıra Sende", kayip: "Neler Kayboldu?", farkli: "Hangisi Farklı?", hedef: "Renkli Hedef", tangram: "Tangram", sekilav: "Şekil Avcısı", onluk: "10'u Tamamla", sonrenk: "Son Renk", kalem: "Kalemleri Diz", itme: 'Blok İten Robot', tren: 'Yük Treni', cop: 'Çöp Toplayan Robot', parca: 'Parça Birleştirici', pasta: 'Pastacı Robot', ayna: 'Ayna Robot', lamba: 'Lamba Yakıcı', ikimiz: 'İkimiz Birlikte', bahce: 'Bahçıvan Robot', duvar: 'Duvara Kadar Git', kurbaga: 'Kurbağa Nehri', kendi: 'Kendi Bölümünü Yap', dokun: 'Dokununca', trafik: 'Trafik Işığı', sis: 'Sisli Labirent', cit: 'Çit Ören Robot', sayi: 'Sayı Doğrusu', kodyol: 'Renk Kodlu Yol', rderse: 'Robot Derse', kutular: 'Kutular Karıştı', aynisi: 'Aynısını Bul', kackez: 'Kaç Kez?', ftarif: 'Tarif Bloğu', fcit: 'Şekil Bloğu', flamba: 'Desen Bloğu', bcit: 'Çit Böceği', btrafik: 'Işık Böceği', balon: 'Balon Patlat', rutin: 'Sabah Rutini', labirent: 'Labirent', hazine: 'Hazine Haritası', hata: 'Hata Avcısı', dans: 'Robot Dansı', muzik: 'Müzik Kutusu', ressam: 'Robot Ressam', yaris: 'Bayrak Yarışı', renk: 'Renk Yarışı', dedektif: 'Dedektif', postaci: 'Postacı Robot', oruntu: 'Renk Örüntüsü', grupla: 'Grupla', yagmur: 'Yağmur Gelirse' };
+  const NAMES = { hareket: "Hareketi Hatırla", kimnerede: "Kim Nerede?", hikaye: "Hikâye Sırası", once: "Önce Hangisi?", kategori: "Kategoriler", yon: "Yönünü Bul", denge: "Dengeyi Kur", paylas: "Paylaştır", golge: "Gölgeyi Bul", durdevam: "Dur ve Devam Et", ikiresim: "İki Resim Bir Fark", gizli: "Gizli Nesneler", rota: "Rota Hafızası", isik: "Işık Deseni", katla: "Katla-Aç", ustten: "Üstten Görünüş", ters: "Ters Kural", zit: "Zıtlık Avı", ilkharf: "İlk Harf", alisveris: "Akıllı Alışveriş", okes: "Ok Eşle", asansor: "Renk Asansörü", karo: "Karo Bulmaca", cevir: "Çevir", donen: "Dönen Pullar", yerdeg: "Yer Değiştir", pultakip: "Pulu Takip Et", pulyakala: "Pul Yakala", bardak: "Bardak Kule", ortaya: "Ortaya Al", kart: "Kartların Sırrı", simon: "Sıra Sende", kayip: "Neler Kayboldu?", farkli: "Hangisi Farklı?", hedef: "Renkli Hedef", tangram: "Tangram", sekilav: "Şekil Avcısı", onluk: "10'u Tamamla", sonrenk: "Son Renk", kalem: "Kalemleri Diz", itme: 'Blok İten Robot', tren: 'Yük Treni', cop: 'Çöp Toplayan Robot', parca: 'Parça Birleştirici', pasta: 'Pastacı Robot', ayna: 'Ayna Robot', lamba: 'Lamba Yakıcı', ikimiz: 'İkimiz Birlikte', bahce: 'Bahçıvan Robot', duvar: 'Duvara Kadar Git', kurbaga: 'Kurbağa Nehri', kendi: 'Kendi Bölümünü Yap', dokun: 'Dokununca', trafik: 'Trafik Işığı', sis: 'Sisli Labirent', cit: 'Çit Ören Robot', sayi: 'Sayı Doğrusu', kodyol: 'Renk Kodlu Yol', rderse: 'Robot Derse', kutular: 'Kutular Karıştı', aynisi: 'Aynısını Bul', kackez: 'Kaç Kez?', ftarif: 'Tarif Bloğu', fcit: 'Şekil Bloğu', flamba: 'Desen Bloğu', bcit: 'Çit Böceği', btrafik: 'Işık Böceği', balon: 'Balon Patlat', rutin: 'Sabah Rutini', labirent: 'Labirent', hazine: 'Hazine Haritası', hata: 'Hata Avcısı', dans: 'Robot Dansı', muzik: 'Müzik Kutusu', ressam: 'Robot Ressam', yaris: 'Bayrak Yarışı', renk: 'Renk Yarışı', dedektif: 'Dedektif', postaci: 'Postacı Robot', oruntu: 'Renk Örüntüsü', grupla: 'Grupla', yagmur: 'Yağmur Gelirse' };
   const api = k => window.cardGame.keys.includes(k) ? { stats: () => window.cardGame.stats(k), reset: () => window.cardGame.reset(k), progress: () => window.cardGame.progress(k), total: () => window.cardGame.total(k) } : { stats: () => window.gridGame.stats(k), reset: () => window.gridGame.reset(k), progress: () => window.gridGame.progress(k), total: () => window.gridGame.total(k) };
   let answer = 0;
   function openGate() {
@@ -7403,18 +7794,18 @@ tr.okp-bekle td { background: #fff8e8; }
   ['tgate', 'tpanel'].forEach(id => $m(id).addEventListener('click', e => { if (e.target.id === id) { $m(id).hidden = true; window.renderMenu(); } }));
 
   const CATS = [
-    { id: 'sira', name: 'Sıralama ve Plan', emo: '👣', c: C.b, games: ['rutin', 'labirent', 'itme', 'tren', 'cop', 'parca', 'postaci', 'kendi'] },
+    { id: 'sira', name: 'Sıralama ve Plan', emo: '👣', c: C.b, games: ['rutin', 'hikaye', 'once', 'labirent', 'itme', 'tren', 'cop', 'parca', 'postaci', 'kendi'] },
     { id: 'oruntu', name: 'Örüntü', emo: '🌈', c: C.p, games: ['dans', 'oruntu', 'muzik', 'lamba'] },
     { id: 'tekrar', name: 'Tekrar', emo: '🔁', c: C.o, games: ['balon', 'cit', 'duvar', 'tekrar'] },
     { id: 'hata', name: 'Hata Ayıklama', emo: '🐞', c: C.r, games: ['hata', 'dedektif', 'kodyol', 'bcit', 'btrafik'] },
     { id: 'sart', name: 'Şart Blokları', emo: '🚦', c: C.y, games: ['yagmur', 'bahce', 'trafik', 'sis'] },
     { id: 'olay', name: 'Olaylar ve Takım', emo: '👆', c: C.g, games: ['dokun', 'yaris', 'renk', 'ikimiz', 'ayna', 'kurbaga'] },
     { id: 'fonk', name: 'Fonksiyon', emo: '⭐', c: C.r, games: ['ressam', 'ftarif', 'fcit', 'flamba'] },
-    { id: 'sayi', name: 'Sayı ve Uzay', emo: '🔢', c: C.g, games: ['hazine', 'sayi', 'onluk', 'alisveris', 'grupla', 'pasta'] },
-    { id: 'dikkat', name: 'Dikkat', emo: '👀', c: C.b, games: ['rderse', 'kutular', 'aynisi', 'kackez', 'farkli', 'hedef', 'ikiresim', 'gizli', 'ters'] },
-    { id: 'hafiza', name: 'Hafıza', emo: '🧠', c: C.p, games: ['kart', 'simon', 'kayip', 'rota', 'isik'] },
-    { id: 'uzam', name: 'Şekil ve Uzam', emo: '🧩', c: C.o, games: ['tangram', 'sekilav', 'katla', 'ustten'] },
-    { id: 'soz', name: 'Kelime ve Kavram', emo: '🔤', c: C.y, games: ['zit', 'ilkharf'] },
+    { id: 'sayi', name: 'Sayı ve Uzay', emo: '🔢', c: C.g, games: ['hazine', 'sayi', 'onluk', 'alisveris', 'denge', 'paylas', 'grupla', 'pasta'] },
+    { id: 'dikkat', name: 'Dikkat', emo: '👀', c: C.b, games: ['rderse', 'kutular', 'aynisi', 'kackez', 'farkli', 'hedef', 'ikiresim', 'gizli', 'ters', 'durdevam'] },
+    { id: 'hafiza', name: 'Hafıza', emo: '🧠', c: C.p, games: ['kart', 'simon', 'kayip', 'rota', 'isik', 'hareket', 'kimnerede'] },
+    { id: 'uzam', name: 'Şekil ve Uzam', emo: '🧩', c: C.o, games: ['tangram', 'sekilav', 'katla', 'ustten', 'golge'] },
+    { id: 'soz', name: 'Kelime ve Kavram', emo: '🔤', c: C.y, games: ['zit', 'ilkharf', 'kategori', 'yon'] },
     { id: 'masa', name: 'Masada Dikkat', emo: '🖐️', c: C.g, games: ['sonrenk', 'kalem', 'okes', 'asansor', 'karo', 'cevir', 'donen', 'yerdeg', 'pultakip', 'pulyakala', 'bardak', 'ortaya'] }
   ];
   window.MK_CATS = CATS; window.MK_GAMES = GAMES;
@@ -7447,7 +7838,7 @@ tr.okp-bekle td { background: #fff8e8; }
 
   // ---------- Rapor ----------
   const CAT_OF = {}; CATS.forEach(c => c.games.forEach(k => { CAT_OF[k] = c.id; }));
-  const ATTN = new Set(['rderse', 'kutular', 'aynisi', 'kackez', 'kart', 'simon', 'kayip', 'farkli', 'hedef', 'tangram', 'sekilav', 'onluk', 'sonrenk', 'kalem', 'okes', 'asansor', 'karo', 'cevir', 'donen', 'yerdeg', 'pultakip', 'pulyakala', 'bardak', 'ortaya', 'ikiresim', 'gizli', 'rota', 'isik', 'katla', 'ustten', 'ters', 'zit', 'ilkharf', 'alisveris']);
+  const ATTN = new Set(['rderse', 'kutular', 'aynisi', 'kackez', 'kart', 'simon', 'kayip', 'farkli', 'hedef', 'tangram', 'sekilav', 'onluk', 'sonrenk', 'kalem', 'okes', 'asansor', 'karo', 'cevir', 'donen', 'yerdeg', 'pultakip', 'pulyakala', 'bardak', 'ortaya', 'ikiresim', 'gizli', 'rota', 'isik', 'katla', 'ustten', 'ters', 'zit', 'ilkharf', 'alisveris', 'hareket', 'kimnerede', 'hikaye', 'once', 'kategori', 'yon', 'denge', 'paylas', 'golge', 'durdevam']);
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
   const bar = (v, c) => `<span class="rbar"><b style="width:${Math.max(0, Math.min(100, Math.round(v * 100)))}%;background:${c || 'var(--c-blue)'}"></b></span>`;
   const pct = v => isFinite(v) ? Math.round(v * 100) + '%' : '–';
@@ -8179,7 +8570,7 @@ tr.okp-bekle td { background: #fff8e8; }
 (() => {
   const menu = document.getElementById('view-menu'), balon = document.getElementById('view-balon'), rutin = document.getElementById('view-rutin');
   function route() {
-    const ROUTES = { ikiresim: 'ikiresim', gizli: 'gizli', rota: 'rota', isik: 'isik', katla: 'katla', ustten: 'ustten', ters: 'ters', zit: 'zit', ilkharf: 'ilkharf', alisveris: 'alisveris', okes: 'okes', asansor: 'asansor', karo: 'karo', cevir: 'cevir', donen: 'donen', yerdeg: 'yerdeg', pultakip: 'pultakip', pulyakala: 'pulyakala', bardak: 'bardak', ortaya: 'ortaya', kart: 'kart', simon: 'simon', kayip: 'kayip', farkli: 'farkli', hedef: 'hedef', tangram: 'tangram', sekilav: 'sekilav', onluk: 'onluk', sonrenk: 'sonrenk', kalem: 'kalem', itme: 'itme', tren: 'tren', cop: 'cop', parca: 'parca', pasta: 'pasta', ayna: 'ayna', lamba: 'lamba', ikimiz: 'ikimiz', bahce: 'bahce', duvar: 'duvar', kurbaga: 'kurbaga', kendi: 'kendi', dokun: 'dokun', trafik: 'trafik', sis: 'sis', cit: 'cit', sayi: 'sayi', kodyol: 'kodyol', rderse: 'rderse', kutular: 'kutular', aynisi: 'aynisi', kackez: 'kackez', ftarif: 'ftarif', fcit: 'fcit', flamba: 'flamba', bcit: 'bcit', btrafik: 'btrafik', 'balon-patlat': 'balon', 'labirent': 'labirent', 'hazine': 'hazine', 'hata': 'hata', 'dans': 'dans', 'muzik': 'muzik', 'ressam': 'ressam', 'yaris': 'yaris', 'renk': 'renk', 'dedektif': 'dedektif', 'postaci': 'postaci' };
+    const ROUTES = { hareket: 'hareket', kimnerede: 'kimnerede', hikaye: 'hikaye', once: 'once', kategori: 'kategori', yon: 'yon', denge: 'denge', paylas: 'paylas', golge: 'golge', durdevam: 'durdevam', ikiresim: 'ikiresim', gizli: 'gizli', rota: 'rota', isik: 'isik', katla: 'katla', ustten: 'ustten', ters: 'ters', zit: 'zit', ilkharf: 'ilkharf', alisveris: 'alisveris', okes: 'okes', asansor: 'asansor', karo: 'karo', cevir: 'cevir', donen: 'donen', yerdeg: 'yerdeg', pultakip: 'pultakip', pulyakala: 'pulyakala', bardak: 'bardak', ortaya: 'ortaya', kart: 'kart', simon: 'simon', kayip: 'kayip', farkli: 'farkli', hedef: 'hedef', tangram: 'tangram', sekilav: 'sekilav', onluk: 'onluk', sonrenk: 'sonrenk', kalem: 'kalem', itme: 'itme', tren: 'tren', cop: 'cop', parca: 'parca', pasta: 'pasta', ayna: 'ayna', lamba: 'lamba', ikimiz: 'ikimiz', bahce: 'bahce', duvar: 'duvar', kurbaga: 'kurbaga', kendi: 'kendi', dokun: 'dokun', trafik: 'trafik', sis: 'sis', cit: 'cit', sayi: 'sayi', kodyol: 'kodyol', rderse: 'rderse', kutular: 'kutular', aynisi: 'aynisi', kackez: 'kackez', ftarif: 'ftarif', fcit: 'fcit', flamba: 'flamba', bcit: 'bcit', btrafik: 'btrafik', 'balon-patlat': 'balon', 'labirent': 'labirent', 'hazine': 'hazine', 'hata': 'hata', 'dans': 'dans', 'muzik': 'muzik', 'ressam': 'ressam', 'yaris': 'yaris', 'renk': 'renk', 'dedektif': 'dedektif', 'postaci': 'postaci' };
     const CARDS = { 'sabah': 'rutin', 'oruntu': 'oruntu', 'grupla': 'grupla', 'yagmur': 'yagmur' };
     const h = location.hash.slice(1), game = ROUTES[h], card = CARDS[h];
     window.mkForget && window.mkForget();
