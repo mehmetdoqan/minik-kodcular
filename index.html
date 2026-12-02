@@ -1074,6 +1074,52 @@ body.menu-on { background-image: radial-gradient(#d3dff0 1.4px, transparent 1.6p
 .xpaper { position: absolute; z-index: 18; background: #fff; border-radius: 18px; border: 4px solid #e3e9f2; box-shadow: 0 6px 0 #e3e9f2; display: grid; place-items: center; }
 .xpaper svg { width: 100%; height: 100%; } .xpaper.check { border-color: #35b878; }
 .xhide { font-size: 4.4cqw; font-weight: 800; color: #6b3fb0; text-align: center; }
+/* 8. tur: Masada Dikkat (karo board, pul tablası, bardak, bloklar) */
+.xem { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.xrow { position: absolute; display: flex; gap: 2.5cqw; align-items: center; justify-content: center; }
+.xrow.col { flex-direction: column; gap: 1.2cqw; }
+.xrow.wrap { flex-wrap: wrap; gap: 2cqw 3cqw; }
+.xrow span { display: grid; place-items: center; width: 15cqw; height: 15cqw; }
+.xrow.col span { width: 13cqw; height: 13cqw; }
+.xrow span svg, .xkb svg { width: 100%; height: 100%; }
+.xrow .xkb { width: 17cqw; height: 17cqw; }
+.xbrd { position: absolute; display: grid; place-items: center; } .xbrd svg { width: 100%; height: 100%; }
+.xacs { position: absolute; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3cqw; }
+.xac { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: var(--cc); box-shadow: 0 0 0 .8cqw #fff, 0 6px 0 .8cqw rgba(30,50,90,.12); }
+.xac b { font-size: 9cqw; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.xac.e { background: transparent; box-shadow: none; border: 3px dashed #d9e3f0; }
+.xcirc2 { position: absolute; display: grid; place-items: center; border-radius: 50%; background: var(--cc); color: #fff; font-size: 14cqw; font-weight: 800; box-shadow: 0 0 0 1.2cqw #fff, 0 8px 0 1.2cqw rgba(30,50,90,.15); font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.xcoord { position: absolute; display: flex; gap: 6cqw; justify-content: center; align-items: center; }
+.xcoord span { display: flex; align-items: center; gap: 1.6cqw; background: #fff; border-radius: 24px; padding: 1.4cqw 2.4cqw; border: 4px solid #e3e9f2; }
+.xcoord b { font-size: 9cqw; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.xcoord i { display: grid; place-items: center; width: 8cqw; height: 8cqw; border-radius: 50%; color: #fff; font-style: normal; font-weight: 800; font-size: 5.4cqw; }
+.xcoord em { display: grid; place-items: center; width: 11cqw; height: 11cqw; font-style: normal; } .xcoord em svg { width: 100%; height: 100%; }
+.xcoord em.q { font-size: 9cqw; color: #a066dc; font-weight: 800; }
+.xmt.big2 { top: 10%; font-size: 4.6cqw; }
+.xmt.low2 { top: 14%; font-size: 2.6cqw; color: #8a97ab; }
+.xnum { position: absolute; z-index: 40; display: grid; place-items: center; cursor: pointer; }
+.xnum b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; color: #fff; font-size: 8cqw; box-shadow: 0 6px 0 rgba(30,50,90,.2); }
+.xtray { position: absolute; display: grid; place-items: center; } .xtray svg { width: 100%; height: 100%; }
+.xtray.spin svg { animation: xtspin var(--spd, .8s) ease-in-out forwards; } @keyframes xtspin { to { transform: rotate(var(--rot)); } }
+.xlit { animation: hgot .5s; }
+.xturn { position: absolute; display: grid; place-items: center; }
+.xturn span { font-size: 22cqw; font-weight: 800; color: #a066dc; line-height: 1; }
+.xturn b { position: absolute; right: 8%; bottom: 8%; font-size: 7cqw; background: #a066dc; color: #fff; border-radius: 50%; width: 10cqw; height: 10cqw; display: grid; place-items: center; }
+.xflash { position: absolute; background: #fff; animation: xflash .25s; } @keyframes xflash { from { opacity: 1; } to { opacity: .2; } }
+.xslot { position: absolute; z-index: 40; border-radius: 50%; cursor: pointer; border: 3px dashed rgba(160,102,220,.7); }
+.xmark { position: absolute; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1cqw; background: #fff; border: 4px solid #d9e3f0; border-radius: 24px; cursor: pointer; box-shadow: 0 6px 0 #e3e9f2; }
+.xmark span { font-size: 12cqw; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; } .xmark b { font-size: 3cqw; color: #2c3850; }
+.xrest { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2cqw; background: #eef6ff; }
+.xrest-r { width: 12cqw; height: 15cqw; } .xrest-r svg { width: 100%; height: 100%; }
+.xrest b { font-size: 4.4cqw; color: #2c3850; } .xrest-n { font-size: 12cqw; font-weight: 800; color: #3a8de6; line-height: 1; }
+.xrest-d { display: flex; gap: 1cqw; } .xrest-d i { width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: #c9d5e8; } .xrest-d i.on { background: #35b878; }
+.xrest em { font-style: normal; font-weight: 800; color: #f3952a; font-size: 3.4cqw; }
+.xpaper2 { position: absolute; background: #fff; border-radius: 18px; border: 4px solid #e3e9f2; display: grid; place-items: center; } .xpaper2 svg { width: 96%; height: 96%; }
+.xside { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: space-around; background: #fff8ec; border: 3px dashed #e0c9a0; border-radius: 18px; padding: 1cqw 0; }
+.xside span { width: 15cqw; height: 9cqw; display: grid; place-items: center; } .xside span svg { width: 100%; height: 100%; }
+.xside.one { justify-content: center; gap: 1cqw; } .xside em { font-style: normal; font-weight: 800; color: #8a97ab; font-size: 2.6cqw; }
+.xmid { position: absolute; display: grid; place-items: center; border: 3px dashed #c9d5e8; border-radius: 18px; color: #a4afc0; font-weight: 800; font-size: 3cqw; }
+.xarr { position: absolute; display: grid; place-items: center; animation: hgot .4s; } .xarr svg { width: 100%; height: 100%; }
 /* ---------- Okul: çocuk girişi ---------- */
 body.ok-kilit { overflow: hidden; }
 .okg { position: fixed; inset: 0; z-index: 90; background: linear-gradient(160deg, #e9f3ff, #fff6e3); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
@@ -5437,6 +5483,488 @@ tr.okp-bekle td { background: #fff8e8; }
     });
   }
 
+  // ======================================================================
+  // 8. tur (2 Aralık 2026): Masada Dikkat — karo board, pul tablası, bardak, bloklar
+  // Tasarımlar: claude/masada-dikkat.md, -pul.md, -bardak.md, -blok.md (proje belgeleri)
+  // ======================================================================
+  {
+    const XC = { r: ['#e8504a', 'kırmızı', '#b8322c'], y: ['#f6c512', 'sarı', '#c99300'], b: ['#3a8de6', 'mavi', '#1d5f9e'], g: ['#35b878', 'yeşil', '#1f7a4a'], p: ['#a066dc', 'mor', '#6b3fb0'] };
+    const xsh = (R, a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const xpick = (R, a) => a[Math.floor(R() * a.length)];
+    const fast = () => bot() ? .02 : 1;
+    const xsleep = ms => sleep(Math.max(8, ms * fast()));
+    const say = s => { if (!bot() && window.mkSay) mkSay(s); };
+    const good = () => tone(880, .1, 'triangle', .09), bad = () => tone(200, .15, 'square', .05);
+    const center = (word, color) => burst(3.5, 2, color, word);
+    const DIRS = ['up', 'right', 'down', 'left'], DROT = { right: 0, down: 90, left: 180, up: 270 }, DV = { up: [0, 1], down: [0, -1], left: [-1, 0], right: [1, 0] };
+    const cw = d => DIRS[(DIRS.indexOf(d) + 1) % 4];
+    const ANIM = [['🐱', 'Kedi'], ['🐶', 'Köpek'], ['🐰', 'Tavşan'], ['🐻', 'Ayı']];
+    const ROWC = ['#e8504a', '#f3952a', '#f6c512', '#35b878'];
+    const B_GROUND = [['g', 'b', 'y', 'r'], ['y', 'r', 'g', 'b'], ['b', 'g', 'r', 'y'], ['r', 'y', 'b', 'g']]; // [satır alttan][sütun]
+    const A_COL = ['r', 'y', 'b', 'g'];
+    // karo: renkli pahlı kare, ok şeklinde boşluktan zemin görünür
+    const ARROW_D = 'M-24 -7 H4 V-17 L24 0 L4 17 V7 H-24Z';
+    const tileG = (x, y, s, c, d, ground) => `<g transform="translate(${x} ${y}) scale(${s / 60})"><path d="M-27 -30 H27 L30 -27 V27 L27 30 H-27 L-30 27 V-27Z" fill="${XC[c][0]}" stroke="${XC[c][2]}" stroke-width="2.5"/><path d="${ARROW_D}" transform="rotate(${DROT[d]})" fill="${ground ? XC[ground][0] : '#f4f8fd'}" stroke="${XC[c][2]}" stroke-width="2"/></g>`;
+    const tileSvg = (c, d, ground) => `<svg viewBox="-32 -32 64 64" aria-hidden="true">${tileG(0, 0, 60, c, d, ground)}</svg>`;
+    // 4×4 board (y: alttan 0); cells[y][x] = {c,d} ya da null
+    function boardSvg(face, cells, o = {}) {
+      let s = '', S = 20, X0 = 20, Y0 = 4;
+      const cy = y => Y0 + (3 - y) * S;
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
+        const fill = face === 'A' ? XC[A_COL[x]][0] : XC[B_GROUND[y][x]][0];
+        s += `<rect x="${X0 + x * S + .6}" y="${cy(y) + .6}" width="${S - 1.2}" height="${S - 1.2}" rx="2" fill="${fill}" opacity="${face === 'A' ? .55 : .9}"/>`;
+        if (face === 'A') s += `<text x="${X0 + x * S + S / 2}" y="${cy(y) + S / 2 + 3.5}" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">${y + 1}</text>`;
+      }
+      s += `<rect x="${X0}" y="${Y0}" width="${4 * S}" height="${4 * S}" fill="none" stroke="#55657e" stroke-width="1.2" rx="2"/>`;
+      if (o.glow) o.glow.forEach(([x, y]) => { s += `<rect x="${X0 + x * S - 1}" y="${cy(y) - 1}" width="${S + 2}" height="${S + 2}" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="${X0 + x * S - 2.5}" y="${cy(y) - 2.5}" width="${S + 5}" height="${S + 5}" rx="4" fill="none" stroke="#f3952a" stroke-width="1.6"/>`; });
+      if (cells) for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const t = cells[y][x]; if (t) s += tileG(X0 + x * S + S / 2, cy(y) + S / 2, S * .84, t.c, t.d, face === 'B' ? B_GROUND[y][x] : null); }
+      for (let x = 0; x < 4; x++) s += `<text x="${X0 + x * S + S / 2}" y="${Y0 + 4 * S + 11}" font-size="10" text-anchor="middle" class="xem">${ANIM[x][0]}</text>`;
+      for (let y = 0; y < 4; y++) [X0 - 8, X0 + 4 * S + 8].forEach(x => { s += `<circle cx="${x}" cy="${cy(y) + S / 2}" r="5.2" fill="${ROWC[y]}"/><text x="${x}" y="${cy(y) + S / 2 + 2.8}" font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle">${y + 1}</text>`; });
+      s += `<text x="${X0 + 2 * S}" y="${Y0 - .5}" font-size="5" fill="#8a97ab" text-anchor="middle">▲ tablet</text>`;
+      return `<svg viewBox="0 -4 120 102" aria-hidden="true">${s}${o.extra || ''}</svg>`;
+    }
+    // pul tablası 2×2 (sırası saat yönü: SolÜst, SağÜst, SağAlt, SolAlt)
+    const PSLOT = [[34, 34], [66, 34], [66, 66], [34, 66]];
+    function traySvg(pucks, o = {}) {
+      let s = `<circle cx="50" cy="50" r="44" fill="#f7e7cc" stroke="#c98f4f" stroke-width="2.5"/>`;
+      s += `<path d="M50 10 A40 40 0 0 1 88 44" fill="none" stroke="#c98f4f" stroke-width="2" opacity=".6"/><path d="M86 38 L89 46 L81 45Z" fill="#c98f4f" opacity=".6"/><path d="M50 90 A40 40 0 0 1 12 56" fill="none" stroke="#c98f4f" stroke-width="2" opacity=".6"/><path d="M14 62 L11 54 L19 55Z" fill="#c98f4f" opacity=".6"/>`;
+      PSLOT.forEach(([x, y], i) => { s += `<circle cx="${x}" cy="${y}" r="13.5" fill="#e6cfa5" stroke="#b98a55" stroke-width="1.2"/>`; if (o.lit && o.lit[i]) s += `<circle cx="${x}" cy="${y}" r="15.5" fill="${o.lit[i] === 'x' ? '#9aa5b5' : XC[o.lit[i]][0]}" stroke="#fff" stroke-width="2.5" class="xlit"/>`; });
+      (pucks || []).forEach((p, i) => { if (!p) return; const [x, y] = PSLOT[i]; s += p === 'w' ? `<g class="xpk" data-i="${i}"><circle cx="${x}" cy="${y + 1.2}" r="12" fill="#a8723d"/><circle cx="${x}" cy="${y}" r="12" fill="#e2bd86" stroke="#a8723d" stroke-width="1.2"/><path d="M${x - 6} ${y - 3} q6 -3 12 0 M${x - 7} ${y + 3} q7 -3 14 0" stroke="#c99d62" stroke-width="1" fill="none"/></g>` : `<g class="xpk" data-i="${i}"><circle cx="${x}" cy="${y + 1.2}" r="12" fill="${XC[p][2]}"/><circle cx="${x}" cy="${y}" r="12" fill="${XC[p][0]}" stroke="${XC[p][2]}" stroke-width="1.2"/></g>`; });
+      return `<svg viewBox="0 0 100 100" aria-hidden="true">${s}${o.extra || ''}</svg>`;
+    }
+    const lay = () => simEls.layer;
+    const show = html => { lay().innerHTML = html; };
+    async function countdown(st, tok) { const e = absEl(st, 'xcd', pctBox(35, 20, 30, 50)); for (const n of [3, 2, 1]) { if (tok !== runToken) { e.remove(); return; } e.textContent = n; retrigger(e, 'pop'); tone(440 + (3 - n) * 110, .12, 'triangle', .09); await xsleep(800); } e.remove(); }
+    async function bigBtn(st, label, cls, css, tok) { const e = absEl(st, 'xbig ' + (cls || ''), css, label); const r = await waitTap([[e, 1]], 0, 1, tok); e.remove(); return r; }
+    async function needs(st, tok, html, tip) { show(`<div class="xmt">Gerekenler</div>${html}`); setTip(tip || 'Masayı hazırla. Hazır olunca <b>Hazırım</b>a dokun.'); say('Masayı hazırla. Hazır olunca dokun.'); await bigBtn(st, '✋ Hazırım', 'go', pctBox(34, 80, 32, 16), tok); if (tok !== runToken) return false; show(''); await countdown(st, tok); return tok === runToken; }
+    async function rest(st, tok, setNo, sets, secs = 10, extra = '') {
+      for (let k = secs; k > 0; k--) {
+        if (tok !== runToken) return;
+        show(`<div class="xrest"><div class="xrest-r">${ROBOT_SVG}</div><b>Gözlerini dinlendir</b><span class="xrest-n">${k}</span><span class="xrest-d">${Array.from({ length: sets }, (_, i) => `<i class="${i < setNo ? 'on' : ''}"></i>`).join('')}</span>${extra}${k <= 3 ? '<em>Hazır ol!</em>' : ''}</div>`);
+        if (k <= 3) tone(500, .06, 'triangle', .06);
+        await xsleep(1000);
+      }
+      show('');
+    }
+    async function adultMark(st, tok) {
+      show(`<div class="xmt">Nasıl geçti?</div><div class="xmt low2">Yetişkin işaretler</div>`); say('Nasıl geçti?');
+      const m = [['good', '😀', 'Hepsi doğru'], ['ok', '🙂', 'Birkaç hata'], ['hard', '😓', 'Zorlandı']].map(([v, e, t], i) => [absEl(st, 'xmark', pctBox(8 + i * 29, 34, 26, 40), `<span>${e}</span><b>${t}</b>`), v]);
+      const r = await waitTap(m, 0, 'good', tok); m.forEach(([e]) => e.remove()); if (tok !== runToken || r.v === null) return {};
+      trial(r.v === 'good', null, r.v); show('');
+      return r.v === 'good' ? { pass: true, err: 0 } : { pass: false, failText: r.v === 'ok' ? 'Az kaldı! Bu seviyeyi bir kez daha oynayalım.' : 'Bu seviye biraz zor geldi. Bir daha deneyelim.' };
+    }
+    async function checkPair(st, tok, a = '✓ Aynı', b = '✏️ Düzelttim', cls = 'fixb') {
+      const yes = absEl(st, 'xbig ok sm', pctBox(14, 84, 30, 14), a), no = absEl(st, 'xbig ' + cls + ' sm', pctBox(56, 84, 30, 14), b);
+      const r = await waitTap([[yes, 1], [no, 0]], 0, 1, tok); yes.remove(); no.remove(); return r;
+    }
+    // süreli oturum: sets × per kart, arada dinlenme, sonda yetişkin işareti
+    async function timed(st, tok, P, card, onSet) {
+      for (let s = 0; s < P.sets; s++) {
+        if (onSet && !(await onSet(s))) return {};
+        for (let i = 0; i < P.per; i++) {
+          if (tok !== runToken) return {};
+          const ms = card(s, i); tone(700, .03, 'square', .03);
+          await xsleep(ms);
+        }
+        if (s < P.sets - 1) await rest(st, tok, s + 1, P.sets);
+      }
+      if (tok !== runToken) return {};
+      return adultMark(st, tok);
+    }
+    const MASA = { masa: true, floor: 'paper' };
+    const mk = (key, levels, extra) => ATTN_DEF(key, levels, Object.assign({}, MASA, extra));
+    const base = st => { st.classList.add('attn', 'xmasa'); simEls.layer = absEl(st, 'xlay', pctBox(0, 0, 100, 100)); };
+    const askBase = (lbl, id) => `<span class="ask-lbl">${lbl}</span><span class="ask-q" id="${id}"></span><span class="adots"></span>`;
+    const setQ = (id, t) => { const e = $(id); if (e) e.textContent = t; };
+    const lvl = (rows, seedBase) => rows.map(([n, p], i) => [n, Object.assign({ seed: seedBase + i, pass: 0 }, p)]);
+
+    // ------------------------------------------------------------------
+    // 1) Ok Eşle: karoları ekrandaki gibi yere, renge, yöne göre diz
+    SIM_UI.okes = {
+      build: base, ask: () => askBase('Ok Eşle', 'xq1'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage');
+        const tiles = P.tiles.split('').map(c => c);
+        if (!(await needs(st, tok, `<div class="xrow" style="${pctBox(10, 30, 80, 30)}">${tiles.map(c => `<span>${tileSvg(c, 'up')}</span>`).join('')}</div><div class="xmt low">${P.col ? 'Karoları alt alta koy' : 'Karoları yan yana koy'}</div>`))) return;
+        let prev = null, same = {};
+        return timed(st, tok, P, () => {
+          let cur, sig;
+          for (let g = 0; g < 50; g++) {
+            const order = P.move ? xsh(R, tiles) : tiles; cur = order.map((c, i) => { let d = xpick(R, P.dirs); return { c, d }; });
+            sig = cur.map(t => t.c + t.d).join(); if (sig !== prev && cur.every((t, i) => (same[i] || 0) < 3 || !prev || t.d !== prev.split(',')[i].slice(1))) break;
+          }
+          cur.forEach((t, i) => { same[i] = prev && prev.split(',')[i] && prev.split(',')[i].slice(1) === t.d ? (same[i] || 0) + 1 : 0; });
+          prev = sig;
+          show(`<div class="xrow ${P.col ? 'col' : ''}" style="${P.col ? pctBox(38, 4, 24, 92) : pctBox(4, 22, 92, 56)}">${cur.map(t => `<span>${tileSvg(t.c, t.d)}</span>`).join('')}</div>`);
+          return P.ms;
+        });
+      }
+    };
+    const OKES_LEVELS = lvl([
+      ['İki Sarı Karo', { tiles: 'yy', dirs: DIRS, move: 0, ms: 3000 }], ['Mavi Geldi', { tiles: 'yyb', dirs: ['up', 'down'], move: 1, ms: 3000 }],
+      ['Alt Alta', { tiles: 'yybb', dirs: ['left', 'right'], move: 1, col: 1, ms: 3500 }], ['Beş Karo', { tiles: 'yyybb', dirs: ['up', 'down'], move: 1, ms: 4000 }]
+    ].map(([n, p]) => [n, Object.assign({ sets: 3, per: 20 }, p)]), 10100);
+
+    // 2) Renk Asansörü (board A yüzü)
+    SIM_UI.asansor = {
+      build: base, ask: () => askBase('Renk Asansörü', 'xq2'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage');
+        if (!(await needs(st, tok, `<div class="xbrd" style="${pctBox(22, 10, 56, 66)}">${boardSvg('A', null)}</div>`, 'Board\'un <b>A yüzü</b> (renkli sütunlar). Karolar altta, zemin şeridinde.'))) return;
+        let colors = P.set || [], floor = {};
+        const cnt = () => xpick(R, P.counts), MS = { 1: 3000, 2: 4500, 3: 6000, 4: 7000 };
+        return timed(st, tok, P, (s, i) => {
+          const n = Math.min(cnt(), colors.length), pick = xsh(R, colors).slice(0, n);
+          const html = A_COL.map(c => { if (!pick.includes(c)) return '<span class="xac e"></span>'; let f; do { f = 1 + Math.floor(R() * 4); } while (f === floor[c]); floor[c] = f; return `<span class="xac" style="--cc:${XC[c][0]}"><b>${f}</b></span>`; }).join('');
+          show(`<div class="xacs" style="${pctBox(6, 22, 88, 50)}">${html}</div>`);
+          return MS[n] * (P.k || 1);
+        }, async s => {
+          if (P.pairs) { colors = xsh(R, A_COL).slice(0, P.pairs); floor = {}; show(`<div class="xmt">Bu sette bu karolar:</div><div class="xrow" style="${pctBox(25, 30, 50, 34)}">${colors.map(c => `<span>${tileSvg(c, 'up')}</span>`).join('')}</div><div class="xmt low">Karoları zemin şeridine koy</div>`); await xsleep(s === 0 ? 3500 : 1500); }
+          else { colors = P.set; floor = {}; }
+          return tok === runToken;
+        });
+      }
+    };
+    const ASANSOR_LEVELS = lvl([
+      ['Sarı ve Mavi', { set: ['y', 'b'], counts: [1] }], ['Renk Çiftleri', { pairs: 2, counts: [1, 2] }], ['Üçlü Asansör', { pairs: 3, counts: [2, 3] }],
+      ['Dört Asansör', { set: A_COL, counts: [1, 2] }], ['Kalabalık Asansör', { set: A_COL, counts: [2, 3] }], ['Hepsi Birden', { set: A_COL, counts: [4] }]
+    ].map(([n, p]) => [n, Object.assign({ sets: 3, per: 20 }, p)]), 10200);
+
+    // 3) Karo Bulmaca (board B): karo rengi + zemin rengi + yön
+    SIM_UI.karo = {
+      build: base, ask: () => askBase('Karo Bulmaca', 'xq3'),
+      gen(P, R) {
+        const cells = xsh(R, Array.from({ length: 16 }, (_, i) => i)); const out = [], used = { r: 0, y: 0, b: 0, g: 0 };
+        let want = P.n[Math.floor(R() * P.n.length)];
+        const colorsFor = () => { if (P.twin && out.length === 1) return [out[0].c]; return xsh(R, ['r', 'y', 'b', 'g']).filter(c => used[c] < (P.maxSame || 1) && !(P.distinct && out.some(o => o.c === c))); };
+        for (const cell of cells) {
+          if (out.length >= want) break;
+          const x = cell % 4, y = Math.floor(cell / 4), gr = B_GROUND[y][x];
+          const cs = colorsFor().filter(c => c !== gr && !(P.distinctGround && out.some(o => o.g === gr))); if (!cs.length) continue;
+          const c = cs[0]; used[c]++; out.push({ c, g: gr, d: xpick(R, DIRS) });
+        }
+        return out;
+      },
+      cardHtml(t) { return `<div class="xrow wrap" style="${pctBox(4, 10, 92, 66)}">${t.map(o => `<span class="xkb">${tileSvg(o.c, o.d, o.g)}</span>`).join('')}</div>`; },
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'); let ok = 0;
+        if (!(await needs(st, tok, `<div class="xbrd" style="${pctBox(22, 10, 56, 66)}">${boardSvg('B', null)}</div>`, 'Board\'un <b>B yüzü</b> (karışık renkler). 16 karo yanında dursun.'))) return;
+        for (let k = 0; k < P.cards; k++) {
+          if (tok !== runToken) return;
+          const t = this.gen(P, R); setQ('xq3', `Kart ${k + 1} / ${P.cards}`);
+          show(this.cardHtml(t)); if (k === 0) setTip('Karoyu, okun içinden görünen <b>renkteki</b> kareye, <b>aynı yöne</b> bakacak şekilde koy. Bitince <b>Bitti</b>.');
+          const t0 = performance.now();
+          if (P.memory) { await xsleep(P.memory); if (tok !== runToken) return; show('<div class="xmt big">🙈 Aklında tut ve kur</div>'); }
+          const b = await bigBtn(st, '✓ Bitti', 'go sm', pctBox(70, 84, 26, 14), tok); if (tok !== runToken || !b || b.v === null) return;
+          const ms = performance.now() - t0; show(this.cardHtml(t)); say('Doğru mu?');
+          const r = await checkPair(st, tok, '✓ Doğru'); if (tok !== runToken || r.v === null) return;
+          if (r.v) { ok++; trial(true, ms, 'same'); good(); } else { trial(false, ms, 'fix'); tone(420, .1, 'triangle', .06); }
+          await xsleep(400);
+        }
+        return { pass: ok >= Math.ceil(P.cards * .8), err: P.cards - ok, failText: `${ok} kart doğru. ${Math.ceil(P.cards * .8)} doğru olunca sonraki seviye açılır.` };
+      }
+    };
+    const KARO_LEVELS = lvl([
+      ['İki Karo', { n: [2], distinct: 1, distinctGround: 1 }], ['Üç Karo', { n: [3], maxSame: 1 }], ['Dört Karo', { n: [4], maxSame: 1 }],
+      ['Aynı Renkten İki', { n: [4], maxSame: 2, twin: 1 }], ['Beş Altı Karo', { n: [5, 6], maxSame: 3 }], ['Hafızadan', { n: [5, 6], maxSame: 3, memory: 10000 }]
+    ].map(([n, p]) => [n, Object.assign({ cards: 10 }, p)]), 10300);
+
+    // 4) Çevir (board B): değişimleri izle, sonda hayvanın yolunu bul
+    const pathOf = (cells, x) => { let y = 0, seen = new Set(), steps = 0; for (; ;) { const k = x + ',' + y; if (seen.has(k)) return null; seen.add(k); steps++; const d = cells[y][x].d, [dx, dy] = DV[d]; x += dx; y += dy; if (y < 0 || y > 3) return null; if (x < 0 || x > 3) return { row: y, steps, cells: [...seen] }; } };
+    SIM_UI.cevir = {
+      build: base, ask: () => askBase('Çevir', 'xq4'),
+      gen(P, R) {
+        for (let g = 0; g < 400; g++) {
+          // renkler: her renk 4 kez, zeminle aynı olmasın
+          let sg; do { sg = xsh(R, ['r', 'y', 'b', 'g']); } while (['r', 'y', 'b', 'g'].some((c, i) => sg[i] === c)); const MAPC = { r: sg[0], y: sg[1], b: sg[2], g: sg[3] }; const cols = Array.from({ length: 16 }, (_, i) => MAPC[B_GROUND[Math.floor(i / 4)][i % 4]]); // her renk 4 kez, zeminle aynı değil
+          const start = [0, 1, 2, 3].map(y => [0, 1, 2, 3].map(x => ({ c: cols[y * 4 + x], d: xpick(R, DIRS) })));
+          const cur = start.map(r => r.map(t => ({ ...t }))), changes = [];
+          if (P.kind === 'color') {
+            for (let k = 0; k < P.n; k++) { const c = R() < .2 && k > 0 ? 'x' : xpick(R, ['r', 'y', 'b', 'g']); changes.push({ color: c }); if (c !== 'x') cur.forEach(r => r.forEach(t => { if (t.c === c) t.d = cw(t.d); })); }
+          } else {
+            const order = P.kind === 'quarter' ? Array.from({ length: P.n }, () => Math.floor(R() * 16)) : xsh(R, Array.from({ length: 16 }, (_, i) => i));
+            const per = P.per || 1;
+            for (let k = 0; k < order.length; k += per) {
+              const grp = order.slice(k, k + per).map(i => { const x = i % 4, y = Math.floor(i / 4), t = cur[y][x]; t.d = P.kind === 'quarter' ? cw(t.d) : xpick(R, DIRS.filter(d => d !== t.d)); return { x, y, d: t.d }; });
+              changes.push({ cells: grp });
+            }
+          }
+          const ok = [0, 1, 2, 3].map(x => [x, pathOf(cur, x)]).filter(([, p]) => p && p.steps >= 4);
+          if (ok.length) { const [ax, p] = xpick(R, ok); return { start, changes, final: cur, ax, row: p.row, path: p }; }
+        }
+      },
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'); let okN = 0;
+        for (let task = 0; task < P.tasks; task++) {
+          if (tok !== runToken) return;
+          const T = this.gen(P, R); setQ('xq4', `Görev ${task + 1} / ${P.tasks}`);
+          show(`<div class="xbrd" style="${pctBox(16, 2, 68, 78)}">${boardSvg('B', T.start)}</div>`);
+          setTip('Board\'u ekrandaki gibi kur: her karede bir karo, aynı yönde. Hazır olunca <b>Hazırım</b>.'); if (task === 0) say('Board\'u ekrandaki gibi kur.');
+          await bigBtn(st, '✋ Hazırım', 'go sm', pctBox(70, 84, 26, 14), tok); if (tok !== runToken) return;
+          await countdown(st, tok);
+          const cur = T.start.map(r => r.map(t => ({ ...t })));
+          setTip(P.kind === 'color' ? 'Çakan renkteki 4 karonun hepsini saat yönünde çeyrek çevir. <b>Gri</b>: dokunma!' : P.kind === 'quarter' ? 'Çakan karoyu saat yönünde çeyrek çevir.' : 'Değişen karoyu masada da çevir.');
+          for (const ch of T.changes) {
+            if (tok !== runToken) return;
+            if (ch.color) { if (ch.color !== 'x') cur.forEach(r => r.forEach(t => { if (t.c === ch.color) t.d = cw(t.d); })); show(`<div class="xcirc2" style="${pctBox(32, 14, 36, 48)};--cc:${ch.color === 'x' ? '#9aa5b5' : XC[ch.color][0]}">${ch.color === 'x' ? '✋' : '↻'}</div>`); }
+            else {
+              ch.cells.forEach(c => { cur[c.y][c.x].d = c.d; });
+              if (P.view === 'board' || P.view === 'glow') show(`<div class="xbrd" style="${pctBox(16, 2, 68, 78)}">${boardSvg('B', cur, P.view === 'glow' ? { glow: ch.cells.map(c => [c.x, c.y]) } : {})}</div>`);
+              else show(`<div class="xcoord" style="${pctBox(14, 18, 72, 50)}">${ch.cells.map(c => `<span><b>${ANIM[c.x][0]}</b><i style="background:${ROWC[c.y]}">${c.y + 1}</i>${P.view === 'coord' ? `<em>${tileSvg(cur[c.y][c.x].c, c.d)}</em>` : '<em class="q">↻</em>'}</span>`).join('')}</div>`);
+            }
+            tone(640, .05, 'triangle', .06); await xsleep(P.ms); show(''); await xsleep(250);
+          }
+          if (tok !== runToken) return;
+          const A = ANIM[T.ax];
+          show(`<div class="xmt big2">${A[0]} ${A[1]} hangi sayıya gidecek?</div>`); setTip('Board\'daki okları parmağınla izle, sonra sayıya dokun.'); say(`${A[1]} hangi sayıya gidecek?`);
+          const btns = [0, 1, 2, 3].map(y => [absEl(st, 'xnum', pctBox(14 + y * 19, 46, 15, 22), `<b style="background:${ROWC[y]}">${y + 1}</b>`), y]);
+          const r = await waitTap(btns, 0, T.row, tok); btns.forEach(([e]) => e.remove()); if (tok !== runToken || r.v === null) return;
+          const okk = r.v === T.row; if (okk) okN++;
+          trial(okk, r.rt, okk ? 'hit' : 'wrong'); okk ? good() : bad();
+          // hayvanın yolu
+          const pts = T.path.cells.map(k => k.split(',').map(Number));
+          for (let k = 1; k <= pts.length; k++) {
+            if (tok !== runToken) return;
+            const trail = pts.slice(0, k).map(([x, y]) => `<circle cx="${20 + x * 20 + 10}" cy="${4 + (3 - y) * 20 + 10}" r="3" fill="${okk ? '#35b878' : '#e8504a'}" opacity=".85"/>`).join('');
+            const [hx, hy] = pts[k - 1];
+            show(`<div class="xbrd" style="${pctBox(16, 2, 68, 78)}">${boardSvg('B', T.final, { extra: trail + `<text x="${30 + hx * 20}" y="${4 + (3 - hy) * 20 + 14}" font-size="12" text-anchor="middle" class="xem">${A[0]}</text>` })}</div>`);
+            tone(500 + k * 30, .05, 'sine', .05); await xsleep(320);
+          }
+          center(okk ? `${T.row + 1}!` : `${T.row + 1} olmalıydı`, okk ? '#35b878' : '#e8504a'); await xsleep(1600);
+          if (task < P.tasks - 1) await rest(st, tok, task + 1, P.tasks);
+        }
+        return { pass: okN >= 3, err: P.tasks - okN, failText: `${okN} görev doğru. 3 doğru olunca sonraki seviye açılır.` };
+      }
+    };
+    const CEVIR_LEVELS = lvl([
+      ['Parlayan Kare', { view: 'glow', kind: 'once', ms: 3000 }], ['Farkı Bul', { view: 'board', kind: 'once', ms: 3000 }], ['Sadece Koordinat', { view: 'coord', kind: 'once', ms: 4000 }],
+      ['Çeyrek Tur', { view: 'quarter', kind: 'quarter', n: 16, ms: 3000 }], ['İki Karo Birden', { view: 'board', kind: 'once', per: 2, ms: 4000 }], ['Renk Çakması', { kind: 'color', n: 11, ms: 3000 }]
+    ].map(([n, p]) => [n, Object.assign({ tasks: 4 }, p)]), 10400);
+
+    // ------------------------------------------------------------------
+    // Pul tablası ortakları
+    const PUCKS = ['r', 'y', 'b', 'g'];
+    const rotP = (a, k) => { k = ((k % 4) + 4) % 4; return a.map((_, i) => a[(i - k + 4) % 4]); }; // k>0 saat yönü
+    const trayBox = (pucks, o) => `<div class="xtray" style="${pctBox(25, 2, 50, 66.7)}">${traySvg(pucks, o)}</div>`;
+    const ADJ = [[0, 1], [1, 2], [2, 3], [3, 0]], DIAG = [[0, 2], [1, 3]];
+
+    // 5) Dönen Pullar
+    SIM_UI.donen = {
+      build: base, ask: () => askBase('Dönen Pullar', 'xq5'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'); let cur = xsh(R, PUCKS);
+        if (!(await needs(st, tok, trayBox(cur) + `<div class="xmt low">4 pulu tablaya böyle koy</div>`))) return;
+        return timed(st, tok, P, () => {
+          const gray = P.gray && R() < .2, dir = R() < .5 || !P.both ? 1 : -1, steps = P.two && R() < .4 ? 2 : 1;
+          if (gray) { show(trayBox(cur, { extra: `<text x="50" y="57" font-size="22" text-anchor="middle" fill="#9aa5b5" font-weight="800">⟳</text>` }) + `<div class="xmt low">Gri: bekle</div>`); return P.ms; }
+          const next = rotP(cur, dir * steps);
+          if (P.anim) { show(`<div class="xtray spin" style="${pctBox(25, 2, 50, 66.7)};--rot:${dir * steps * 90}deg;--spd:${Math.min(900, P.ms * .35)}ms">${traySvg(cur)}</div>`); setTimeout(() => { if (simEls.layer && simEls.layer.firstChild) show(trayBox(next)); }, Math.min(900, P.ms * .35) * fast() + 30); }
+          else show(`<div class="xturn" style="${pctBox(30, 6, 40, 60)}"><span>${dir > 0 ? '↻' : '↺'}</span>${steps > 1 ? '<b>2</b>' : ''}</div>`);
+          cur = next; return P.ms;
+        });
+      }
+    };
+    const DONEN_LEVELS = lvl([
+      ['Saat Yönü', { anim: 1, ms: 4000 }], ['İki Yöne', { anim: 1, both: 1, ms: 4000 }], ['Hızlanan Daire', { anim: 1, both: 1, ms: 3000 }],
+      ['Bir mi İki mi?', { anim: 1, both: 1, two: 1, ms: 4000 }], ['Kafanda Döndür', { anim: 0, both: 1, two: 1, ms: 4000 }], ['Gri Ok: Bekle', { anim: 0, both: 1, two: 1, gray: 1, ms: 3000 }]
+    ].map(([n, p]) => [n, Object.assign({ sets: 3, per: 20 }, p)]), 10500);
+
+    // 6) Yer Değiştir
+    SIM_UI.yerdeg = {
+      build: base, ask: () => askBase('Yer Değiştir', 'xq6'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'); let cur = xsh(R, PUCKS);
+        if (!(await needs(st, tok, trayBox(cur) + `<div class="xmt low">4 pulu tablaya böyle koy</div>`))) return;
+        return timed(st, tok, P, () => {
+          if (P.mix && R() < .35) { const dir = R() < .5 ? 1 : -1; cur = rotP(cur, dir); show(`<div class="xturn" style="${pctBox(30, 6, 40, 60)}"><span>${dir > 0 ? '↻' : '↺'}</span></div>`); return P.ms; }
+          const pairs = P.diag ? [...ADJ, ...DIAG] : ADJ; const sw = [xpick(R, pairs)];
+          if (P.double) { const rest2 = pairs.filter(([a, b]) => !sw[0].includes(a) && !sw[0].includes(b)); if (rest2.length) sw.push(xpick(R, rest2)); }
+          const next = [...cur]; sw.forEach(([a, b]) => { [next[a], next[b]] = [next[b], next[a]]; });
+          if (P.anim) { show(trayBox(cur, { extra: sw.map(([a, b]) => `<path d="M${PSLOT[a][0]} ${PSLOT[a][1]} Q50 50 ${PSLOT[b][0]} ${PSLOT[b][1]}" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 3" fill="none"/>`).join('') })); setTimeout(() => { if (simEls.layer) show(trayBox(next)); }, 700 * fast()); }
+          else { show(`<div class="xflash" style="${pctBox(0, 0, 100, 100)}"></div>`); setTimeout(() => { if (simEls.layer) show(trayBox(next)); }, 220 * fast()); }
+          cur = next; return P.ms;
+        });
+      }
+    };
+    const YERDEG_LEVELS = lvl([
+      ['Yan Yana Değiş', { anim: 1, ms: 4000 }], ['Flaşta Değiş', { anim: 0, ms: 4000 }], ['Çapraz da Var', { anim: 0, diag: 1, ms: 4000 }],
+      ['Hızlı Flaş', { anim: 0, diag: 1, ms: 3000 }], ['Dön ya da Değiş', { anim: 0, diag: 1, mix: 1, ms: 4000 }], ['Çift Değişim', { anim: 0, diag: 1, double: 1, ms: 4000 }]
+    ].map(([n, p]) => [n, Object.assign({ sets: 3, per: 20 }, p)]), 10600);
+
+    // 7) Pulu Takip Et
+    SIM_UI.pultakip = {
+      build: base, ask: () => askBase('Pulu Takip Et', 'xq7'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'); let okN = 0;
+        for (let task = 0; task < P.tasks; task++) {
+          if (tok !== runToken) return;
+          let cur = xsh(R, PUCKS); const tg = xsh(R, PUCKS).slice(0, P.two ? 2 : 1);
+          setQ('xq7', `Görev ${task + 1} / ${P.tasks}`);
+          show(trayBox(cur) + `<div class="xmt low">${tg.map(c => XC[c][1]).join(' ve ')} pulu takip et!</div>`); say(tg.map(c => XC[c][1]).join(' ve ') + ' pulu takip et!');
+          setTip('Pulları tablaya ekrandaki gibi koy. Hazır olunca <b>Hazırım</b>.');
+          await bigBtn(st, '✋ Hazırım', 'go sm', pctBox(70, 84, 26, 14), tok); if (tok !== runToken) return;
+          show(trayBox(['w', 'w', 'w', 'w']) + `<div class="xmt low">Pulları ters çevir</div>`); setTip('Bütün pulları ters çevir. Sonra ekrandaki değişimleri sen de yap.'); await xsleep(2500);
+          for (let s = 0; s < P.swaps; s++) {
+            if (tok !== runToken) return;
+            if (P.rot && R() < .3) { const dir = R() < .5 ? 1 : -1; cur = rotP(cur, dir); show(`<div class="xtray spin" style="${pctBox(25, 2, 50, 66.7)};--rot:${dir * 90}deg;--spd:${P.ms * .8}ms">${traySvg(['w', 'w', 'w', 'w'])}</div>`); }
+            else { const [a, b] = xpick(R, P.diag ? [...ADJ, ...DIAG] : ADJ); [cur[a], cur[b]] = [cur[b], cur[a]]; show(trayBox(['w', 'w', 'w', 'w'], { extra: `<path d="M${PSLOT[a][0]} ${PSLOT[a][1]} Q50 50 ${PSLOT[b][0]} ${PSLOT[b][1]}" stroke="#f3952a" stroke-width="3" fill="none"/><path d="M${PSLOT[b][0]} ${PSLOT[b][1]} Q50 50 ${PSLOT[a][0]} ${PSLOT[a][1]}" stroke="#3a8de6" stroke-width="3" fill="none" stroke-dasharray="4 3"/>` })); }
+            tone(420, .05, 'sine', .05); await xsleep(P.ms); show(trayBox(['w', 'w', 'w', 'w'])); await xsleep(300);
+          }
+          for (const c of tg) {
+            if (tok !== runToken) return;
+            show(trayBox(['w', 'w', 'w', 'w']) + `<div class="xmt low">${XC[c][1].replace(/^./, m => m.toUpperCase())} pul nerede? Yuvaya dokun.</div>`); say(XC[c][1] + ' pul nerede?');
+            const hits = PSLOT.map(([x, y], i) => [absEl(st, 'xslot', `left:${25 + (x - 15) / 2}%;top:${2 + (y - 15) * .667}%;width:15%;height:20%`), i]);
+            const r = await waitTap(hits, 0, cur.indexOf(c), tok); hits.forEach(([e]) => e.remove()); if (tok !== runToken || r.v === null) return;
+            const ok = cur[r.v] === c; if (ok) okN += 1 / tg.length; trial(ok, r.rt, ok ? 'hit' : 'wrong'); ok ? good() : bad();
+            show(trayBox(cur.map((p, i) => i === cur.indexOf(c) || i === r.v ? p : 'w')) + `<div class="xmt low">${ok ? 'Buldun!' : 'Buradaydı!'} Pulunu çevir, bak.</div>`); await xsleep(1800);
+          }
+          if (task < P.tasks - 1) await rest(st, tok, task + 1, P.tasks);
+        }
+        return { pass: okN >= P.tasks - 1 - 1e-9, err: Math.round(P.tasks - okN), failText: `${Math.round(okN)} görev doğru. Bir daha deneyelim!` };
+      }
+    };
+    const PULTAKIP_LEVELS = lvl([
+      ['Üç Değişim', { swaps: 3, ms: 1500 }], ['Beş Değişim', { swaps: 5, ms: 1500 }], ['Çapraz Geldi', { swaps: 5, diag: 1, ms: 1000 }],
+      ['Daire Döner', { swaps: 5, diag: 1, rot: 1, ms: 1000 }], ['İki Hedef', { swaps: 5, diag: 1, two: 1, ms: 1000 }], ['Hızlı Takip', { swaps: 8, diag: 1, rot: 1, ms: 800 }]
+    ].map(([n, p]) => [n, Object.assign({ tasks: 6 }, p)]), 10700);
+
+    // 8) Pul Yakala
+    SIM_UI.pulyakala = {
+      build: base, ask: () => askBase('Pul Yakala', 'xq8'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'); let tray = [null, null, null, null], cnt = 0;
+        if (!(await needs(st, tok, trayBox([null, null, null, null]) + `<div class="xmt low">Tabla boş, 4 pul depoda</div>`))) return;
+        return timed(st, tok, P, () => {
+          cnt++;
+          if (tray.every(Boolean) || cnt % 5 === 0) { const html = trayBox(tray) + `<div class="xmt low">${tray.every(Boolean) ? 'Tablan böyle mi? Sonra pulları depoya koy.' : 'Tablan böyle mi?'}</div>`; if (tray.every(Boolean)) tray = [null, null, null, null]; show(html); return 2500; }
+          const lit = [null, null, null, null];
+          const free = [0, 1, 2, 3].filter(i => !tray[i]), inDepot = PUCKS.filter(c => !tray.includes(c)), full = [0, 1, 2, 3].filter(i => tray[i]);
+          const mode = P.gray && R() < .2 ? 'gray' : P.back && full.length && R() < .3 ? 'back' : 'put';
+          if (mode === 'gray') lit[xpick(R, [0, 1, 2, 3])] = 'x';
+          else if (mode === 'back') { const i = xpick(R, full); lit[i] = tray[i]; tray[i] = null; }
+          else { const n = Math.min(P.two ? 2 : 1, free.length, inDepot.length); const fs = xsh(R, free).slice(0, n), cs = xsh(R, inDepot).slice(0, n); fs.forEach((i, k) => { lit[i] = cs[k]; tray[i] = cs[k]; }); }
+          show(trayBox(null, { lit }) + (mode === 'back' ? '<div class="xmt low">Dolu yuva yandı: pulu depoya geri al!</div>' : ''));
+          return P.ms;
+        });
+      }
+    };
+    const PULYAKALA_LEVELS = lvl([
+      ['Yanan Yuva', { ms: 3000 }], ['Daha Hızlı', { ms: 2000 }], ['Gri: Dokunma', { gray: 1, ms: 2500 }],
+      ['Geri Al', { back: 1, ms: 2500 }], ['İki Yuva', { two: 1, ms: 3000 }], ['Karışık ve Hızlı', { gray: 1, back: 1, ms: 2000 }]
+    ].map(([n, p]) => [n, Object.assign({ sets: 3, per: 20 }, p)]), 10800);
+
+    // ------------------------------------------------------------------
+    // 9) Bardak Kule: önden görünüş
+    const CUP = (c, m) => { const col = XC[c][0], dk = XC[c][2]; const body = m === 'u' ? 'M6 4 H34 L29 44 H11Z' : 'M11 4 H29 L34 44 H6Z'; const rim = m === 'u' ? `<rect x="4" y="2" width="32" height="5" rx="2" fill="${dk}"/>` : `<rect x="4" y="41" width="32" height="5" rx="2" fill="${dk}"/>`; return `<path d="${body}" fill="${col}" stroke="${dk}" stroke-width="1.5"/>${rim}`; };
+    function cupsSvg(items) {
+      // item: {c, x (0-4, yarımlar olabilir), lv, m:'u'|'d'|'l'|'r', nest:[renkler]}
+      let s = ''; const W = 48, H = 46;
+      items.forEach(it => {
+        const x = 8 + it.x * W, y = 120 - (it.lv + 1) * H;
+        if (it.m === 'l' || it.m === 'r') s += `<g transform="translate(${x + 22} ${y + 26}) rotate(${it.m === 'r' ? -90 : 90}) translate(-20 -24)">${CUP(it.c, 'u')}</g>`;
+        else { s += `<g transform="translate(${x + 2} ${y})">${CUP(it.c, it.m)}`; (it.nest || []).forEach((nc, k) => { s += it.m === 'd' ? `<rect x="11" y="${-3.6 - k * 4}" width="18" height="3.6" rx="1.5" fill="${XC[nc][0]}" stroke="${XC[nc][2]}" stroke-width=".8"/>` : `<rect x="3" y="${-3 - k * 4}" width="34" height="3.4" rx="1.5" fill="${XC[nc][0]}" stroke="${XC[nc][2]}" stroke-width=".8"/>`; }); s += '</g>'; }
+      });
+      return `<svg viewBox="0 0 250 132" aria-hidden="true"><path d="M2 122 H248" stroke="#c9b28a" stroke-width="3"/>${s}</svg>`;
+    }
+    const BK = {
+      sira: (R, ms) => xsh(R, PUCKS).map((c, i) => ({ c, x: .5 + i, lv: 0, m: ms ? xpick(R, ['u', 'd']) : 'd' })),
+      kule: R => { const c = xsh(R, PUCKS), t = R() < .5; return [{ c: c[0], x: .5, lv: 0, m: t ? 'u' : 'd' }, { c: c[1], x: .5, lv: 1, m: 'd' }, { c: c[2], x: 2.5, lv: 0, m: 'd' }, { c: c[3], x: 2.5, lv: 1, m: 'd' }].map((o, i) => i === 0 && !t ? o : o); },
+      kumsaati: R => { const c = xsh(R, PUCKS); return [{ c: c[0], x: 1, lv: 0, m: 'u' }, { c: c[1], x: 1, lv: 1, m: 'd' }, { c: c[2], x: 3, lv: 0, m: xpick(R, ['u', 'd']) }, { c: c[3], x: 2, lv: 0, m: 'd' }]; },
+      piramit: R => { const c = xsh(R, PUCKS); return R() < .6 ? [{ c: c[0], x: .5, lv: 0, m: 'd' }, { c: c[1], x: 1.5, lv: 0, m: 'd' }, { c: c[2], x: 2.5, lv: 0, m: 'd' }, { c: c[3], x: xpick(R, [1, 2]), lv: 1, m: 'd' }] : [{ c: c[0], x: .5, lv: 0, m: 'd' }, { c: c[1], x: 1.5, lv: 0, m: 'd' }, { c: c[2], x: 1, lv: 1, m: 'd' }, { c: c[3], x: 3.2, lv: 0, m: xpick(R, ['u', 'd']) }]; },
+      icice: R => { const c = xsh(R, PUCKS), m = xpick(R, ['u', 'd']); return R() < .5 ? [{ c: c[0], x: 1, lv: 0, m, nest: [c[1], c[2]] }, { c: c[3], x: 2.6, lv: 0, m: xpick(R, ['u', 'd']) }] : [{ c: c[0], x: 1, lv: 0, m, nest: [c[1]] }, { c: c[2], x: 2.6, lv: 0, m: xpick(R, ['u', 'd']), nest: [c[3]] }]; },
+      yatik: R => { const c = xsh(R, PUCKS); return [{ c: c[0], x: .4, lv: 0, m: xpick(R, ['l', 'r']) }, { c: c[1], x: 1.5, lv: 0, m: 'd' }, { c: c[2], x: 1.5, lv: 1, m: 'd' }, { c: c[3], x: 2.7, lv: 0, m: xpick(R, ['l', 'r']) }]; }
+    };
+    SIM_UI.bardak = {
+      build: base, ask: () => askBase('Bardak Kule', 'xq9'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'); let fix = 0, prev = '';
+        const draw = items => show(`<div class="xpaper2" style="${pctBox(4, 4, 92, 76)}">${cupsSvg(items)}</div>`);
+        if (!(await needs(st, tok, `<div class="xpaper2" style="${pctBox(10, 14, 80, 60)}">${cupsSvg(BK.sira(R, 0))}</div>`, '4 bardağı yan yana, ağzı aşağı diz. Hazır olunca <b>Hazırım</b>.'))) return;
+        for (let k = 0; k < P.cards; k++) {
+          if (tok !== runToken) return;
+          let items; for (let g = 0; g < 30; g++) { items = BK[xpick(R, P.kinds)](R, P.mouth); if (JSON.stringify(items) !== prev) break; } prev = JSON.stringify(items);
+          setQ('xq9', `Kart ${k + 1} / ${P.cards}`); draw(items);
+          if (k === 0) { setTip('Bardakları ekrandaki gibi kur: renk, yer, ağız yönü, kat. Bitince <b>Bitti</b>.'); say('Bardakları ekrandaki gibi kur.'); }
+          if (P.timed) { await xsleep(P.timed); continue; }
+          const t0 = performance.now();
+          if (P.memory) { await xsleep(P.memory); if (tok !== runToken) return; show('<div class="xmt big">🙈 Aklında tut ve kur</div>'); }
+          const b = await bigBtn(st, '✓ Bitti', 'go sm', pctBox(70, 84, 26, 14), tok); if (tok !== runToken || !b || b.v === null) return;
+          const ms = performance.now() - t0; draw(items); say('Seninki aynı mı?');
+          const r = await checkPair(st, tok); if (tok !== runToken || r.v === null) return;
+          if (r.v) { trial(true, ms, 'same'); good(); } else { fix++; trial(false, ms, 'fix'); tone(420, .1, 'triangle', .06); }
+          await xsleep(400);
+        }
+        if (P.timed) return adultMark(st, tok);
+        return { pass: true, err: fix };
+      }
+    };
+    const BARDAK_LEVELS = lvl([
+      ['Renk Sırası', { kinds: ['sira'] }], ['Ağız Yukarı Aşağı', { kinds: ['sira'], mouth: 1 }], ['İki Katlı Kule', { kinds: ['kule', 'kumsaati'] }], ['Piramit', { kinds: ['piramit'] }],
+      ['İç İçe', { kinds: ['icice'] }], ['Yatık Bardaklar', { kinds: ['yatik'] }], ['Hafızadan', { kinds: ['kule', 'kumsaati', 'piramit'], memory: 5000 }], ['Hızlı Kur', { kinds: ['sira', 'kule', 'piramit'], mouth: 1, timed: 8000 }]
+    ].map(([n, p]) => [n, Object.assign({ cards: 10 }, p)]), 10900);
+
+    // 10) Ortaya Al: sağdan ve soldan renkli oklarla blok getir, sonda 2 blok kalır
+    const BLOCK = c => `<svg viewBox="0 0 100 60" aria-hidden="true"><path d="M10 22 L22 10 H92 L80 22Z" fill="${XC[c][0]}" opacity=".75"/><path d="M80 22 L92 10 V44 L80 56Z" fill="${XC[c][2]}"/><rect x="10" y="22" width="70" height="34" rx="3" fill="${XC[c][0]}" stroke="${XC[c][2]}" stroke-width="2"/></svg>`;
+    const CURVE = (side, c) => { const col = c === 'x' ? '#9aa5b5' : XC[c][0]; const d = side === 'L' ? 'M12 88 C12 40 40 26 70 30' : 'M88 88 C88 40 60 26 30 30'; const head = side === 'L' ? 'M64 16 L84 31 L62 44Z' : 'M36 16 L16 31 L38 44Z'; return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}" stroke="${col}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="${head}" fill="${col}"/></svg>`; };
+    SIM_UI.ortaya = {
+      build: base, ask: () => askBase('Ortaya Al', 'xq10'),
+      async play(L, tok) {
+        const P = L.P, R = mulberry(P.seed), st = $('stage'); let okN = 0;
+        for (let round = 0; round < P.rounds; round++) {
+          if (tok !== runToken) return;
+          const left = xsh(R, P.set), right = xsh(R, P.set); setQ('xq10', `Tur ${round + 1} / ${P.rounds}`);
+          show(`<div class="xmt">${round === 0 ? 'Blokları masaya böyle diz:' : 'Blokları geri diz:'}</div><div class="xside" style="${pctBox(3, 16, 24, 70)}">${left.map(c => `<span>${BLOCK(c)}</span>`).join('')}</div><div class="xmid" style="${pctBox(34, 30, 32, 40)}">orta</div><div class="xside" style="${pctBox(73, 16, 24, 70)}">${right.map(c => `<span>${BLOCK(c)}</span>`).join('')}</div>`);
+          setTip('Solda ve sağda bloklar, ortası boş. Hazır olunca <b>Hazırım</b>.'); if (round === 0) say('Blokları sola ve sağa diz. Hazır olunca dokun.');
+          await bigBtn(st, '✋ Hazırım', 'go sm', pctBox(37, 84, 26, 14), tok); if (tok !== runToken) return;
+          show(''); await countdown(st, tok); if (tok !== runToken) return;
+          const keepL = xpick(R, left), keepR = xpick(R, right);
+          const callsL = xsh(R, left.filter(c => c !== keepL)).map(c => ['L', c]), callsR = xsh(R, right.filter(c => c !== keepR)).map(c => ['R', c]);
+          let cards = [];
+          if (P.pair) { const n = Math.max(callsL.length, callsR.length); for (let k = 0; k < n; k++) cards.push([callsL[k], callsR[k]].filter(Boolean)); }
+          else cards = xsh(R, [...callsL, ...callsR]).map(x => [x]);
+          if (P.gray) { const ng = Math.max(1, Math.round(cards.length * .25)); for (let k = 0; k < ng; k++) cards.splice(1 + Math.floor(R() * (cards.length - 1)), 0, [[xpick(R, ['L', 'R']), 'x']]); }
+          setTip('Ok hangi taraftan geliyorsa o taraftaki, o renkteki bloğu ortaya al. <b>Gri</b> ok: alma!');
+          for (const cd of cards) {
+            if (tok !== runToken) return;
+            show(cd.map(([side, c]) => `<div class="xarr" style="${side === 'L' ? pctBox(6, 10, 42, 56) : pctBox(52, 10, 42, 56)}">${CURVE(side, c)}</div>`).join(''));
+            tone(cd.some(x => x[1] === 'x') ? 240 : 620, .08, 'triangle', .07);
+            await xsleep(P.ms * (cd.length > 1 ? 1.4 : 1)); show(''); await xsleep(260);
+          }
+          show(`<div class="xmt big">👀 Solda ve sağda hangi bloklar kaldı?</div>`); say('Solda ve sağda hangi bloklar kaldı?'); await xsleep(2200); if (tok !== runToken) return;
+          show(`<div class="xmt">Kalması gereken bloklar:</div><div class="xside one" style="${pctBox(8, 24, 26, 34)}"><span>${BLOCK(keepL)}</span><em>solda</em></div><div class="xside one" style="${pctBox(66, 24, 26, 34)}"><span>${BLOCK(keepR)}</span><em>sağda</em></div>`);
+          const r = await checkPair(st, tok, '✓ Aynı', '✗ Farklı', 'no'); if (tok !== runToken || r.v === null) return;
+          if (r.v) { okN++; trial(true, r.rt, 'hit'); good(); } else { trial(false, r.rt, 'wrong'); tone(330, .15, 'triangle', .06); }
+          await xsleep(900);
+        }
+        return { pass: okN >= P.rounds - 1, err: P.rounds - okN, failText: `${okN} tur doğru. Bir daha deneyelim!` };
+      }
+    };
+    const ORTAYA_LEVELS = lvl([
+      ['Üçer Blok', { set: ['r', 'y', 'b'], ms: 4000 }], ['Dörder Blok', { set: PUCKS, ms: 3500 }], ['İki Ok Birden', { set: PUCKS, pair: 1, ms: 4000 }],
+      ['Hızlan', { set: PUCKS, ms: 2500 }], ['Gri Ok: Alma', { set: PUCKS, gray: 1, ms: 3000 }], ['Beşer Blok', { set: [...PUCKS, 'p'], pair: 1, gray: 1, ms: 3500 }]
+    ].map(([n, p]) => [n, Object.assign({ rounds: 4 }, p)]), 11000);
+
+    // ------------------------------------------------------------------
+    const KEYS2 = ['okes', 'asansor', 'karo', 'cevir', 'donen', 'yerdeg', 'pultakip', 'pulyakala', 'bardak', 'ortaya'];
+    KEYS2.forEach(k => { SIMS.G[k] = { parse: ([name, P]) => ({ name, par: 0, P }), init: () => ({}), robots: () => [], act: () => [], done: () => false }; });
+    const lg = (svg, name) => `<svg viewBox="0 0 40 40" aria-hidden="true">${svg}</svg><span>${name}</span>`;
+    const sec1 = L => L.map((l, i) => [i, l[0]]);
+    const tips = (arr) => Object.fromEntries(arr.map((t, i) => [i, t]));
+    const T1 = 'Her kart birkaç saniye görünür; 20 karttan sonra 10 saniye mola. Sonunda yetişkin nasıl geçtiğini işaretler.';
+    Object.assign(GAME_DEFS, {
+      okes: mk('okes', OKES_LEVELS, { sections: sec1(OKES_LEVELS), tips: tips(['Ok boşluklu karolar masada. Yeşil bayrağa bas. Karoları ekrandaki gibi çevir! ' + T1, 'Mavi karo da geldi; yerler değişiyor.', 'Karolar alt alta: sağ ya da sol.', 'Beş karo: yerler ve yönler değişir.']), logo: lg(tileG(20, 20, 30, 'y', 'right'), 'Ok Eşle') }),
+      asansor: mk('asansor', ASANSOR_LEVELS, { sections: sec1(ASANSOR_LEVELS), tips: tips(['Board\'un A yüzü. Yeşil bayrağa bas. Ekranda <b>sarı 2</b> çıkarsa sarı karoyu sarı sütunun 2. katına kaydır! ' + T1, 'Her sette başka iki renk.', 'Her sette başka üç renk; aynı anda 2-3 sayı.', 'Dört asansör birden.', 'Aynı anda 2-3 sayı!', 'Dört sayı birden: hepsi değişir.']), logo: lg(`<rect x="4" y="4" width="7" height="32" rx="2" fill="#e8504a" opacity=".6"/><rect x="12.5" y="4" width="7" height="32" rx="2" fill="#f6c512" opacity=".6"/><rect x="21" y="4" width="7" height="32" rx="2" fill="#3a8de6" opacity=".6"/><rect x="29.5" y="4" width="7" height="32" rx="2" fill="#35b878" opacity=".6"/><rect x="12" y="12" width="8" height="8" rx="1.5" fill="#f6c512" stroke="#c99300"/>`, 'Renk Asansörü') }),
+      karo: mk('karo', KARO_LEVELS, { sections: sec1(KARO_LEVELS), tips: tips(['Board\'un B yüzü. Yeşil bayrağa bas. Karoyu, okun içinde görünen renkteki kareye, okun yönüne koy!', 'Üç karo.', 'Dört karo.', 'Aynı renkten iki karo: zeminleri ve yönleri farklı.', 'Beş altı karo.', 'Kart 10 saniye görünür, sonra kapanır. Aklında tut!']), logo: lg(tileG(20, 20, 30, 'b', 'up', 'y'), 'Karo Bulmaca') }),
+      cevir: mk('cevir', CEVIR_LEVELS, { sections: sec1(CEVIR_LEVELS), tips: tips(['16 karo board\'un B yüzünde. Yeşil bayrağa bas. Değişen karoyu masada da çevir; sonunda hayvanın yolunu bul!', 'Değişen kare parlamaz: farkı kendin bul.', 'Board yok: yalnızca kare adı (hayvan + sayı) ve yeni yön.', 'Kare adı çakar: o karoyu saat yönünde çeyrek çevir.', 'Her kartta iki karo değişir.', 'Renk çakar: o renkteki 4 karonun hepsini çeyrek çevir. Gri: dokunma!']), logo: lg(`<rect x="3" y="3" width="34" height="34" rx="3" fill="#3a8de6" opacity=".25"/>${tileG(13, 13, 15, 'r', 'right', 'g')}${tileG(27, 13, 15, 'y', 'down', 'b')}${tileG(13, 27, 15, 'g', 'up', 'r')}${tileG(27, 27, 15, 'b', 'left', 'y')}`, 'Çevir') }),
+      donen: mk('donen', DONEN_LEVELS, { sections: sec1(DONEN_LEVELS), tips: tips(['Pul tablasında 4 pul. Yeşil bayrağa bas. Daire dönünce pulları sen de bir yuva kaydır! ' + T1, 'Bazen saat yönü, bazen tersi.', 'Daha hızlı!', 'Bazen iki adım: her pul çapraz karşıya geçer.', 'Animasyon yok: oku gör, kafanda döndür.', 'Gri ok: dönme, bekle!']), logo: lg(`<circle cx="20" cy="20" r="17" fill="#f7e7cc" stroke="#c98f4f" stroke-width="2"/><circle cx="14" cy="14" r="5" fill="#e8504a"/><circle cx="26" cy="14" r="5" fill="#f6c512"/><circle cx="26" cy="26" r="5" fill="#3a8de6"/><circle cx="14" cy="26" r="5" fill="#35b878"/>`, 'Dönen Pullar') }),
+      yerdeg: mk('yerdeg', YERDEG_LEVELS, { sections: sec1(YERDEG_LEVELS), tips: tips(['Pul tablasında 4 pul. Yeşil bayrağa bas. İki pul yer değiştirince sen de değiştir! ' + T1, 'Yalnızca flaş: hangi ikisi değişti?', 'Çapraz değişim de var.', 'Daha hızlı.', 'Ok gelirse döndür, flaş gelirse değiştir.', 'Aynı flaşta iki çift birden!']), logo: lg(`<circle cx="20" cy="20" r="17" fill="#f7e7cc" stroke="#c98f4f" stroke-width="2"/><circle cx="12" cy="20" r="6" fill="#e8504a"/><circle cx="28" cy="20" r="6" fill="#3a8de6"/><path d="M12 11 Q20 4 28 11" stroke="#55657e" stroke-width="2" fill="none"/>`, 'Yer Değiştir') }),
+      pultakip: mk('pultakip', PULTAKIP_LEVELS, { sections: sec1(PULTAKIP_LEVELS), tips: tips(['Yeşil bayrağa bas. Hedef pulu aklında tut, pulları ters çevir, değişimleri sen de yap. Sonunda pul nerede?', 'Beş değişim.', 'Çapraz değişim de var, daha hızlı.', 'Arada bütün daire döner!', 'İki pulu birden takip et.', 'Hızlı takip: 8 değişim.']), logo: lg(`<circle cx="20" cy="20" r="17" fill="#f7e7cc" stroke="#c98f4f" stroke-width="2"/><circle cx="13" cy="20" r="6" fill="#e2bd86" stroke="#a8723d"/><circle cx="27" cy="20" r="6" fill="#e2bd86" stroke="#a8723d"/><text x="20" y="10" font-size="9" text-anchor="middle" font-weight="800" fill="#f3952a">?</text>`, 'Pulu Takip Et') }),
+      pulyakala: mk('pulyakala', PULYAKALA_LEVELS, { sections: sec1(PULYAKALA_LEVELS), tips: tips(['Tabla boş, pullar depoda. Yeşil bayrağa bas. Yuva hangi renkte yanarsa o pulu hızla oraya koy! ' + T1, 'Daha hızlı!', 'Gri yanarsa dokunma!', 'Dolu yuva yanarsa o pulu depoya geri al.', 'İki yuva birden yanar.', 'Gri ve geri al karışık, hızlı!']), logo: lg(`<circle cx="20" cy="20" r="17" fill="#f7e7cc" stroke="#c98f4f" stroke-width="2"/><circle cx="20" cy="20" r="8" fill="#3a8de6" stroke="#fff" stroke-width="2.5"/>`, 'Pul Yakala') }),
+      bardak: mk('bardak', BARDAK_LEVELS, { sections: sec1(BARDAK_LEVELS), tips: tips(['4 renkli bardak masada. Yeşil bayrağa bas. Bardakları ekrandaki gibi diz, bitince <b>Bitti</b>!', 'Ağzı yukarı mı aşağı mı? Ona da bak.', 'Bardak bardağın üstünde: iki katlı kuleler.', 'Piramit kur.', 'İç içe bardaklar: içtekinin kenarı görünür.', 'Yan yatmış bardaklar: ağzı sağa mı sola mı?', 'Kart 5 saniye görünür, sonra kapanır.', 'Hızlı: kart 8 saniyede değişir!']), logo: lg(`<path d="M6 34 L9 12 H19 L22 34Z" fill="#e8504a"/><path d="M20 12 L23 34 H33 L36 12Z" fill="#3a8de6" transform="translate(0 0)"/><path d="M13 12 L16 -6" stroke="none"/>`, 'Bardak Kule') }),
+      ortaya: mk('ortaya', ORTAYA_LEVELS, { sections: sec1(ORTAYA_LEVELS), tips: tips(['Solda ve sağda renkli bloklar. Yeşil bayrağa bas. Ok hangi taraftan geliyorsa o taraftaki, o renkteki bloğu ortaya al!', 'Her tarafta dört blok.', 'İki ok birden: biri soldan, biri sağdan.', 'Daha hızlı!', 'Gri ok: hiçbir şey alma!', 'Beşer blok, iki ok ve gri ok.']), logo: lg(`<path d="M5 34 C5 16 14 10 26 12" stroke="#e8504a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M24 6 L33 12 L24 18Z" fill="#e8504a"/>`, 'Ortaya Al') })
+    });
+  }
+
   window.gridGame = {
     phrases: gridPhrases,
     show(key) { setGame(key); renderLevels(); renderScript(); },
@@ -6263,11 +6791,32 @@ tr.okp-bekle td { background: #fff8e8; }
       icon: `<circle cx='60' cy='36' r='26' fill='#e8504a' stroke='#fff' stroke-width='5'/><rect x='10' y='80' width='22' height='16' rx='3' fill='#f6c512'/><rect x='36' y='80' width='22' height='16' rx='3' fill='#3a8de6'/><rect x='62' y='80' width='22' height='16' rx='3' fill='#35b878'/><rect x='88' y='80' width='22' height='16' rx='3' fill='#a066dc'/><rect x='10' y='76' width='22' height='24' rx='4' fill='none' stroke='#35b878' stroke-width='3'/>` }
     ,{ name: "Kalemleri Diz", skill: 'Masada dikkat', c: C.b, href: '#kalem', key: 'kalem',
       icon: `<g transform='translate(20 18)'><rect x='0' y='0' width='12' height='70' rx='2' fill='#e8504a'/><path d='M0 70 L6 86 L12 70Z' fill='#f2d3b5'/><path d='M4 80 L6 86 L8 80Z' fill='#e8504a'/></g><g transform='translate(44 18)'><rect x='0' y='0' width='12' height='70' rx='2' fill='#f6c512'/><path d='M0 70 L6 86 L12 70Z' fill='#f2d3b5'/><path d='M4 80 L6 86 L8 80Z' fill='#f6c512'/></g><g transform='translate(68 18)'><rect x='0' y='0' width='12' height='70' rx='2' fill='#3a8de6'/><path d='M0 70 L6 86 L12 70Z' fill='#f2d3b5'/><path d='M4 80 L6 86 L8 80Z' fill='#3a8de6'/></g><g transform='translate(92 18)'><rect x='0' y='0' width='12' height='70' rx='2' fill='#35b878'/><path d='M0 70 L6 86 L12 70Z' fill='#f2d3b5'/><path d='M4 80 L6 86 L8 80Z' fill='#35b878'/></g>` }
+
+    ,{ name: "Ok Eşle", skill: 'Yön, hız', c: C.y, href: '#okes', key: 'okes',
+      icon: `<g transform='translate(34 60) scale(0.7333333333333333)'><path d='M-27 -30 H27 L30 -27 V27 L27 30 H-27 L-30 27 V-27Z' fill='#f6c512'/><path d='M-24 -7 H4 V-17 L24 0 L4 17 V7 H-24Z' transform='rotate(0)' fill='#f4f8fd'/></g><g transform='translate(86 60) scale(0.7333333333333333)'><path d='M-27 -30 H27 L30 -27 V27 L27 30 H-27 L-30 27 V-27Z' fill='#f6c512'/><path d='M-24 -7 H4 V-17 L24 0 L4 17 V7 H-24Z' transform='rotate(270)' fill='#f4f8fd'/></g>` }
+    ,{ name: "Renk Asansörü", skill: 'Renk, sayı, hız', c: C.b, href: '#asansor', key: 'asansor',
+      icon: `<rect x='10' y='12' width='22' height='96' rx='5' fill='#e8504a' opacity='.5'/><rect x='36' y='12' width='22' height='96' rx='5' fill='#f6c512' opacity='.5'/><rect x='62' y='12' width='22' height='96' rx='5' fill='#3a8de6' opacity='.5'/><rect x='88' y='12' width='22' height='96' rx='5' fill='#35b878' opacity='.5'/><rect x='36' y='40' width='22' height='22' rx='4' fill='#f6c512' stroke='#c99300' stroke-width='3'/><text x='47' y='56' font-size='14' font-weight='800' fill='#fff' text-anchor='middle'>2</text>` }
+    ,{ name: "Karo Bulmaca", skill: 'İki rengi izleme', c: C.p, href: '#karo', key: 'karo',
+      icon: `<rect x='10' y='10' width='100' height='100' rx='8' fill='#3a8de6' opacity='.3'/><g transform='translate(60 60) scale(1.1666666666666667)'><path d='M-27 -30 H27 L30 -27 V27 L27 30 H-27 L-30 27 V-27Z' fill='#e8504a'/><path d='M-24 -7 H4 V-17 L24 0 L4 17 V7 H-24Z' transform='rotate(0)' fill='#3a8de6'/></g>` }
+    ,{ name: "Çevir", skill: 'Dikkat takibi', c: C.o, href: '#cevir', key: 'cevir',
+      icon: `<g transform='translate(32 32) scale(0.7333333333333333)'><path d='M-27 -30 H27 L30 -27 V27 L27 30 H-27 L-30 27 V-27Z' fill='#e8504a'/><path d='M-24 -7 H4 V-17 L24 0 L4 17 V7 H-24Z' transform='rotate(0)' fill='#f4f8fd'/></g><g transform='translate(88 32) scale(0.7333333333333333)'><path d='M-27 -30 H27 L30 -27 V27 L27 30 H-27 L-30 27 V-27Z' fill='#f6c512'/><path d='M-24 -7 H4 V-17 L24 0 L4 17 V7 H-24Z' transform='rotate(90)' fill='#f4f8fd'/></g><g transform='translate(32 88) scale(0.7333333333333333)'><path d='M-27 -30 H27 L30 -27 V27 L27 30 H-27 L-30 27 V-27Z' fill='#35b878'/><path d='M-24 -7 H4 V-17 L24 0 L4 17 V7 H-24Z' transform='rotate(270)' fill='#f4f8fd'/></g><g transform='translate(88 88) scale(0.7333333333333333)'><path d='M-27 -30 H27 L30 -27 V27 L27 30 H-27 L-30 27 V-27Z' fill='#3a8de6'/><path d='M-24 -7 H4 V-17 L24 0 L4 17 V7 H-24Z' transform='rotate(180)' fill='#f4f8fd'/></g><text x='60' y='70' font-size='26' text-anchor='middle' font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'>🐰</text>` }
+    ,{ name: "Dönen Pullar", skill: 'Zihinsel döndürme', c: C.r, href: '#donen', key: 'donen',
+      icon: `<circle cx='60' cy='60' r='50' fill='#f7e7cc' stroke='#c98f4f' stroke-width='4'/><circle cx='42' cy='42' r='14' fill='#e8504a'/><circle cx='78' cy='42' r='14' fill='#f6c512'/><circle cx='78' cy='78' r='14' fill='#3a8de6'/><circle cx='42' cy='78' r='14' fill='#35b878'/><path d='M60 4 A56 56 0 0 1 114 54' stroke='#a066dc' stroke-width='6' fill='none'/><path d='M108 46 L116 60 L102 58Z' fill='#a066dc'/>` }
+    ,{ name: "Yer Değiştir", skill: 'Değişimi fark et', c: C.p, href: '#yerdeg', key: 'yerdeg',
+      icon: `<circle cx='60' cy='60' r='50' fill='#f7e7cc' stroke='#c98f4f' stroke-width='4'/><circle cx='40' cy='60' r='16' fill='#e8504a'/><circle cx='80' cy='60' r='16' fill='#3a8de6'/><path d='M40 36 Q60 14 80 36' stroke='#55657e' stroke-width='5' fill='none'/><path d='M80 84 Q60 106 40 84' stroke='#55657e' stroke-width='5' fill='none'/>` }
+    ,{ name: "Pulu Takip Et", skill: 'Nesne takibi', c: C.g, href: '#pultakip', key: 'pultakip',
+      icon: `<circle cx='60' cy='60' r='50' fill='#f7e7cc' stroke='#c98f4f' stroke-width='4'/><circle cx='42' cy='42' r='14' fill='#e2bd86' stroke='#a8723d' stroke-width='3'/><circle cx='78' cy='42' r='14' fill='#e2bd86' stroke='#a8723d' stroke-width='3'/><circle cx='78' cy='78' r='14' fill='#e2bd86' stroke='#a8723d' stroke-width='3'/><circle cx='42' cy='78' r='14' fill='#e2bd86' stroke='#a8723d' stroke-width='3'/><text x='60' y='70' font-size='28' font-weight='800' fill='#f3952a' text-anchor='middle'>?</text>` }
+    ,{ name: "Pul Yakala", skill: 'Hız, seçici dikkat', c: C.b, href: '#pulyakala', key: 'pulyakala',
+      icon: `<circle cx='60' cy='60' r='50' fill='#f7e7cc' stroke='#c98f4f' stroke-width='4'/><circle cx='42' cy='42' r='16' fill='#3a8de6' stroke='#fff' stroke-width='5'/><circle cx='78' cy='42' r='14' fill='#e6cfa5'/><circle cx='78' cy='78' r='14' fill='#e6cfa5'/><circle cx='42' cy='78' r='14' fill='#e6cfa5'/>` }
+    ,{ name: "Bardak Kule", skill: 'Uzamsal dikkat', c: C.r, href: '#bardak', key: 'bardak',
+      icon: `<path d='M8 108 H112' stroke='#c9b28a' stroke-width='4'/><path d='M14 104 L20 64 H40 L46 104Z' fill='#e8504a'/><path d='M74 104 L80 64 H100 L106 104Z' fill='#35b878'/><path d='M44 60 L50 20 H70 L76 60Z' fill='#3a8de6'/><path d='M44 104 L50 64 H70 L76 104Z' fill='#f6c512'/>` }
+    ,{ name: "Ortaya Al", skill: 'Yön, renk, dikkat', c: C.o, href: '#ortaya', key: 'ortaya',
+      icon: `<rect x='6' y='70' width='24' height='14' rx='3' fill='#e8504a'/><rect x='6' y='90' width='24' height='14' rx='3' fill='#f6c512'/><rect x='90' y='70' width='24' height='14' rx='3' fill='#3a8de6'/><rect x='90' y='90' width='24' height='14' rx='3' fill='#35b878'/><path d='M18 62 C18 30 36 22 54 24' stroke='#e8504a' stroke-width='8' fill='none' stroke-linecap='round'/><path d='M50 12 L66 24 L50 36Z' fill='#e8504a'/>` }
   ];
   const grid = document.getElementById('grid');
   // ---------- Eğitmen paneli ----------
   const $m = id => document.getElementById(id);
-  const NAMES = { kart: "Kartların Sırrı", simon: "Sıra Sende", kayip: "Neler Kayboldu?", farkli: "Hangisi Farklı?", hedef: "Renkli Hedef", tangram: "Tangram", sekilav: "Şekil Avcısı", onluk: "10'u Tamamla", sonrenk: "Son Renk", kalem: "Kalemleri Diz", itme: 'Blok İten Robot', tren: 'Yük Treni', cop: 'Çöp Toplayan Robot', parca: 'Parça Birleştirici', pasta: 'Pastacı Robot', ayna: 'Ayna Robot', lamba: 'Lamba Yakıcı', ikimiz: 'İkimiz Birlikte', bahce: 'Bahçıvan Robot', duvar: 'Duvara Kadar Git', kurbaga: 'Kurbağa Nehri', kendi: 'Kendi Bölümünü Yap', dokun: 'Dokununca', trafik: 'Trafik Işığı', sis: 'Sisli Labirent', cit: 'Çit Ören Robot', sayi: 'Sayı Doğrusu', kodyol: 'Renk Kodlu Yol', rderse: 'Robot Derse', kutular: 'Kutular Karıştı', aynisi: 'Aynısını Bul', kackez: 'Kaç Kez?', ftarif: 'Tarif Bloğu', fcit: 'Şekil Bloğu', flamba: 'Desen Bloğu', bcit: 'Çit Böceği', btrafik: 'Işık Böceği', balon: 'Balon Patlat', rutin: 'Sabah Rutini', labirent: 'Labirent', hazine: 'Hazine Haritası', hata: 'Hata Avcısı', dans: 'Robot Dansı', muzik: 'Müzik Kutusu', ressam: 'Robot Ressam', yaris: 'Bayrak Yarışı', renk: 'Renk Yarışı', dedektif: 'Dedektif', postaci: 'Postacı Robot', oruntu: 'Renk Örüntüsü', grupla: 'Grupla', yagmur: 'Yağmur Gelirse' };
+  const NAMES = { okes: "Ok Eşle", asansor: "Renk Asansörü", karo: "Karo Bulmaca", cevir: "Çevir", donen: "Dönen Pullar", yerdeg: "Yer Değiştir", pultakip: "Pulu Takip Et", pulyakala: "Pul Yakala", bardak: "Bardak Kule", ortaya: "Ortaya Al", kart: "Kartların Sırrı", simon: "Sıra Sende", kayip: "Neler Kayboldu?", farkli: "Hangisi Farklı?", hedef: "Renkli Hedef", tangram: "Tangram", sekilav: "Şekil Avcısı", onluk: "10'u Tamamla", sonrenk: "Son Renk", kalem: "Kalemleri Diz", itme: 'Blok İten Robot', tren: 'Yük Treni', cop: 'Çöp Toplayan Robot', parca: 'Parça Birleştirici', pasta: 'Pastacı Robot', ayna: 'Ayna Robot', lamba: 'Lamba Yakıcı', ikimiz: 'İkimiz Birlikte', bahce: 'Bahçıvan Robot', duvar: 'Duvara Kadar Git', kurbaga: 'Kurbağa Nehri', kendi: 'Kendi Bölümünü Yap', dokun: 'Dokununca', trafik: 'Trafik Işığı', sis: 'Sisli Labirent', cit: 'Çit Ören Robot', sayi: 'Sayı Doğrusu', kodyol: 'Renk Kodlu Yol', rderse: 'Robot Derse', kutular: 'Kutular Karıştı', aynisi: 'Aynısını Bul', kackez: 'Kaç Kez?', ftarif: 'Tarif Bloğu', fcit: 'Şekil Bloğu', flamba: 'Desen Bloğu', bcit: 'Çit Böceği', btrafik: 'Işık Böceği', balon: 'Balon Patlat', rutin: 'Sabah Rutini', labirent: 'Labirent', hazine: 'Hazine Haritası', hata: 'Hata Avcısı', dans: 'Robot Dansı', muzik: 'Müzik Kutusu', ressam: 'Robot Ressam', yaris: 'Bayrak Yarışı', renk: 'Renk Yarışı', dedektif: 'Dedektif', postaci: 'Postacı Robot', oruntu: 'Renk Örüntüsü', grupla: 'Grupla', yagmur: 'Yağmur Gelirse' };
   const api = k => window.cardGame.keys.includes(k) ? { stats: () => window.cardGame.stats(k), reset: () => window.cardGame.reset(k), progress: () => window.cardGame.progress(k), total: () => window.cardGame.total(k) } : { stats: () => window.gridGame.stats(k), reset: () => window.gridGame.reset(k), progress: () => window.gridGame.progress(k), total: () => window.gridGame.total(k) };
   let answer = 0;
   function openGate() {
@@ -6327,7 +6876,7 @@ tr.okp-bekle td { background: #fff8e8; }
     { id: 'dikkat', name: 'Dikkat', emo: '👀', c: C.b, games: ['rderse', 'kutular', 'aynisi', 'kackez', 'farkli', 'hedef'] },
     { id: 'hafiza', name: 'Hafıza', emo: '🧠', c: C.p, games: ['kart', 'simon', 'kayip'] },
     { id: 'uzam', name: 'Şekil ve Uzam', emo: '🧩', c: C.o, games: ['tangram', 'sekilav'] },
-    { id: 'masa', name: 'Masada Dikkat', emo: '🖐️', c: C.g, games: ['sonrenk', 'kalem'] }
+    { id: 'masa', name: 'Masada Dikkat', emo: '🖐️', c: C.g, games: ['sonrenk', 'kalem', 'okes', 'asansor', 'karo', 'cevir', 'donen', 'yerdeg', 'pultakip', 'pulyakala', 'bardak', 'ortaya'] }
   ];
   window.MK_CATS = CATS; window.MK_GAMES = GAMES;
 
@@ -6359,7 +6908,7 @@ tr.okp-bekle td { background: #fff8e8; }
 
   // ---------- Rapor ----------
   const CAT_OF = {}; CATS.forEach(c => c.games.forEach(k => { CAT_OF[k] = c.id; }));
-  const ATTN = new Set(['rderse', 'kutular', 'aynisi', 'kackez', 'kart', 'simon', 'kayip', 'farkli', 'hedef', 'tangram', 'sekilav', 'onluk', 'sonrenk', 'kalem']);
+  const ATTN = new Set(['rderse', 'kutular', 'aynisi', 'kackez', 'kart', 'simon', 'kayip', 'farkli', 'hedef', 'tangram', 'sekilav', 'onluk', 'sonrenk', 'kalem', 'okes', 'asansor', 'karo', 'cevir', 'donen', 'yerdeg', 'pultakip', 'pulyakala', 'bardak', 'ortaya']);
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
   const bar = (v, c) => `<span class="rbar"><b style="width:${Math.max(0, Math.min(100, Math.round(v * 100)))}%;background:${c || 'var(--c-blue)'}"></b></span>`;
   const pct = v => isFinite(v) ? Math.round(v * 100) + '%' : '–';
@@ -7091,7 +7640,7 @@ tr.okp-bekle td { background: #fff8e8; }
 (() => {
   const menu = document.getElementById('view-menu'), balon = document.getElementById('view-balon'), rutin = document.getElementById('view-rutin');
   function route() {
-    const ROUTES = { kart: 'kart', simon: 'simon', kayip: 'kayip', farkli: 'farkli', hedef: 'hedef', tangram: 'tangram', sekilav: 'sekilav', onluk: 'onluk', sonrenk: 'sonrenk', kalem: 'kalem', itme: 'itme', tren: 'tren', cop: 'cop', parca: 'parca', pasta: 'pasta', ayna: 'ayna', lamba: 'lamba', ikimiz: 'ikimiz', bahce: 'bahce', duvar: 'duvar', kurbaga: 'kurbaga', kendi: 'kendi', dokun: 'dokun', trafik: 'trafik', sis: 'sis', cit: 'cit', sayi: 'sayi', kodyol: 'kodyol', rderse: 'rderse', kutular: 'kutular', aynisi: 'aynisi', kackez: 'kackez', ftarif: 'ftarif', fcit: 'fcit', flamba: 'flamba', bcit: 'bcit', btrafik: 'btrafik', 'balon-patlat': 'balon', 'labirent': 'labirent', 'hazine': 'hazine', 'hata': 'hata', 'dans': 'dans', 'muzik': 'muzik', 'ressam': 'ressam', 'yaris': 'yaris', 'renk': 'renk', 'dedektif': 'dedektif', 'postaci': 'postaci' };
+    const ROUTES = { okes: 'okes', asansor: 'asansor', karo: 'karo', cevir: 'cevir', donen: 'donen', yerdeg: 'yerdeg', pultakip: 'pultakip', pulyakala: 'pulyakala', bardak: 'bardak', ortaya: 'ortaya', kart: 'kart', simon: 'simon', kayip: 'kayip', farkli: 'farkli', hedef: 'hedef', tangram: 'tangram', sekilav: 'sekilav', onluk: 'onluk', sonrenk: 'sonrenk', kalem: 'kalem', itme: 'itme', tren: 'tren', cop: 'cop', parca: 'parca', pasta: 'pasta', ayna: 'ayna', lamba: 'lamba', ikimiz: 'ikimiz', bahce: 'bahce', duvar: 'duvar', kurbaga: 'kurbaga', kendi: 'kendi', dokun: 'dokun', trafik: 'trafik', sis: 'sis', cit: 'cit', sayi: 'sayi', kodyol: 'kodyol', rderse: 'rderse', kutular: 'kutular', aynisi: 'aynisi', kackez: 'kackez', ftarif: 'ftarif', fcit: 'fcit', flamba: 'flamba', bcit: 'bcit', btrafik: 'btrafik', 'balon-patlat': 'balon', 'labirent': 'labirent', 'hazine': 'hazine', 'hata': 'hata', 'dans': 'dans', 'muzik': 'muzik', 'ressam': 'ressam', 'yaris': 'yaris', 'renk': 'renk', 'dedektif': 'dedektif', 'postaci': 'postaci' };
     const CARDS = { 'sabah': 'rutin', 'oruntu': 'oruntu', 'grupla': 'grupla', 'yagmur': 'yagmur' };
     const h = location.hash.slice(1), game = ROUTES[h], card = CARDS[h];
     window.mkForget && window.mkForget();
