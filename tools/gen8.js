@@ -20,10 +20,15 @@ function bfsPath(m, a, b, pass = ch => ch === '.') {
 
 // Genel kurucu: groups [{name, ...}], make(grp, gi) → {m (satır dizisi), ex?, seq? (hazır çözüm)} | null
 // plan(L, sols, grp, m) → {par, prog, fn?} | null ; accept(plan, grp, m) → bool
+// Hedef blok tavanı: ilk gruptan son gruba yumuşak artış [ilk, son]. Tabloda olmayan oyunlar eski tavanı kullanır.
+const CAPS = { fcicek: [12, 17], fkule: [11, 19], fboncuk: [10, 16], fyildiz: [12, 17], fhasat: [12, 18], fkar: [10, 16], fkazi: [12, 17], fekim: [13, 19],
+  kurtar: [8, 16], ttasi: [14, 21], tboya: [10, 20], ucev: [10, 20], ucmeyve: [10, 20], tkar: [8, 18], ikiari: [10, 18],
+  besle: [7, 19], hasat: [7, 19], hsira: [8, 18], fayans: [8, 16], korsan: [6, 16], piksel: [7, 16], dondurma: [8, 16], lav: [8, 16], ydesen: [7, 16], boncuk: [7, 16], ekim: [5, 16], cicek: [6, 15], bant: [7, 15], elma: [5, 16], karanlik: [5, 16], cop2: [5, 16], karyol: [5, 16], posta2: [5, 16], engel: [10, 17] };
 function build(key, groups, make, o = {}) {
   setSeed(o.seed || (1234 + key.length * 97 + key.charCodeAt(0) * 13));
   const g = G[o.sim || key], out = [], sols = [], used = new Set(), t0 = Date.now();
-  const fill = (grp, gi, name, need, tries) => {
+  const capOf = (gi, grp) => CAPS[key] ? Math.round(CAPS[key][0] + (CAPS[key][1] - CAPS[key][0]) * gi / Math.max(1, groups.length - 1)) : (grp.cap || o.cap || 99);
+  const fill = (grp, gi, name, need, tries, capGi = gi) => {
     let got = 0, t = 0;
     while (got < need && t++ < tries) {
       const m = make(grp, gi, got); if (!m) continue;
@@ -38,7 +43,7 @@ function build(key, groups, make, o = {}) {
       }
       if (!plan) continue;
       if (o.accept && !o.accept(plan, grp, m, L)) continue;
-      if (plan.par > (grp.cap || o.cap || 99)) continue;
+      if (plan.par > capOf(capGi, grp)) continue;
       used.add(kk); arr[2] = plan.par; got++; res.push([arr, plan.fn ? { p: plan.prog, fn: plan.fn } : plan.progs ? { ps: plan.progs } : { p: plan.prog }]);
     }
     return got;
@@ -46,9 +51,9 @@ function build(key, groups, make, o = {}) {
   let res;
   groups.forEach((grp, gi) => {
     res = []; const nm = j => `${grp.name} ${j + 1}`;
-    let got = fill(grp, gi, nm, 5, o.tries || 3000);
+    let got = fill(grp, gi, nm, 5, o.tries || 900);
     // yetmezse komşu grupların ayarlarıyla tamamla (ad aynı kalır)
-    for (const d of [-1, 1, -2, 2, -3, -4, -5, -6]) { if (got >= 5) break; const alt = groups[gi + d]; if (!alt) continue; got += fill(alt, gi + d, j => nm(got + j), 5 - got, 600); }
+    for (const d of [-1, 1, -2, 2, -3, -4, -5, -6]) { if (got >= 5) break; const alt = groups[gi + d]; if (!alt) continue; got += fill(alt, gi + d, j => nm(got + j), 5 - got, Math.max(250, Math.round((o.tries || 900) / 3)), gi); }
     res.forEach(([arr, sol]) => { out.push(arr); sols.push(sol); });
     if (got < 5) console.error(key, 'grup', gi, grp.name, 'eksik', got);
   });
@@ -235,8 +240,9 @@ function placeMotifs(grp, chOf, avoid = []) {
   const m = blank(); const mot = pick(MOTIFS[grp.k]); const mw = Math.max(...mot.map(p => p[0])) + 1, mh = Math.max(...mot.map(p => p[1])) + 1;
   const anchors = [];
   for (let t = 0; t < 200 && anchors.length < grp.n; t++) {
-    const an = grp.row ? [anchors.length ? anchors[anchors.length - 1][0] + mw + ri(0, 1) : ri(0, 1), anchors.length ? anchors[0][1] : ri(0, H - mh)] : grp.col ? [anchors.length ? anchors[0][0] : ri(0, W - mw), anchors.length ? anchors[anchors.length - 1][1] + mh + ri(0, 1) : 0] : [ri(0, W - mw), ri(0, H - mh)];
-    if (an[0] + mw > W || an[1] + mh > H) return null; const cs = mot.map(q => [an[0] + q[0], an[1] + q[1]]);
+    const prev = anchors[anchors.length - 1], near = !grp.row && !grp.col && prev && grp.gap != null;
+    const an = near ? [prev[0] + ri(-grp.gap - mw, grp.gap + mw), prev[1] + ri(-grp.gap - mh, grp.gap + mh)] : grp.row ? [anchors.length ? anchors[anchors.length - 1][0] + mw + ri(0, 1) : ri(0, 1), anchors.length ? anchors[0][1] : ri(0, H - mh)] : grp.col ? [anchors.length ? anchors[0][0] : ri(0, W - mw), anchors.length ? anchors[anchors.length - 1][1] + mh + ri(0, 1) : 0] : [ri(0, W - mw), ri(0, H - mh)];
+    if (an[0] < 0 || an[1] < 0) continue; if (an[0] + mw > W || an[1] + mh > H) { if (near) continue; return null; } const cs = mot.map(q => [an[0] + q[0], an[1] + q[1]]);
     if (!cs.every(p => free(m, p) && MOVES.every(d => { const n = add(p, D[d]); return !inb(...n) || cs.some(q => eq(q, n)) || m[n[1]][n[0]] === '.'; }))) continue;
     cs.forEach((p, i) => put(m, p, chOf(i))); anchors.push(an);
   }

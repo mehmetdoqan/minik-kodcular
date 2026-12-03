@@ -119,13 +119,15 @@ MK.dondurma = () => build('dondurma', G16([
 }, { acts: [...MOVES, 'take'], maxD: 40, cap: 22, accept: (p, grp, m) => { if (!grp.trap) return true; const rows = rowsOf(m.m); const sp = Object.assign({}, G.dondurma.sp, { ordered: 0 }), g2 = G.__mk(sp), L2 = g2.parse(['', rows, 0]); const s2 = solve(g2, L2, [...MOVES, 'take'], 40); return s2 && s2[0].length < p.raw; } });
 
 MK.kurtar = () => build('kurtar', G16([
-  ['İlk Kurtarma', { n: 1 }], ['İki Hayvan', { n: 2 }], ['Ağaçlar', { n: 2, rock: 3 }], ['Üç Hayvan', { n: 3 }], ['Uzak Hayvanlar', { n: 3, far: 1 }], ['Hangisi Önce', { n: 3, rock: 2 }], ['Büyük Park', { n: 3, rock: 4 }], ['Dört Hayvan', { n: 4 }],
-  ['Dolambaç', { n: 3, rock: 6 }], ['Kalabalık Park', { n: 4, rock: 2 }], ['Uzun Yolculuk', { n: 3, rock: 4 }], ['Dört Hayvan Daha', { n: 4, rock: 3 }], ['Orman', { n: 4, rock: 6 }], ['Büyük Kurtarma', { n: 4, rock: 4 }], ['Zor Yol', { n: 4, rock: 7 }], ['Usta Kurtarıcı', { n: 5, rock: 4 }]
+  ['İlk Kurtarma', { n: 1, r: 2 }], ['Biraz Uzak', { n: 1, r: 4 }], ['İki Hayvan', { n: 2, r: 2 }], ['Ağaçlar', { n: 2, r: 2, rock: 3 }], ['İki Uzak Hayvan', { n: 2, r: 3 }], ['Hangisi Önce', { n: 2, r: 3, rock: 2 }], ['Üç Hayvan', { n: 3, r: 2 }], ['Büyük Park', { n: 2, r: 4, rock: 3 }],
+  ['Dolambaç', { n: 2, r: 3, rock: 6 }], ['Üç Hayvan Daha', { n: 3, r: 2, rock: 2 }], ['Uzun Yolculuk', { n: 2, r: 5 }], ['Kalabalık Park', { n: 3, r: 3 }], ['Orman', { n: 3, r: 2, rock: 5 }], ['Büyük Kurtarma', { n: 3, r: 3, rock: 3 }], ['Zor Yol', { n: 3, r: 3, rock: 6 }], ['Usta Kurtarıcı', { n: 4, r: 2, rock: 3 }]
 ], a => a[1]), (grp) => {
-  const m = blank(); rocks(m, grp.rock || 0); const st = randFree(m), h = randFree(m, [st]); if (!st || !h) return null; put(m, st, 'R'); put(m, h, 'H');
-  for (let i = 0; i < grp.n; i++) { const z = randFree(m); if (!z) return null; put(m, z, pick(['a', 'b', 'c'])); }
+  const m = blank(); const h = [ri(1, W - 2), ri(1, H - 2)]; put(m, h, 'H'); rocks(m, grp.rock || 0);
+  const near = (r) => { for (let t = 0; t < 60; t++) { const z = randFree(m); if (z && Math.abs(z[0] - h[0]) + Math.abs(z[1] - h[1]) <= r) return z; } return null; };
+  const st = near(2); if (!st) return null; put(m, st, 'R');
+  for (let i = 0; i < grp.n; i++) { const z = near(grp.r); if (!z) return null; put(m, z, pick(['a', 'b', 'c'])); }
   return { m };
-}, { acts: [...MOVES, 'take', 'drop'], maxD: 50, cap: 28, tries: 600 });
+}, { acts: [...MOVES, 'take', 'drop'], maxD: 44, tries: 800 });
 
 // ================= Örüntü =================
 const CPAT = ['rb', 'rby', 'rrb', 'rbb', 'byy', 'rbyb', 'rrbb', 'rbyy', 'ryb', 'bbyr', 'rbrby', 'rrbyy'];
@@ -169,8 +171,13 @@ MK.fayans = () => build('fayans', G16([
   let i = 0; for (let r = 0; r < h; r++) for (let c = 0; c < w; c++, i++) { const ch = cols[f(c, r, n)], p = [ox + c, oy + r]; zone.push(p); if (i < given) put(m, p, ch); else { put(m, p, 'x'); need[k(p)] = { [NEED[ch]]: 1 }; } }
   const nt = Object.keys(need).length; if (nt < 2 || nt > 12) return null;
   const st = randFree(m); if (!st) return null; put(m, st, 'R');
-  return { m, ex: { need, zone } };
-}, { acts: [...MOVES, 'kr', 'mv', 'sr'], maxD: 50, nest: true, cap: 26 });
+  const tg = Object.keys(need).map(s => s.split(',').map(Number)), col = q => need[k(q)];
+  const tour = order => { const seq = []; let p = st; for (const q of order) { let dx = q[0] - p[0], dy = q[1] - p[1]; while (dx) { seq.push(dx > 0 ? 'right' : 'left'); dx -= Math.sign(dx); } while (dy) { seq.push(dy > 0 ? 'down' : 'up'); dy -= Math.sign(dy); } seq.push(Object.keys(col(q))[0]); p = q; } return seq; };
+  const rowsO = [...new Set(tg.map(q => q[1]))].sort((a, b) => a - b), snake = rowsO.flatMap((r, i) => tg.filter(q => q[1] === r).sort((a, b) => (a[0] - b[0]) * (i % 2 ? -1 : 1)));
+  const snake2 = rowsO.flatMap((r, i) => tg.filter(q => q[1] === r).sort((a, b) => (a[0] - b[0]) * (i % 2 ? 1 : -1)));
+  const colsO = [...new Set(tg.map(q => q[0]))].sort((a, b) => a - b), vs = colsO.flatMap((c, i) => tg.filter(q => q[0] === c).sort((a, b) => (a[1] - b[1]) * (i % 2 ? -1 : 1)));
+  return { m, ex: { need, zone }, seqs: [snake, snake2, [...snake].reverse(), vs, [...vs].reverse()].map(tour) };
+}, { acts: [...MOVES, 'kr', 'mv', 'sr'], maxD: 50, nest: true });
 
 const KMOT = [['right'], ['right', 'up'], ['right', 'down'], ['right', 'right', 'up'], ['right', 'right', 'down'], ['up', 'right'], ['right', 'up', 'right', 'down'], ['right', 'down', 'right', 'up'], ['up', 'right', 'right'], ['right', 'up', 'up', 'right', 'down', 'down'], ['down', 'right', 'right', 'up'], ['right', 'down', 'down', 'right', 'up', 'up']];
 MK.kopru = () => build('kopru', G16([
@@ -329,21 +336,21 @@ function condMaker(fill, actOf, tail) { // fill(i) → harf; actOf(ch) → eylem
     return { m, seq, full: P.seq.slice(0, last) };
   };
 }
-const LONGG = NAMES => G16(NAMES.map((n, i) => [n, [{ sh: 'row', n: [6, 7] }, { sh: 'row', n: [7, 8] }, { sh: 'col', n: [5, 6] }, { sh: 'row', n: [8, 8] },
-  { sh: 'snake', n: [6, 7] }, { sh: 'snake', n: [7, 8] }, { sh: 'vsnake', n: [2, 2], h: [5, 6] }, { sh: 'snake', n: [8, 8] },
-  { sh: 'snake', n: [6, 7], h: [3, 3] }, { sh: 'vsnake', n: [3, 3], h: [5, 6] }, { sh: 'snake', n: [7, 8], h: [3, 3] }, { sh: 'snake', n: [6, 8], h: [4, 4] },
-  { sh: 'snake', n: [7, 8], h: [4, 4] }, { sh: 'vsnake', n: [4, 4], h: [5, 6] }, { sh: 'snake', n: [6, 8], h: [5, 5] }, { sh: 'snake', n: [7, 8], h: [5, 6] }][i]]), a => a[1]);
+const LONGG = NAMES => G16(NAMES.map((n, i) => [n, [{ sh: 'row', n: [5, 6] }, { sh: 'row', n: [6, 7] }, { sh: 'col', n: [5, 6] }, { sh: 'row', n: [7, 8] },
+  { sh: 'row', n: [8, 8] }, { sh: 'col', n: [6, 6] }, { sh: 'snake', n: [5, 6] }, { sh: 'row', n: [8, 8] },
+  { sh: 'snake', n: [6, 7] }, { sh: 'vsnake', n: [2, 2], h: [5, 6] }, { sh: 'snake', n: [7, 8] }, { sh: 'snake', n: [6, 7] },
+  { sh: 'snake', n: [7, 8] }, { sh: 'vsnake', n: [2, 2], h: [6, 6] }, { sh: 'snake', n: [8, 8] }, { sh: 'snake', n: [7, 8] }][i]]), a => a[1]);
 const R3 = (a, b, c, pa = .45, pb = .3) => () => { const x = rnd(); return x < pa ? a : x < pa + pb ? b : c; };
 MK.karanlik = () => build('karanlik', SART_G(['İlk Lambalar', 'Uzun Sokak', 'Yokuş', 'Sokak Boyu', 'İki Sokak', 'Geniş Mahalle', 'Dik Sokaklar', 'Uzun Mahalle', 'Üç Sokak', 'Sütun Sütun', 'Upuzun', 'Büyük Mahalle', 'Gece Yarısı', 'Dört Sokak', 'Büyük Şehir', 'Usta Lambacı']),
   condMaker(R3('o', 'O', 'O', .5, .5), ch => ch === 'o' ? ['light'] : []), { plan: condPlan([['if', ['light'], 'iflamp']]), accept: p => !p.noCond });
-MK.besle = () => build('besle', LONGG(['İlk Mamalar', 'Uzun Sıra', 'Dik Sıra', 'Kalabalık', 'İki Sıra', 'Geniş Bahçe', 'Dik Bahçe', 'Uzun Bahçe', 'Üç Sıra', 'Sütun Sütun', 'Upuzun', 'Büyük Bahçe', 'Hayvan Çiftliği', 'Dört Sütun', 'Dört Sıra', 'Usta Bakıcı']),
-  condMaker(R3('k', 'd', '.', .4, .4), ch => ch === 'k' ? ['fish'] : ch === 'd' ? ['bone'] : []), { plan: condPlan([['if', ['fish'], 'ifcat'], ['if', ['bone'], 'ifdog']]), accept: p => !p.noCond });
+MK.besle = () => build('besle', LONGG(['İlk Mamalar', 'Uzun Sıra', 'Dik Sıra', 'Kalabalık', 'Upuzun Sıra', 'Dik ve Uzun', 'İki Sıra', 'Bahçe Boyu', 'Geniş Bahçe', 'Sütun Sütun', 'Uzun Bahçe', 'Büyük Bahçe', 'Hayvan Çiftliği', 'Uzun Sütunlar', 'Dev Bahçe', 'Usta Bakıcı']),
+  condMaker(R3('k', 'd', '.', .4, .4), ch => ch === 'k' ? ['fish'] : ch === 'd' ? ['bone'] : []), { plan: condPlan([['if', ['fish'], 'ifcat'], ['if', ['bone'], 'ifdog']]), accept: p => !p.noCond, tries: 3000 });
 MK.cop2 = () => build('cop2', SART_G(['İlk Çöpler', 'Uzun Yol', 'Dik Yol', 'Park Boyu', 'İki Sıra', 'Geniş Park', 'Dik Park', 'Uzun Park', 'Üç Sıra', 'Sütun Sütun', 'Upuzun', 'Büyük Park', 'Piknik Alanı', 'Dört Sütun', 'Dört Sıra', 'Usta Temizlikçi']),
   condMaker(R3('c', 'f', '.', .45, .3), ch => ch === 'c' ? ['take'] : []), { plan: condPlan([['if', ['take'], 'iftrash']]), accept: p => !p.noCond });
 MK.karyol = () => build('karyol', SART_G(['İlk Kar', 'Uzun Yol', 'Dik Yol', 'Yol Boyu', 'İki Sıra', 'Geniş Yol', 'Dik Yollar', 'Uzun Yol', 'Üç Sıra', 'Sütun Sütun', 'Upuzun', 'Büyük Köy', 'Tipi', 'Dört Sütun', 'Dört Sıra', 'Usta Küreyici']),
   condMaker(R3('s', '.', '.', .5, .5), ch => ch === 's' ? ['dig'] : [], 'G'), { plan: condPlan([['if', ['dig'], 'ifsnow']]), accept: p => !p.noCond });
-MK.hasat = () => build('hasat', LONGG(['İlk Hasat', 'Uzun Sıra', 'Dik Sıra', 'Tarla Boyu', 'İki Sıra', 'Geniş Tarla', 'Dik Tarla', 'Uzun Tarla', 'Üç Sıra', 'Sütun Sütun', 'Upuzun', 'Büyük Tarla', 'Bereketli Tarla', 'Dört Sütun', 'Dört Sıra', 'Usta Çiftçi']),
-  condMaker(R3('r', 'w', 'g', .38, .3), ch => ch === 'r' ? ['take'] : ch === 'w' ? ['dig'] : []), { plan: condPlan([['if', ['take'], 'ifripe'], ['if', ['dig'], 'ifweed']]), accept: p => !p.noCond });
+MK.hasat = () => build('hasat', LONGG(['İlk Hasat', 'Uzun Sıra', 'Dik Sıra', 'Tarla Boyu', 'Upuzun Sıra', 'Dik ve Uzun', 'İki Sıra', 'Uzun Tarla', 'Geniş Tarla', 'Sütun Sütun', 'İki Uzun Sıra', 'Büyük Tarla', 'Bereketli Tarla', 'Uzun Sütunlar', 'Dev Tarla', 'Usta Çiftçi']),
+  condMaker(R3('r', 'w', 'g', .38, .3), ch => ch === 'r' ? ['take'] : ch === 'w' ? ['dig'] : []), { plan: condPlan([['if', ['take'], 'ifripe'], ['if', ['dig'], 'ifweed']]), accept: p => !p.noCond, tries: 3000 });
 MK.posta2 = () => build('posta2', SART_G(['İlk Mektuplar', 'Uzun Sokak', 'Dik Sokak', 'Sokak Boyu', 'İki Sokak', 'Geniş Mahalle', 'Dik Sokaklar', 'Uzun Mahalle', 'Üç Sokak', 'Sütun Sütun', 'Upuzun', 'Büyük Mahalle', 'Bayram Postası', 'Dört Sütun', 'Dört Sokak', 'Usta Postacı']),
   condMaker(R3('m', 'e', 'e', .45, .55), ch => ch === 'm' ? ['take'] : [], 'P'), { plan: condPlan([['if', ['take'], 'ifmail']]), accept: p => !p.noCond });
 // Engel Varsa: yol boyunca engeller (H, suya benzer: yürünmez, zıplanır). Şartlı tur: [eğer önde engel: zıpla, git]
@@ -362,7 +369,7 @@ MK.engel = () => build('engel', SART_G(['İlk Engeller', 'Uzun Yol', 'Sık Engel
   const tok = []; const s = m.seq; for (let i = 0; i < s.length; i++) { if (s[i] === 'jump') { tok.push(CT); if (s[i + 1] && s[i + 1] !== 'jump') { tok.push(s[i + 1]); i++; } } else tok.push(CT, s[i]); }
   const c = compress(tok, true); if (!run(g, L, [c.prog]).ok || c.cost > ex.cost) return null;
   return { par: 1 + c.cost, prog: c.prog };
-}, cap: 22 });
+}, cap: 22, tries: 4000 });
 
 // ================= Olaylar ve Takım =================
 function teamLines(m, pins, chs, grp) { // her robot için çizgi/merdiven deseninde eşyalar
@@ -403,8 +410,8 @@ MK.tboya = () => build('tboya', G16([
   return { m, seqs: runs };
 }, { plan: (L, grp, m, g) => { const progs = m.seqs.map(s => compress(s, true, false)); if (!run(g, L, progs.map(p => p.prog)).ok) return null; return { par: progs.reduce((s, p) => s + 1 + p.cost, 0), progs: progs.map(p => p.prog) }; }, cap: 24 });
 MK.ttasi = () => build('ttasi', G16([
-  ['İlk Kutular', { n: [1, 2], d: [1, 2] }], ['İki Kutu', { n: [2, 2], d: [1, 3] }], ['Git Gel', { n: [2, 3], d: [2, 3] }], ['Uzak Kamyon', { n: [2, 3], d: [3, 4] }], ['Üç Kutu', { n: [3, 3], d: [2, 3] }], ['Variller', { n: [2, 3], d: [2, 3], rock: 3 }], ['Köşeli Yol', { n: [2, 3], d: [2, 3], L: 1 }], ['Dört Kutu', { n: [4, 4], d: [2, 3] }],
-  ['Uzun Yol', { n: [3, 4], d: [4, 5] }], ['Büyük Depo', { n: [3, 4], d: [2, 4], rock: 3 }], ['Köşe Köşe', { n: [3, 4], d: [3, 4], L: 1 }], ['Beş Kutu', { n: [5, 5], d: [2, 3] }], ['Kalabalık Depo', { n: [4, 5], d: [3, 4], rock: 4 }], ['Uzun Git Gel', { n: [4, 5], d: [4, 6], L: 1 }], ['Dev Depo', { n: [5, 6], d: [3, 5], rock: 3 }], ['Usta Taşıyıcılar', { n: [5, 6], d: [4, 6], L: 1, rock: 3 }]
+  ['İlk Kutular', { n: [1, 2], d: [1, 1] }], ['İki Kutu', { n: [2, 2], d: [1, 2] }], ['Git Gel', { n: [2, 3], d: [2, 2] }], ['Biraz Uzak', { n: [2, 3], d: [2, 3] }], ['Üç Kutu', { n: [3, 3], d: [2, 3] }], ['Variller', { n: [2, 3], d: [2, 3], rock: 3 }], ['Uzak Kamyon', { n: [2, 3], d: [3, 4] }], ['Dört Kutu', { n: [4, 4], d: [2, 3] }],
+  ['Köşeli Yol', { n: [2, 3], d: [2, 3], L: 1 }], ['Büyük Depo', { n: [3, 4], d: [3, 4], rock: 3 }], ['Uzun Yol', { n: [3, 4], d: [4, 5] }], ['Beş Kutu', { n: [5, 5], d: [2, 4] }], ['Köşe Köşe', { n: [3, 4], d: [3, 4], L: 1 }], ['Kalabalık Depo', { n: [4, 5], d: [3, 5], rock: 4 }], ['Dev Depo', { n: [5, 6], d: [3, 5], rock: 3 }], ['Usta Taşıyıcılar', { n: [5, 6], d: [3, 5], L: 1, rock: 3 }]
 ], a => a[1]), (grp) => {
   const m = blank(), cap = {}, seqs = [];
   for (const [src, pin, tr] of [['a', 'A', 'P'], ['b', 'B', 'Q']]) {
@@ -423,7 +430,7 @@ MK.ttasi = () => build('ttasi', G16([
   }
   rocks(m, grp.rock || 0);
   return { m, seqs, ex: { cap } };
-}, { plan: (L, grp, m, g) => { const progs = m.seqs.map(s => compress(s, true, false)); if (!run(g, L, progs.map(p => p.prog)).ok) return null; return { par: progs.reduce((s, p) => s + 1 + p.cost, 0), progs: progs.map(p => p.prog) }; }, cap: 26 });
+}, { plan: (L, grp, m, g) => { const progs = m.seqs.map(s => compress(s, true, false)); if (!run(g, L, progs.map(p => p.prog)).ok) return null; return { par: progs.reduce((s, p) => s + 1 + p.cost, 0), progs: progs.map(p => p.prog) }; }, tries: 3000 });
 MK.tkar = () => build('tkar', G16([
   ['İlk Kar', { sh: ['line'] }], ['Uzun Şeritler', { sh: ['line'] }], ['Dik Şeritler', { sh: ['vline'] }], ['Köşeler', { sh: ['L'] }], ['İki Sıra', { sh: ['rect'] }], ['Merdiven', { sh: ['stair'] }], ['Üç Sıra', { sh: ['rect'] }], ['Dik Sıralar', { sh: ['vrect'] }],
   ['Büyük Avlu', { sh: ['rect', 'vrect'] }], ['İki Yol', { sh: ['L', 'line'] }], ['Büyük Merdiven', { sh: ['stair'] }], ['Uzun Sıralar', { sh: ['rect'] }], ['Geniş Avlu', { sh: ['rect', 'vrect'] }], ['Çerçeve', { sh: ['frame'] }], ['Dev Avlu', { sh: ['rect', 'frame'] }], ['Usta Takım', { sh: ['rect', 'vrect', 'frame', 'stair'] }]
@@ -435,27 +442,29 @@ MK.tkar = () => build('tkar', G16([
     if (!ok) return null;
   }
   return { m, seqs };
-}, { plan: (L, grp, m, g) => { const progs = m.seqs.map(s => compress(s, true, false)); if (!run(g, L, progs.map(p => p.prog)).ok) return null; if (!progs.every(p => hasRep(p.prog))) return null; return { par: progs.reduce((s, p) => s + 1 + p.cost, 0), progs: progs.map(p => p.prog) }; }, cap: 22 });
+}, { plan: (L, grp, m, g) => { const progs = m.seqs.map(s => compress(s, true, false)); if (!run(g, L, progs.map(p => p.prog)).ok) return null; if (!progs.every(p => hasRep(p.prog))) return null; return { par: progs.reduce((s, p) => s + 1 + p.cost, 0), progs: progs.map(p => p.prog) }; }, cap: 22, tries: 4000 });
 
 // ================= Fonksiyon =================
 function fnGame(key, chOf, stampOf, opt = {}) {
   const capF = opt.cap || 24;
   return build(key, G16([
-    ['İlk Küme', { k: 3, n: 3 }], ['Üç Küme', { k: 3, n: 3 }], ['Büyük Küme', { k: 4, n: 2 }], ['Dağınık', { k: 4, n: 3 }], ['Dörtlü', { k: 4, n: 3 }], ['Uzak Kümeler', { k: 3, n: 4 }],
-    ['Engelli', { k: 4, n: 3, rock: 3 }], ['Dört Küme', { k: 4, n: 4 }], ['Beşli Küme', { k: 5, n: 2 }], ['Karışık', { k: 5, n: 3 }], ['Büyük Kümeler', { k: 4, n: 4, rock: 2 }], ['Dev Küme', { k: 5, n: 3, rock: 2 }],
-    ['Kalabalık', { k: 3, n: 5 }], ['Dev Kümeler', { k: 5, n: 4 }], ['Dört Büyük', { k: 4, n: 4, rock: 3 }], ['Usta', { k: 5, n: 4, rock: 1 }]
+    ['İlk Küme', { k: 3, n: 2, gap: 1 }], ['Üç Küme', { k: 3, n: 3, gap: 1 }], ['Büyük Küme', { k: 4, n: 2, gap: 1 }], ['Yan Yana', { k: 3, n: 3, gap: 1 }], ['Dörtlü', { k: 4, n: 2, gap: 2 }], ['Biraz Uzak', { k: 3, n: 3, gap: 2 }],
+    ['Engelli', { k: 4, n: 2, gap: 1, rock: 2 }], ['Üç Büyük Küme', { k: 4, n: 3, gap: 1 }], ['Beşli Küme', { k: 5, n: 2, gap: 1 }], ['Karışık', { k: 4, n: 3, gap: 2 }], ['Uzak Kümeler', { k: 3, n: 3, gap: 3 }], ['Beşli İkili', { k: 5, n: 2, gap: 2, rock: 1 }],
+    ['Dört Küme', { k: 3, n: 4, gap: 1 }], ['Dev Kümeler', { k: 5, n: 3, gap: 1 }], ['Dört Büyük', { k: 4, n: 4, gap: 1 }], ['Usta', { k: 5, n: 3, gap: 2 }]
   ], a => a[1]), (grp) => {
+    if (opt.kMax && grp.k > opt.kMax) grp = Object.assign({}, grp, { k: opt.kMax, n: Math.min(3, grp.n) });
     const hs = opt.heights ? Array.from({ length: grp.k }, () => ri(1, 3)) : null, cl = opt.colors ? Array.from({ length: grp.k }, () => pick(['r', 'b', 'y'])) : null;
     const P = placeMotifs(grp, i => chOf(i, cl)); if (!P) return null; const { m, mot, anchors } = P;
     if (opt.sea) { for (let i = 0; i < 8; i++) { const z = randFree(m); if (z) put(m, z, '~'); } }
-    rocks(m, grp.rock || 0); const st = randFree(m); if (!st) return null; put(m, st, 'R');
+    rocks(m, grp.rock || 0); const e0 = (() => { const idx = [...mot.keys()].sort((a, b) => mot[a][1] - mot[b][1] || mot[a][0] - mot[b][0])[0]; return add(anchors[0], mot[idx]); })();
+    const st = shuffle(MOVES).map(d => add(e0, D[d])).find(q => free(m, q)); if (!st) return null; put(m, st, 'R');
     // motif içi yürüyüş: her karenin eylemi
     const order = [...mot.keys()].sort((a, b) => mot[a][1] - mot[b][1] || mot[a][0] - mot[b][0]);
     const body0 = motifWalk(mot, []); // sıralı kareler: motifWalk aynı sırayı izler
     const fn = fnBuild2(m, anchors, mot, i => stampOf(i, hs, cl), st); if (!fn) return null;
     const need = {}; if (hs) anchors.forEach(an => mot.forEach((q, i) => { need[k([an[0] + q[0], an[1] + q[1]])] = { put: hs[i] }; }));
     return { m, fn, ex: hs ? { need } : undefined };
-  }, { plan: X.fnPlan, cap: capF });
+  }, { plan: X.fnPlan, cap: capF, tries: 3000 });
 }
 function fnBuild2(m, anchors, mot, stampOf, start) { // motif karelerini en yakın sırayla gez, her karede kendi eylemi
   const idx = [...mot.keys()].sort((a, b) => mot[a][1] - mot[b][1] || mot[a][0] - mot[b][0]);
@@ -471,7 +480,7 @@ MK.fyildiz = () => fnGame('fyildiz', () => 'o', () => ['light']);
 MK.fhasat = () => fnGame('fhasat', () => 'a', () => ['take']);
 MK.fkar = () => fnGame('fkar', () => '*', () => []);
 MK.fkazi = () => fnGame('fkazi', () => 'X', () => ['dig'], { sea: 1 });
-MK.fekim = () => fnGame('fekim', () => 'o', () => ['dig', 'put'], { cap: 27 });
+MK.fekim = () => fnGame('fekim', () => 'o', () => ['dig', 'put'], { kMax: 3 });
 
 // ================= Hata Ayıklama =================
 const K1 = [['flip'], ['num'], ['flip'], ['miss'], ['num'], ['turn', 'flip'], ['num'], ['swap', 'flip'], ['num'], ['miss', 'flip'], ['num', 'flip'], ['swap'], [['num'], ['flip']], [['num'], ['miss', 'flip']], [['num', 'swap'], ['flip']], [['num'], ['turn', 'flip']]];
@@ -483,5 +492,7 @@ MK.hdomino = () => bugs('hdomino', 'domino', K2);
 MK.hdondurma = () => bugs('hdondurma', 'dondurma', [['swap'], ['flip'], ['swap'], ['miss'], ['act'], ['turn'], ['swap', 'flip'], ['num', 'swap'], ['miss'], ['swap'], ['flip', 'num'], ['act', 'swap'], [['swap'], ['flip']], [['num'], ['swap']], [['act'], ['flip']], [['swap'], ['turn']]]);
 MK.hnilufer = () => bugs('hnilufer', 'nilufer', K2);
 
-if (require.main === module) { for (const w of process.argv.slice(2)) { if (!MK[w]) { console.error('yok:', w); continue; } MK[w](); } }
+if (require.main === module) setImmediate(() => { for (const w of process.argv.slice(2)) { if (!MK[w]) { console.error('yok:', w); continue; } MK[w](); } });
 module.exports = { MK };
+// Çiçek Kümesi de ortak fonksiyon kurucusunu kullanır (yakın kümeler, robot ilk kümenin yanında)
+MK.fcicek = () => fnGame('fcicek', () => 'o', () => ['put']);
