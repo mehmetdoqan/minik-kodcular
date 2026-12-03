@@ -230,6 +230,107 @@
     def8('hdondurma', { base: 'dondurma', name: 'Dondurma Böceği', skill: 'Hata ayıklama, sıra', e: ['🍦', '🐞'], blocks: ['flag', ...M, 'take', 'repeat'], tip: 'Koddaki böceği bul: çalıştır, izle, düzelt.', tips: HT('dondurma') });
     def8('hnilufer', { base: 'nilufer', name: 'Kurbağa Böceği', skill: 'Hata ayıklama', e: ['🐸', '🐞'], blocks: ['flag', ...M, 'jump', 'repeat'], tip: 'Koddaki böceği bul: çalıştır, izle, düzelt.', tips: HT('kurbağa') });
 
+
+    // ---- "Nasıl oynanır?" örnekleri: her kodlama oyununun ilk bölümünde blokları tek tek koyup anlatır, sonra çalıştırır.
+    // Bölüm sırası değişmez (ilerleme ve raporlar bozulmaz); örnek yıldız vermez, kayda geçmez. Veriler: tools/demo8.json
+    // <DEMO8>
+    const DEMO8 = {};
+    // </DEMO8>
+    let demo8 = 0, demoOn8 = false, demoLoad8 = false;
+    const w8 = ms => new Promise(r => setTimeout(r, bot() ? Math.min(ms, 30) : ms));
+    const plain8 = s => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const say8 = t => { setTip(t); if (!bot() && window.mkSay) window.mkSay(plain8(t)); };
+    const seen8 = k => { try { return !!localStorage.getItem('mk-demo8-' + k); } catch (e) { return true; } };
+    const mark8 = k => { try { localStorage.setItem('mk-demo8-' + k, '1'); } catch (e) {} };
+    const HAT8 = { flag: 'Yeşil bayrak: kod buradan başlar.', flag2: 'Mavi bayrak: ikinci robotun kodu buradan başlar.', flag3: 'Pembe bayrak: üçüncü robotun kodu buradan başlar.', tap0: 'Bu blok robota dokununca kodu başlatır.', tap1: 'Bu blok robota dokununca kodu başlatır.', tap2: 'Bu blok robota dokununca kodu başlatır.', fdef: '<b>Benim bloğum</b>: tekrar eden işi buraya bir kez yazarız.' };
+    const lab8 = t => (DEF[t] && DEF[t].label) || t;
+    function talk8(x) { // bir bloğun anlatımı
+      if (typeof x === 'string') return x === 'fcall' ? '<b>Yıldızlı blok</b> benim bloğumu çalıştırır.' : `<b>${lab8(x)}</b> bloğunu koyuyoruz.`;
+      if (x[0] === 'rep') return `<b>Tekrarla ${x[1]} kez</b>: içine koyduğumuz bloklar ${x[1]} kez yapılır.`;
+      if (x[0] === 'if') return `<b>${lab8(x[2])}</b>: öyleyse içindekini yapar, değilse geçer.`;
+      return '<b>Duvara kadar tekrarla</b>: robot duvara gelene kadar içindekini yapar.';
+    }
+    const conv8 = p => p.map(x => typeof x === 'string' ? newItem(x) : x[0] === 'rep' ? Object.assign(newItem('repeat'), { n: x[1], body: conv8(x[2]) }) : x[0] === 'if' ? Object.assign(newItem(x[2]), { body: conv8(x[1]) }) : Object.assign(newItem('untilwall'), { body: conv8(x[1]) }));
+    function steps8(p) { // programı parça parça büyüten adımlar: [kısmi program, yeni blok]
+      const out = [];
+      p.forEach((x, i) => {
+        const pre = p.slice(0, i);
+        if (typeof x === 'string') { out.push([[...pre, x], x]); return; }
+        const bi = x[0] === 'rep' ? 2 : 1, body = x[bi], mk = b => { const y = [...x]; y[bi] = b; return y; };
+        out.push([[...pre, mk([])], x]);
+        steps8(body).forEach(([part, nx]) => out.push([[...pre, mk(part)], nx]));
+      });
+      return out;
+    }
+    function show8(progs, hats, fn) {
+      scripts = []; lastSid = null;
+      progs.forEach((p, i) => { if (p) newScript([newItem(hats[i]), ...conv8(p)], 14 + i * 300, 14); });
+      if (fn) newScript([newItem('fdef'), ...conv8(fn)], 14, 330);
+      renderScript();
+    }
+    const glow8 = () => { const all = [...document.querySelectorAll('#canvas [data-id]')]; const max = Math.max(...all.map(e => +e.dataset.id)); const e = all.find(e => +e.dataset.id === max); if (e) { e.classList.add('u8hi'); setTimeout(() => e.classList.remove('u8hi'), 1300); } };
+    async function playDemo8() {
+      const d = DEMO8[G.key]; if (!d) return;
+      const tok = ++demo8, live = () => tok === demo8 && demoOn8;
+      demoLoad8 = true; loadLevel(0); demoLoad8 = false; demoOn8 = true; window.mkCur = {};
+      document.querySelector('#view-balon .app').classList.add('demo8'); renderLevels();
+      say8(`<b>Örnek:</b> ${tipFor(0)}`); await w8(4200); if (!live()) return;
+      if (d.bug) {
+        say8('Bu kodda bir <b>böcek</b> var. Önce çalıştırıp ne olduğuna bakalım.'); await w8(2800); if (!live()) return;
+        run(); for (let t = 0; t < 400 && live() && $('fail').hidden; t++) await w8(100); if (!live()) return;
+        await w8(1200); $('fail').hidden = true; buildStage();
+        say8('Robot yanlış yere gitti! Şimdi kodu baştan, doğru yazalım.'); await w8(3000); if (!live()) return;
+      }
+      const progs = d.ps || [d.p], hats = d.hats || ['flag', 'flag2', 'flag3'], cur = progs.map(() => null); let curFn = null;
+      for (let i = 0; i < progs.length; i++) {
+        cur[i] = []; show8(cur, hats, curFn); glow8();
+        say8(progs.length > 1 ? `${i + 1}. robotun kodu. ${HAT8[hats[i]] || ''}` : HAT8[hats[i]] || ''); await w8(2600); if (!live()) return;
+        for (const [part, nx] of steps8(progs[i])) { cur[i] = part; show8(cur, hats, curFn); glow8(); say8(talk8(nx)); await w8(typeof nx === 'string' ? 1700 : 3000); if (!live()) return; }
+      }
+      if (d.fn) {
+        curFn = []; show8(cur, hats, curFn); glow8(); say8(HAT8.fdef); await w8(3200); if (!live()) return;
+        for (const [part, nx] of steps8(d.fn)) { curFn = part; show8(cur, hats, curFn); glow8(); say8(talk8(nx)); await w8(typeof nx === 'string' ? 1700 : 3000); if (!live()) return; }
+      }
+      say8(d.tap != null ? 'Şimdi robota dokunalım!' : 'Hazır! Şimdi <b>yeşil bayrağa</b> basıyoruz.'); retrigger($('runBtn'), 'nudge'); await w8(1800); if (!live()) return;
+      run(); if (d.tap != null) { await w8(700); if (!live()) return; dokunTap(d.tap); }
+      for (let t = 0; t < 900 && live(); t++) { await w8(100); if (!$('fail').hidden) { $('fail').hidden = true; end8(false); return; } }
+    }
+    function end8(ok) {
+      if (!demoOn8) return; demoOn8 = false; mark8(G.key);
+      document.querySelector('#view-balon .app').classList.remove('demo8');
+      say8(ok === false ? 'Bu örnek bu kez olmadı. Sen dene!' : 'Gördün mü? Şimdi <b>sıra sende</b>!');
+      const c = document.createElement('div'); c.className = 'demo-cover end';
+      c.innerHTML = `<button class="next" type="button" data-go>Hadi başla</button><button class="tclose" type="button" data-again>Tekrar izle</button>`;
+      c.querySelector('[data-go]').addEventListener('click', ev => { ev.stopPropagation(); window.mkHush && window.mkHush(); loadLevel(0); });
+      c.querySelector('[data-again]').addEventListener('click', ev => { ev.stopPropagation(); c.remove(); playDemo8(); });
+      $('stage').appendChild(c);
+    }
+    const stop8 = () => { if (!demoOn8) return; demoOn8 = false; demo8++; window.mkHush && window.mkHush(); document.querySelector('#view-balon .app').classList.remove('demo8'); };
+    // kazanınca: örnekte yıldız ve kayıt yok, bitiş kapağı gösterilir
+    { const win0 = win; win = function (...a) { if (demoOn8) { [523, 659, 784].forEach((f, i) => tone(f, .16, 'triangle', .1, i * .1)); S8burst(); end8(true); return; } return win0.apply(this, a); }; }
+    const S8burst = () => { try { simRobots.forEach(e => retrigger(e, 'wiggle')); } catch (e) {} };
+    // bölüm yükleme: örnek sürerken başka bölüme geçilirse örnek durur; ilk açılışta örneği öner
+    { const load0 = loadLevel; loadLevel = function (i) {
+      if (!demoLoad8) stop8(); load0(i);
+      if (!demoLoad8 && !bot() && i === 0 && DEMO8[G.key] && !seen8(G.key) && !progress[0]) {
+        const c = document.createElement('div'); c.className = 'demo-cover';
+        c.innerHTML = `<button class="demo-play" type="button" aria-label="Örneği izle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg></button><b>Önce örneği izle</b><button class="tclose" type="button" data-skip>Kendim başlarım</button>`;
+        c.querySelector('.demo-play').addEventListener('click', ev => { ev.stopPropagation(); audio(); c.remove(); playDemo8(); });
+        c.querySelector('[data-skip]').addEventListener('click', ev => { ev.stopPropagation(); mark8(G.key); c.remove(); });
+        $('stage').appendChild(c);
+      }
+    }; }
+    // bölüm listesinin başına numarasız "Örnek" girişi
+    { const rl0 = renderLevels; renderLevels = function () {
+      rl0();
+      if (!DEMO8[G.key]) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'lv u8demo' + (demoOn8 ? ' cur' : '');
+      b.innerHTML = `<span class="n">▶</span><span class="t">Örnek: Nasıl oynanır?</span>`;
+      b.addEventListener('click', () => { if (!running || demoOn8) { audio(); playDemo8(); } });
+      const box = $('lvlList'); box.insertBefore(b, box.firstChild);
+    }; }
+    window.MK8_DEMO = { play: () => playDemo8(), keys: () => Object.keys(DEMO8), on: () => demoOn8 };
+
     // ---- menüye ekle (menü betiği okur)
     const CAT8 = { macera: ['korsan', 'piksel', 'catlak', 'nilufer', 'lav', 'bant'], sira: ['dondurma', 'kurtar'], oruntu: ['cicek', 'boncuk', 'fayans', 'kopru', 'kale', 'ydesen', 'elmaorn', 'hsira'], tekrar: ['kar', 'domino', 'tirtil', 'ekim', 'fener'], hata: ['hkar', 'hcicek', 'hkorsan', 'helma', 'hdomino', 'hdondurma', 'hnilufer'], sart: ['elma', 'karanlik', 'besle', 'cop2', 'engel', 'karyol', 'hasat', 'posta2'], olay: ['ikiari', 'ucev', 'tboya', 'ttasi', 'tkar', 'ucmeyve'], fonk: ['fcicek', 'fkule', 'fboncuk', 'fyildiz', 'fhasat', 'fkar', 'fkazi', 'fekim'] };
     const CC = { macera: 'r', sira: 'b', oruntu: 'p', tekrar: 'o', hata: 'r', sart: 'y', olay: 'g', fonk: 'r' };

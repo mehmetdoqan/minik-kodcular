@@ -103,3 +103,10 @@
 .r8sg { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
 .r8chip { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--cc); background: #fff; text-decoration: none; color: inherit; }
 .r8chip b { font-size: 15px; } .r8chip small { font-size: 12px; color: #55657e; }
+/* Nasıl oynanır? örneği */
+.lv.u8demo { border: 2px dashed #35b878; background: #effaf4; }
+.lv.u8demo .n { background: #35b878; color: #fff; }
+.app.demo8 #palette, .app.demo8 #cats, .app.demo8 #canvas, .app.demo8 #runBtn { pointer-events: none; }
+.app.demo8 #canvas { box-shadow: inset 0 0 0 4px rgba(53,184,120,.45); }
+#canvas .u8hi { animation: u8hi 1.2s ease-out; } @keyframes u8hi { 0% { filter: drop-shadow(0 0 0 #ffd25a); transform: scale(1.12); } 40% { filter: drop-shadow(0 0 10px #ffd25a) drop-shadow(0 0 4px #ffd25a); } 100% { filter: none; transform: none; } }
+.demo-cover [data-skip] { margin-top: 4px; }

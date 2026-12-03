@@ -15,6 +15,7 @@ const dir = __dirname + '/lv8'; const LV = {}, BUG = {}, NM = {};
 for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) { const key = f.slice(0, -5), J = JSON.parse(fs.readFileSync(dir + '/' + f, 'utf8')); if (J.bugs) BUG[key] = J.bugs; else { LV[key] = J.levels; NM[key] = J.names; } }
 let ui = fs.readFileSync(__dirname + '/ui8.js', 'utf8');
 ui = ui.replace(/\/\/ <LV8>[\s\S]*?\/\/ <\/LV8>/, `// <LV8>\n    const LV8 = ${JSON.stringify(LV)};\n    const BUG8 = ${JSON.stringify(BUG)};\n    const NM8 = ${JSON.stringify(NM)};\n    // </LV8>`);
+ui = ui.replace(/\/\/ <DEMO8>[\s\S]*?\/\/ <\/DEMO8>/, `// <DEMO8>\n    const DEMO8 = ${fs.readFileSync(__dirname + '/demo8.json', 'utf8')};\n    // </DEMO8>`);
 put('ui8', '  window.gridGame = {', ui);
 put('cog8', '  // ======================================================================\n  // 11. tur kodlama oyunlarının çizimi', fs.readFileSync(__dirname + '/names8.js', 'utf8') + fs.readFileSync(__dirname + '/cog8.js', 'utf8'));
 // 3) çok robotlu oyunlarda bayraklar robotlara gider
