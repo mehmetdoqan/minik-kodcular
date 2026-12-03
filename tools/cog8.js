@@ -313,6 +313,7 @@
     window.MK8_ADD = window.MK8_ADD || [];
     Object.entries(CM).forEach(([key, [cat, name, skill, e, tips]]) => {
       const names = [...new Set(L8[key].map(l => l[0].replace(/ \d+$/, '')))];
+      const nm8 = window.MK8_NAMES(key, L8[key].length); L8[key].forEach((l, i) => { l[0] = nm8[i]; });
       GAME_DEFS[key] = ATTN_DEF(key, L8[key], { sections: sec8(names), tips: T8(tips), logo: lgQ(e[0], e[1], name) });
       window.MK8_ADD.push({ cat, key, name, skill, e, c: CC2[cat] });
     });

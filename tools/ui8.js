@@ -151,6 +151,11 @@
     const LV8 = {}, BUG8 = {}, NM8 = {};
     // </LV8>
     const M = MOVE;
+    // bölüm adları: numaralı grup adları yerine temalı adlar (bölüm başlıkları grup adı olarak kalır)
+    Object.keys(LV8).forEach(k => { const nm = window.MK8_NAMES(k, LV8[k].length); LV8[k].forEach((l, i) => { l[0] = nm[i]; }); });
+    ['ari', 'parkur', 'kova', 'pist'].forEach(k => { const D = GAME_DEFS[k]; if (!D) return; const nm = window.MK8_NAMES(k, D.simLevels.length); D.simLevels = D.simLevels.map((l, i) => [nm[i], ...l.slice(1)]); });
+    [['balon', 'maps'], ['cit', 'simLevels'], ['duvar', 'simLevels']].forEach(([k, f]) => { const D = GAME_DEFS[k]; if (!D || !D[f]) return; const nm = window.MK8_NAMES(k, D[f].length); D[f] = D[f].map((l, i) => i >= 40 ? [nm[i], ...l.slice(1)] : l); });
+    window.MK8_LVNAME = (k, i) => { const D = GAME_DEFS[k]; if (!D) return null; if (D.levels && D.levels[i]) return D.levels[i].name; if (D.bugNames && D.bugNames[i]) return D.bugNames[i]; const a = D.simLevels || D.maps || D.danceLevels || D.paintLevels || D.raceMaps || D.detectLevels || D.postMaps; return a && a[i] && typeof a[i][0] === 'string' ? a[i][0] : null; };
     const sec16b = names => names.map((n, i) => [i * 5, n]);
     const tips16b = arr => Object.fromEntries(arr.map((t, i) => [i * 5, t]));
     const lgE = (a, b, name) => `<svg viewBox="0 0 40 40" aria-hidden="true"><text x="${b ? 14 : 20}" y="${b ? 26 : 29}" font-size="${b ? 18 : 24}" text-anchor="middle" ${EF}>${a}</text>${b ? `<text x="30" y="34" font-size="14" text-anchor="middle" ${EF}>${b}</text>` : ''}</svg><span>${name}</span>`;
@@ -161,7 +166,7 @@
       const base = o.base || key, names = NM8[base] || [];
       GAME_DEFS[key] = Object.assign({ key, storage: key + '-v1', mode: 'sim', sim: base, simLevels: LV8[base], floor: (UI8[base] || {}).floor || 'grass', sections: sec16b(names), tips: tips16b(o.tips), logo: lgE(o.e[0], o.e[1], o.name), blocks: o.blocks, defaultTip: () => o.tip },
         o.nest ? { nest: true } : {}, o.lvBlocks ? { lvBlocks: o.lvBlocks } : {},
-        o.base ? { bugs: BUG8[key], bugNames: LV8[base].map(l => l[0]), prefill: true, starsBy: 'fails', storage: key + '-v1' } : {});
+        o.base ? { bugs: BUG8[key], bugNames: window.MK8_NAMES(key, LV8[base].length), prefill: true, starsBy: 'fails', storage: key + '-v1' } : {});
     };
     const IFB = (t, from = 10) => i => i < from ? null : t; // şart bloğu belli bölümden sonra
     // Kodlama Macerası

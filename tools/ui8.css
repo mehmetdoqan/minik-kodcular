@@ -97,3 +97,9 @@
 .sprite.u8src.pen::before { content: ""; position: absolute; inset: 8%; border-radius: 12px; border: 4px solid #a8723d; background: repeating-linear-gradient(90deg, rgba(168,114,61,.25) 0 8%, transparent 8% 22%); }
 .sprite.u8fog .u8cloud { background: #d9e1ec; border-radius: 22%; box-shadow: inset 0 0 0 3px rgba(255,255,255,.7); width: 94%; height: 92%; margin: 4% 3%; }
 .sprite.u8fog .u8cloud::after { content: "☁️"; display: grid; place-items: center; height: 100%; font-size: 5cqw; font-style: normal; opacity: .75; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+/* 13. tur rapor */
+.r8sum p, .r8tips p { margin: 4px 0; line-height: 1.45; }
+.r8tips { background: #fff8e6; border: 2px solid #f6dc8a; border-radius: 12px; padding: 6px 12px; margin: 8px 0; font-size: 14px; }
+.r8sg { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.r8chip { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--cc); background: #fff; text-decoration: none; color: inherit; }
+.r8chip b { font-size: 15px; } .r8chip small { font-size: 12px; color: #55657e; }

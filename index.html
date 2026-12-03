@@ -98,6 +98,12 @@
 .sprite.u8src.pen::before { content: ""; position: absolute; inset: 8%; border-radius: 12px; border: 4px solid #a8723d; background: repeating-linear-gradient(90deg, rgba(168,114,61,.25) 0 8%, transparent 8% 22%); }
 .sprite.u8fog .u8cloud { background: #d9e1ec; border-radius: 22%; box-shadow: inset 0 0 0 3px rgba(255,255,255,.7); width: 94%; height: 92%; margin: 4% 3%; }
 .sprite.u8fog .u8cloud::after { content: "☁️"; display: grid; place-items: center; height: 100%; font-size: 5cqw; font-style: normal; opacity: .75; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+/* 13. tur rapor */
+.r8sum p, .r8tips p { margin: 4px 0; line-height: 1.45; }
+.r8tips { background: #fff8e6; border: 2px solid #f6dc8a; border-radius: 12px; padding: 6px 12px; margin: 8px 0; font-size: 14px; }
+.r8sg { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.r8chip { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--cc); background: #fff; text-decoration: none; color: inherit; }
+.r8chip b { font-size: 15px; } .r8chip small { font-size: 12px; color: #55657e; }
 
 /*</css8>*/
 </style></head><body>
@@ -7359,6 +7365,37 @@ tr.okp-bekle td { background: #fff8e8; }
   }
 
 /*<cog8>*/
+    // ---- 13. tur: bölüm adları. Her oyuna temasına uygun, birbirinden farklı "sıfat + yer" adları (tohumlu, her açılışta aynı).
+    window.MK8_NAMES = window.MK8_NAMES || (() => {
+      const ADJ = ['Küçük', 'Büyük', 'Uzun', 'Neşeli', 'Sakin', 'Gizli', 'Renkli', 'Sihirli', 'Mutlu', 'Parlak', 'Tatlı', 'Minik', 'Sevimli', 'Şirin', 'Yeni', 'Eski', 'Sessiz', 'Kocaman', 'Güneşli', 'Rüzgârlı', 'Bulutlu', 'Yıldızlı', 'Gökkuşağı', 'Altın', 'Gümüş', 'Yeşil', 'Mavi', 'Mor', 'Pembe', 'Turuncu'];
+      const T = {
+        bahce: ['Bahçe', 'Çiçeklik', 'Fidanlık', 'Tarla', 'Çayır', 'Yamaç', 'Patika', 'Bostan', 'Sera', 'Koru', 'Bağ', 'Tepe', 'Vadi', 'Göl Kenarı', 'Kuyu Başı', 'Bahar'],
+        kar: ['Tepe', 'Vadi', 'Köy', 'Patika', 'Orman', 'Meydan', 'Avlu', 'Yamaç', 'Kulübe', 'Göl', 'Kızak Yolu', 'Dağ Evi', 'Çamlık', 'Buzul', 'Ova', 'Sokak'],
+        deniz: ['Koy', 'Ada', 'Kıyı', 'Liman', 'Kumsal', 'Lagün', 'Resif', 'İskele', 'Burun', 'Körfez', 'Mağara', 'Fener', 'Kayalık', 'Takımada', 'Dalga', 'Plaj'],
+        gece: ['Gökyüzü', 'Sokak', 'Meydan', 'Kasaba', 'Tepe', 'Bulvar', 'Liman', 'Park', 'Köprü', 'Çarşı', 'Mahalle', 'Kule', 'Rıhtım', 'Gölet', 'Patika', 'Gece'],
+        sehir: ['Mahalle', 'Sokak', 'Cadde', 'Meydan', 'Çarşı', 'Park', 'Durak', 'Köprü', 'Bulvar', 'Pazar', 'Kasaba', 'Avlu', 'Okul Yolu', 'Köşe', 'Kale', 'Kule'],
+        mutfak: ['Dükkan', 'Tezgah', 'Mutfak', 'Pastane', 'Fırın', 'Kafe', 'Pazar', 'Kiler', 'Masa', 'Sepet', 'Raf', 'Vitrin', 'Sofra', 'Manav', 'Bahçe', 'Şenlik'],
+        fabrika: ['Atölye', 'Depo', 'Fabrika', 'Hangar', 'Salon', 'Koridor', 'Rampa', 'Kat', 'Ambar', 'Liman', 'Garaj', 'Bant', 'Tezgah', 'Oda', 'Avlu', 'Yükleme'],
+        maden: ['Mağara', 'Tünel', 'Oyuk', 'Galeri', 'Geçit', 'Kuyu', 'Volkan', 'Maden', 'Dehliz', 'Krater', 'Kaya', 'Yarık', 'Oda', 'Salon', 'Labirent', 'Derinlik'],
+        sanat: ['Tuval', 'Pano', 'Duvar', 'Kâğıt', 'Çerçeve', 'Desen', 'Kolye', 'Mozaik', 'Halı', 'Kilim', 'Atölye', 'Sergi', 'Resim', 'Albüm', 'Defter', 'Vitray'],
+        ciftlik: ['Çiftlik', 'Ahır', 'Ağıl', 'Kümes', 'Çayır', 'Ambar', 'Mera', 'Bahçe', 'Tarla', 'Köy', 'Yayla', 'Dere', 'Harman', 'Değirmen', 'Çit', 'Bostan'],
+        doga: ['Göl', 'Bataklık', 'Dere', 'Gölet', 'Koru', 'Orman', 'Çayır', 'Vadi', 'Sazlık', 'Pınar', 'Şelale', 'Kıyı', 'Ada', 'Çalılık', 'Yaprak', 'Nilüfer'],
+        spor: ['Pist', 'Parkur', 'Saha', 'Stadyum', 'Arena', 'Kulvar', 'Yol', 'Yokuş', 'Tepe', 'Park', 'Yarış', 'Tur', 'Antrenman', 'Final', 'Kupa', 'Maraton'],
+        dusun: ['Tur', 'Bulmaca', 'Oyun', 'Gezi', 'Macera', 'Görev', 'Yolculuk', 'Keşif', 'Şenlik', 'Yarışma', 'Gösteri', 'Deneme', 'Soru', 'Bilmece', 'Kutu', 'Sandık']
+      };
+      const TH = { korsan: 'deniz', piksel: 'sanat', catlak: 'kar', nilufer: 'doga', lav: 'maden', bant: 'fabrika', dondurma: 'mutfak', kurtar: 'doga', cicek: 'bahce', boncuk: 'sanat', fayans: 'sanat', kopru: 'deniz', kale: 'sehir', ydesen: 'gece', elmaorn: 'mutfak', hsira: 'ciftlik', kar: 'kar', domino: 'sehir', tirtil: 'bahce', ekim: 'bahce', fener: 'gece', elma: 'bahce', karanlik: 'gece', besle: 'ciftlik', cop2: 'sehir', engel: 'spor', karyol: 'kar', hasat: 'ciftlik', posta2: 'sehir', ikiari: 'bahce', ucev: 'sehir', tboya: 'sanat', ttasi: 'fabrika', tkar: 'kar', ucmeyve: 'bahce', fcicek: 'bahce', fkule: 'sehir', fboncuk: 'sanat', fyildiz: 'gece', fhasat: 'bahce', fkar: 'kar', fkazi: 'deniz', fekim: 'ciftlik', hkar: 'kar', hcicek: 'bahce', hkorsan: 'deniz', helma: 'bahce', hdomino: 'sehir', hdondurma: 'mutfak', hnilufer: 'doga', ari: 'bahce', parkur: 'spor', kova: 'bahce', pist: 'spor', balon: 'sehir', cit: 'ciftlik', duvar: 'maden' };
+      const cache = {};
+      return (key, n) => {
+        if (cache[key] && cache[key].length >= n) return cache[key];
+        let s = 7; for (const ch of key) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
+        const R = () => { s = (s * 1103515245 + 12345) >>> 0; return (s >>> 8) / 16777216; };
+        const nouns = T[TH[key] || 'dusun'], adj = ADJ.filter(a => !nouns.includes(a));
+        const sh = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+        const ns = sh(nouns), as = sh(adj), out = [], used = new Set();
+        for (let i = 0; out.length < n && i < 4000; i++) { const nm = as[(i * 7 + Math.floor(i / ns.length)) % as.length] + ' ' + ns[i % ns.length]; if (!used.has(nm)) { used.add(nm); out.push(nm); } }
+        return (cache[key] = out);
+      };
+    })();
   // ======================================================================
   // 13. tur (2-3 Aralık 2026): 26 yeni bilişsel oyun (Sayı, Dikkat, Hafıza, Şekil ve Uzam, Kelime ve Kavram)
   // Ortak soru motoru Q8: her denemede üstte bir sahne, altta seçenekler; dikkat motoru (trial) kaydeder.
@@ -7674,6 +7711,7 @@ tr.okp-bekle td { background: #fff8e8; }
     window.MK8_ADD = window.MK8_ADD || [];
     Object.entries(CM).forEach(([key, [cat, name, skill, e, tips]]) => {
       const names = [...new Set(L8[key].map(l => l[0].replace(/ \d+$/, '')))];
+      const nm8 = window.MK8_NAMES(key, L8[key].length); L8[key].forEach((l, i) => { l[0] = nm8[i]; });
       GAME_DEFS[key] = ATTN_DEF(key, L8[key], { sections: sec8(names), tips: T8(tips), logo: lgQ(e[0], e[1], name) });
       window.MK8_ADD.push({ cat, key, name, skill, e, c: CC2[cat] });
     });
@@ -8065,6 +8103,11 @@ tr.okp-bekle td { background: #fff8e8; }
     const NM8 = {"bant":["İlk Bant","İleri Atış","İki Yıldız","Karşı Karşıya","Uzun Bant","Üç Yıldız","Bant Labirenti","Kutular","Dönen Bantlar","Dört Yıldız","Büyük Fabrika","Kısayol","Karışık Bantlar","Beş Yıldız","Dev Fabrika","Usta İşçi"],"besle":["İlk Mamalar","Uzun Sıra","Dik Sıra","Kalabalık","İki Sıra","Geniş Bahçe","Dik Bahçe","Uzun Bahçe","Üç Sıra","Sütun Sütun","Upuzun","Büyük Bahçe","Hayvan Çiftliği","Dört Sütun","Dört Sıra","Usta Bakıcı"],"boncuk":["İki Renk","Üç Renk","İki Bir","Aşağı İnen","Uzun Kolye","Dörtlü Desen","Köşeli Kolye","Karışık Renkler","İki Kolye","Zor Desen","Uzun ve Zor","Büyük Kolye","Beşli Desen","İki Zor Kolye","Dev Kolye","Usta Kuyumcu"],"catlak":["İlk Balık","İki Balık","Yolu Çiz","Dolambaç","Üç Balık","Geri Dönüş Yok","Kayalı Göl","Büyük Göl","Dört Balık","Uzun Yolculuk","Bir Kez","Dar Buz","Zor Göl","Beş Balık","Büyük Yolculuk","Usta Penguen"],"cicek":["Bir Boş Bir Dolu","İki Boş","İki Dolu","Karışık Desen","Dörtlü Desen","İki Sıra","Dik Desen","Uzun Desen","İki Farklı Sıra","Dik İki Sıra","Beşli Desen","Üç Sıra","Zor Desen","Dik Zor","Bahçe Dolusu","Usta Bahçıvan"],"cop2":["İlk Çöpler","Uzun Yol","Dik Yol","Park Boyu","İki Sıra","Geniş Park","Dik Park","Uzun Park","Üç Sıra","Sütun Sütun","Upuzun","Büyük Park","Piknik Alanı","Dört Sütun","Dört Sıra","Usta Temizlikçi"],"domino":["İlk Dominolar","Arayla","Uzun Sıra","Dik Sıra","İkişer Arayla","Köşeli Sıra","İki Sıra","Merdiven","Uzun Köşe","Üç Sıra","Dolambaç","Büyük Merdiven","Çerçeve","Dev Sıra","Karışık","Usta Dizici"],"dondurma":["İlk Top","İki Top","Sıraya Dikkat","Üç Top","Buz Kalıpları","Uzak Toplar","Dört Top","Karışık Dükkan","Zor Sıra","Büyük Kule","Uzun Yol","Dört Top Buzlar","Dev Kule","Karışık Sipariş","Büyük Dükkan","Usta Dondurmacı"],"ekim":["İlk Tohumlar","Uzun Sıra","Arayla","Dik Sıra","İki Sıra","Merdiven","Üç Sıra","İkişer Arayla","Büyük Tarla","Dik Sıralar","Köşeli Tarla","Geniş Tarla","Dört Sıra","Dev Tarla","Karışık","Usta Çiftçi"],"elma":["İlk Elmalar","Uzun Sıra","Dik Sıra","Bahçe Boyu","İki Sıra","Geniş Bahçe","Dik Bahçe","Uzun Bahçe","Üç Sıra","Sütun Sütun","Upuzun","Büyük Bahçe","Elma Ormanı","Dört Sütun","Dört Sıra","Usta Toplayıcı"],"elmaorn":["Birer Artan","Bir İki","İki Boş","Bir Az Bir Çok","Azalan","İkişer","Uzun Sıra","Dik Sıra","Karışık","Üç Boş","Zor Desen","İki Sıra","Büyük Sayılar","Uzun ve Zor","Büyük Pazar","Usta Manav"],"engel":["İlk Engeller","Uzun Yol","Sık Engeller","Upuzun Yol","İki Sıra","Geniş Parkur","Engel Ormanı","Uzun Parkur","Üç Sıra","Karışık","Upuzun","Büyük Parkur","Engel Engel","Dört Sıra","Maraton","Usta Atlet"],"fayans":["Satır Satır","Satranç","Çizgili Duvar","Dikey Çizgiler","Üç Renk","Büyük Duvar","Çapraz Desen","Kayan Desen","Geniş Zemin","Karışık Desen","Üç Renkli Satranç","Büyük Zemin","Zor Desen","Dev Duvar","Saray Zemini","Usta Fayansçı"],"fboncuk":["İlk Küme","Üç Küme","Büyük Küme","Dağınık","Dörtlü","Uzak Kümeler","Engelli","Dört Küme","Beşli Küme","Karışık","Büyük Kümeler","Dev Küme","Kalabalık","Dev Kümeler","Dört Büyük","Usta"],"fcicek":["İlk Küme","Üç Küme","Kare Küme","Dağınık Kümeler","Dörtlü","Uzak Kümeler","Çalılı Bahçe","Kare Kümeler","Beşli Küme","Karışık","Büyük Kümeler","Dev Küme","Kalabalık","Bahçe Dolusu","Dev Kümeler","Usta Bahçıvan"],"fekim":["İlk Küme","Üç Küme","Büyük Küme","Dağınık","Dörtlü","Uzak Kümeler","Engelli","Dört Küme","Beşli Küme","Karışık","Büyük Kümeler","Dev Küme","Kalabalık","Dev Kümeler","Dört Büyük","Usta"],"fener":["İlk Fenerler","Arayla","Dik Sokak","Uzun Sokak","Köşe","İki Sokak","Merdiven","Üçer Arayla","Üç Sokak","Dolambaç","Meydan","Büyük Merdiven","Dik Sokaklar","Büyük Mahalle","Şenlik","Usta Fenerci"],"fhasat":["İlk Küme","Üç Küme","Büyük Küme","Dağınık","Dörtlü","Uzak Kümeler","Engelli","Dört Küme","Beşli Küme","Karışık","Büyük Kümeler","Dev Küme","Kalabalık","Dev Kümeler","Dört Büyük","Usta"],"fkar":["İlk Küme","Üç Küme","Büyük Küme","Dağınık","Dörtlü","Uzak Kümeler","Engelli","Dört Küme","Beşli Küme","Karışık","Büyük Kümeler","Dev Küme","Kalabalık","Dev Kümeler","Dört Büyük","Usta"],"fkazi":["İlk Küme","Üç Küme","Büyük Küme","Dağınık","Dörtlü","Uzak Kümeler","Engelli","Dört Küme","Beşli Küme","Karışık","Büyük Kümeler","Dev Küme","Kalabalık","Dev Kümeler","Dört Büyük","Usta"],"fkule":["İlk Küme","Üç Küme","Büyük Küme","Dağınık","Dörtlü","Uzak Kümeler","Engelli","Dört Küme","Beşli Küme","Karışık","Büyük Kümeler","Dev Küme","Kalabalık","Dev Kümeler","Dört Büyük","Usta"],"fyildiz":["İlk Küme","Üç Küme","Büyük Küme","Dağınık","Dörtlü","Uzak Kümeler","Engelli","Dört Küme","Beşli Küme","Karışık","Büyük Kümeler","Dev Küme","Kalabalık","Dev Kümeler","Dört Büyük","Usta"],"hasat":["İlk Hasat","Uzun Sıra","Dik Sıra","Tarla Boyu","İki Sıra","Geniş Tarla","Dik Tarla","Uzun Tarla","Üç Sıra","Sütun Sütun","Upuzun","Büyük Tarla","Bereketli Tarla","Dört Sütun","Dört Sıra","Usta Çiftçi"],"hsira":["Kedi Köpek","Üç Hayvan","İki Kedi","İki Yer Boş","Uzun Sıra","Karışık Sıra","Uzak Ağıllar","Üç Yer Boş","Dik Sıra","Zor Sıra","Büyük Çiftlik","Dörtlü Desen","Uzun Yol","Kalabalık","Dev Çiftlik","Usta Çoban"],"ikiari":["Merhaba Arılar","İki Çiçek","Sıra Sıra","Çalılar","Uzun Sıra","Arayla","Üç Çiçek","Merdiven","Çalılı Sıra","Karışık","Uzun Merdiven","Beşli Sıra","Bahar","Kalabalık","Kovan Yolu","Usta Arılar"],"kale":["Alçak Yüksek","Büyüyen","Bir Bir İki","İki Boş","Küçülen","Üçlü Desen","Uzun Duvar","Dik Duvar","Karışık","Büyük Kuleler","İki Duvar","Zor Desen","Dev Kuleler","Uzun ve Zor","Büyük Kale","Usta Mimar"],"kar":["İlk Kar","Uzun Şerit","Dik Şerit","Köşe Dönüş","İki Sıra","Merdiven","Üç Sıra","Dik Sıralar","Dört Sıra","İki Yol","Büyük Merdiven","Uzun Sıralar","Geniş Avlu","Çerçeve","Dev Avlu","Usta Küreyici"],"karanlik":["İlk Lambalar","Uzun Sokak","Yokuş","Sokak Boyu","İki Sokak","Geniş Mahalle","Dik Sokaklar","Uzun Mahalle","Üç Sokak","Sütun Sütun","Upuzun","Büyük Mahalle","Gece Yarısı","Dört Sokak","Büyük Şehir","Usta Lambacı"],"karyol":["İlk Kar","Uzun Yol","Dik Yol","Yol Boyu","İki Sıra","Geniş Yol","Dik Yollar","Uzun Yol","Üç Sıra","Sütun Sütun","Upuzun","Büyük Köy","Tipi","Dört Sütun","Dört Sıra","Usta Küreyici"],"kopru":["Taş Taş","Merdiven","İki İleri","Uzun Köprü","Aşağı İnen","Zikzak","Daha Çok Sis","Büyük Merdiven","Üçlü Desen","Sisli Nehir","Uzun ve Sisli","Karışık","Dörtlü Desen","Koyu Sis","Dev Köprü","Usta Yolcu"],"korsan":["İlk Hazine","Uzak X","İki Hazine","Palmiyeler","Üç Hazine","Büyük Ada","Dar Geçit","Ormanlık Ada","Dört Hazine","Kıyı Kıyı","Uzun Ada","Gizli Koy","Dev Ada","Hazine Avı","Korsan Kaptan","Usta Korsan"],"kurtar":["İlk Kurtarma","İki Hayvan","Ağaçlar","Üç Hayvan","Uzak Hayvanlar","Hangisi Önce","Büyük Park","Dört Hayvan","Dolambaç","Kalabalık Park","Uzun Yolculuk","Dört Hayvan Daha","Orman","Büyük Kurtarma","Zor Yol","Usta Kurtarıcı"],"lav":["Sıcak Taş","İki Kristal","Lav Nehri","Dar Yol","Üç Kristal","Lav Gölü","Kayalar","Uzun Mağara","Dört Kristal","Lav Labirenti","Derin Mağara","Sıcak Yol","Beş Kristal","Büyük Mağara","Volkan","Usta Kaşif"],"nilufer":["İlk Zıplama","İki Sinek","Yukarı Aşağı","Göl Büyüyor","Üç Sinek","Nilüferler","Taşlı Göl","Uzun Göl","Dört Sinek","Karışık Göl","Zıpla Yürü","Büyük Göl","Beş Sinek","Dev Göl","Bataklık","Usta Kurbağa"],"piksel":["İlk Renk","Çizgi","İki Renk","Köşe","Üç Renk","Küçük Resim","Kare","Uzun Çizgiler","Merdiven","Çiçek","Kalp","Ev","Büyük Resim","Renkli Şerit","Usta Resim","Piksel Ustası"],"posta2":["İlk Mektuplar","Uzun Sokak","Dik Sokak","Sokak Boyu","İki Sokak","Geniş Mahalle","Dik Sokaklar","Uzun Mahalle","Üç Sokak","Sütun Sütun","Upuzun","Büyük Mahalle","Bayram Postası","Dört Sütun","Dört Sokak","Usta Postacı"],"tboya":["İki Çizgi","Uzun Çizgiler","Dik Çizgiler","Köşeler","İki Kare","Merdiven","Büyük Çizgiler","İki Sıra","Çerçeve","Uzun Merdiven","Büyük Kareler","Karışık","Dev Resim","Büyük Duvar","Zikzak","Usta Boyacılar"],"tirtil":["İlk Yapraklar","Uzun Sıra","Merdiven","Dik Sıra","İkişer Adım","Zikzak","Köşe","Çiçekli Bahçe","Uzun Merdiven","İki Desen","Büyük Bahçe","Üçlü Desen","Dolambaç","Dev Bahçe","Karışık","Usta Tırtıl"],"tkar":["İlk Kar","Uzun Şeritler","Dik Şeritler","Köşeler","İki Sıra","Merdiven","Üç Sıra","Dik Sıralar","Büyük Avlu","İki Yol","Büyük Merdiven","Uzun Sıralar","Geniş Avlu","Çerçeve","Dev Avlu","Usta Takım"],"ttasi":["İlk Kutular","İki Kutu","Git Gel","Uzak Kamyon","Üç Kutu","Variller","Köşeli Yol","Dört Kutu","Uzun Yol","Büyük Depo","Köşe Köşe","Beş Kutu","Kalabalık Depo","Uzun Git Gel","Dev Depo","Usta Taşıyıcılar"],"ucev":["Eve Dön","Ağaçlar","Uzak Evler","Üç Robot","Karşı Karşıya","Kalabalık","Uzun Yollar","Dolambaç","Köşe Köşe","Büyük Mahalle","Çapraz Evler","Ormanlık","Uzak Dolambaç","Labirent","Büyük Şehir","Usta Takım"],"ucmeyve":["İlk Meyveler","İki Meyve","Üç Arkadaş","Ağaçlar","Uzun Sıra","Arayla","Üç Meyve","Merdiven","Ağaçlı Sıra","Karışık","Uzun Merdiven","Dörtlü Sıra","Bahar","Kalabalık","Bahçe Yolu","Usta Toplayıcılar"],"ydesen":["İlk Desen","Çapraz","Satır Satır","Kayan","Büyük Gök","İki Satır","Dama","Karışık","Üçlü","Geniş Gök","Zor Desen","Uzun Desen","Yıldız Kümesi","Samanyolu","Büyük Gece","Usta Astronom"]};
     // </LV8>
     const M = MOVE;
+    // bölüm adları: numaralı grup adları yerine temalı adlar (bölüm başlıkları grup adı olarak kalır)
+    Object.keys(LV8).forEach(k => { const nm = window.MK8_NAMES(k, LV8[k].length); LV8[k].forEach((l, i) => { l[0] = nm[i]; }); });
+    ['ari', 'parkur', 'kova', 'pist'].forEach(k => { const D = GAME_DEFS[k]; if (!D) return; const nm = window.MK8_NAMES(k, D.simLevels.length); D.simLevels = D.simLevels.map((l, i) => [nm[i], ...l.slice(1)]); });
+    [['balon', 'maps'], ['cit', 'simLevels'], ['duvar', 'simLevels']].forEach(([k, f]) => { const D = GAME_DEFS[k]; if (!D || !D[f]) return; const nm = window.MK8_NAMES(k, D[f].length); D[f] = D[f].map((l, i) => i >= 40 ? [nm[i], ...l.slice(1)] : l); });
+    window.MK8_LVNAME = (k, i) => { const D = GAME_DEFS[k]; if (!D) return null; if (D.levels && D.levels[i]) return D.levels[i].name; if (D.bugNames && D.bugNames[i]) return D.bugNames[i]; const a = D.simLevels || D.maps || D.danceLevels || D.paintLevels || D.raceMaps || D.detectLevels || D.postMaps; return a && a[i] && typeof a[i][0] === 'string' ? a[i][0] : null; };
     const sec16b = names => names.map((n, i) => [i * 5, n]);
     const tips16b = arr => Object.fromEntries(arr.map((t, i) => [i * 5, t]));
     const lgE = (a, b, name) => `<svg viewBox="0 0 40 40" aria-hidden="true"><text x="${b ? 14 : 20}" y="${b ? 26 : 29}" font-size="${b ? 18 : 24}" text-anchor="middle" ${EF}>${a}</text>${b ? `<text x="30" y="34" font-size="14" text-anchor="middle" ${EF}>${b}</text>` : ''}</svg><span>${name}</span>`;
@@ -8075,7 +8118,7 @@ tr.okp-bekle td { background: #fff8e8; }
       const base = o.base || key, names = NM8[base] || [];
       GAME_DEFS[key] = Object.assign({ key, storage: key + '-v1', mode: 'sim', sim: base, simLevels: LV8[base], floor: (UI8[base] || {}).floor || 'grass', sections: sec16b(names), tips: tips16b(o.tips), logo: lgE(o.e[0], o.e[1], o.name), blocks: o.blocks, defaultTip: () => o.tip },
         o.nest ? { nest: true } : {}, o.lvBlocks ? { lvBlocks: o.lvBlocks } : {},
-        o.base ? { bugs: BUG8[key], bugNames: LV8[base].map(l => l[0]), prefill: true, starsBy: 'fails', storage: key + '-v1' } : {});
+        o.base ? { bugs: BUG8[key], bugNames: window.MK8_NAMES(key, LV8[base].length), prefill: true, starsBy: 'fails', storage: key + '-v1' } : {});
     };
     const IFB = (t, from = 10) => i => i < from ? null : t; // şart bloğu belli bölümden sonra
     // Kodlama Macerası
@@ -9202,21 +9245,98 @@ tr.okp-bekle td { background: #fff8e8; }
     h += reportBody(log, R);
     $m('rpBody').innerHTML = h; $m('rpBody').dataset.pid = pid;
   }
+/*<report8>*/
+  // ---------- 13. tur raporu: özet, ilerleme, öneriler (çocuk raporu ve öğretmen/yönetici öğrenci raporu bunu kullanır) ----------
+  const TOT8 = {};
+  const totalOf = k => { if (k in TOT8) return TOT8[k]; let n = 0; try { n = window.gridGame.games().includes(k) ? window.gridGame.total(k) : 0; } catch (e) { n = 0; } if (!n) { try { n = window.cardGame && window.cardGame.total ? window.cardGame.total(k) || 0 : 0; } catch (e) { n = 0; } } return (TOT8[k] = n || 0); };
+  const LVN = (g, l) => (window.MK8_LVNAME && window.MK8_LVNAME(g, l)) || '';
+  // Kategoriye göre evde / sınıfta yapılabilecek kısa etkinlik önerileri
+  const CAT_TIP8 = {
+    sira: 'Günlük işleri sıraya koymak: "Önce çorap, sonra ayakkabı." Masaya resimli kartlar dizip sırasını birlikte konuşun.',
+    macera: 'Yolu önce parmakla göstermesini isteyin, sonra kodu yazsın. Planı yüksek sesle anlatmak çok işe yarar.',
+    oruntu: 'Boncuk, lego ya da renkli kaşıklarla "kırmızı, mavi, kırmızı, ..." dizileri kurun; sıradakini o bulsun.',
+    tekrar: 'Merdiven çıkarken basamak sayın, el çırpma ritimlerini tekrarlayın: "Aynı şeyi kaç kez yaptık?"',
+    hata: 'Bilerek küçük bir hata yapın ("Ayakkabıyı çoraptan önce giydim!") ve onun bulmasını isteyin.',
+    sart: '"Eğer yağmur yağarsa şemsiye alırız" gibi eğer-ise cümleleri kurun; o da kendi kuralını uydursun.',
+    olay: 'İki kişilik oyunlar oynayın: siz bir işi, o başka bir işi aynı anda yapsın, sonra sonucu birleştirin.',
+    fonk: 'Bir dans adımına isim verin ("zıp zıp hareketi") ve oyun içinde adıyla çağırın.',
+    sayi: 'Oyuncakları sayın, iki grubu karşılaştırın, zar oyunları oynayın.',
+    dikkat: 'Kısa "bul bakalım" oyunları: odadaki kırmızı şeyleri bulma, "Simon der" oyunu.',
+    hafiza: 'Çantaya ne koyduğunuzu sayın, sonra birini saklayıp neyin eksildiğini sorun.',
+    uzam: 'Yapboz, lego ve ayna oyunları; şekilleri döndürüp "aynı mı?" diye sorun.',
+    soz: 'Sözcüklerle oynayın: hece çırpma, uyaklı sözcük bulma, duyguları resimlerden okuma.',
+    masa: 'Masada pul, kalem ve bardaklarla kısa dikkat oyunlarını birlikte tekrarlayın.'
+  };
+  function catStats(R) {
+    return CATS.map(c => {
+      const x = R.cat[c.id], tr = c.games.map(k => R.attn[k]).filter(Boolean), tn = tr.reduce((s, a) => s + a.n, 0), tok = tr.reduce((s, a) => s + a.ok, 0);
+      const tot = c.games.reduce((s, k) => s + totalOf(k), 0), done = x ? x.done : 0;
+      const succ = x && x.win + x.fail ? x.win / (x.win + x.fail) : null, stars = x && x.done ? x.stars / x.done : null, first = x && x.done ? x.first / x.done : null, acc = tn ? tok / tn : null;
+      // değerlendirme: yeterli veri yoksa 'az'; bölüm başarısı ile deneme doğruluğu birlikte
+      const n = (x ? x.win + x.fail : 0) + tn / 6;
+      let st = 'yok';
+      if (x || tn) {
+        if (n < 4) st = 'az';
+        else {
+          // bölüm oyunları: başarı oranı ağır basar, ilk denemede bitirme ve yıldız yardımcı; dikkat/düşünme: doğru cevap oranı
+          const lvSc = x && x.win + x.fail ? succ * .6 + (first || 0) * .2 + (stars || 0) / 3 * .2 : null;
+          const w1 = x ? x.win + x.fail : 0, w2 = tn / 6, m = lvSc != null && acc != null ? (lvSc * w1 + acc * w2) / (w1 + w2) : lvSc != null ? lvSc : acc;
+          st = m >= .72 ? 'iyi' : m < .5 ? 'calis' : 'orta';
+        }
+      }
+      return { c, x, succ, stars, first, acc, tn, tot, done, prog: tot ? done / tot : 0, st };
+    });
+  }
+  function suggest(R, cs) {
+    const out = [], played = new Set(Object.values(R.lv).map(L => L.g).concat(Object.keys(R.attn)));
+    const pickIn = (c, why) => {
+      const ks = c.games.filter(k => GAMES.some(g => g.key === k));
+      const half = ks.filter(k => played.has(k) && Object.values(R.lv).some(L => L.g === k && !L.win));
+      const fresh = ks.filter(k => !played.has(k));
+      const k = (why === 'calis' ? half[0] || fresh[0] : fresh[0] || half[0]) || ks[0];
+      if (k && !out.some(o => o.k === k)) out.push({ k, c, why });
+    };
+    cs.filter(s => s.st === 'calis').forEach(s => pickIn(s.c, 'calis'));
+    cs.filter(s => s.st === 'orta' || s.st === 'az').sort((a, b) => a.prog - b.prog).slice(0, 2).forEach(s => pickIn(s.c, 'devam'));
+    cs.filter(s => s.st === 'yok').slice(0, 2).forEach(s => pickIn(s.c, 'yeni'));
+    cs.filter(s => s.st === 'iyi').sort((a, b) => a.prog - b.prog).slice(0, 1).forEach(s => pickIn(s.c, 'iyi'));
+    return out.slice(0, 5);
+  }
   function reportBody(log, R) {
     let h = '';
     const wins = log.filter(e => e.e === 'win').length, fails = log.filter(e => e.e === 'fail').length;
-    const dayList = Object.keys(R.days);
+    const dayList = Object.keys(R.days), cs = catStats(R);
     h += `<div class="rtiles"><div><b>${R.minutes}</b><span>dakika</span></div><div><b>${dayList.length}</b><span>gün</span></div><div><b>${Object.values(R.lv).filter(L => L.win).length}</b><span>bölüm bitti</span></div><div><b>${pct(wins / (wins + fails))}</b><span>başarılı deneme</span></div></div>`;
-    h += `<h4>Becerilere göre</h4><table class="rtab"><tr><th>Kategori</th><th>Biten bölüm</th><th>Ort. yıldız</th><th>İlk denemede</th><th>Başarı</th></tr>`;
-    CATS.forEach(c => {
-      const x = R.cat[c.id]; if (!x) { h += `<tr class="dim"><td>${c.emo} ${c.name}</td><td colspan="4">henüz oynanmadı</td></tr>`; return; }
-      const succ = x.win / (x.win + x.fail);
-      h += `<tr><td>${c.emo} ${c.name}</td><td>${x.done}</td><td>${x.done ? (x.stars / x.done).toFixed(1) : '–'} ⭐</td><td>${pct(x.first / Math.max(1, x.done))}</td><td>${bar(succ, c.c)} ${pct(succ)}</td></tr>`;
+    // ---- özet
+    const nm = arr => arr.map(s => `${s.c.emo} ${s.c.name}`).join(', ');
+    const iyi = cs.filter(s => s.st === 'iyi'), calis = cs.filter(s => s.st === 'calis'), orta = cs.filter(s => s.st === 'orta'), yok = cs.filter(s => s.st === 'yok');
+    h += `<h4>Özet</h4><div class="r8sum">`;
+    if (iyi.length) h += `<p><b class="up">Güçlü yanları:</b> ${nm(iyi)}.</p>`;
+    if (orta.length) h += `<p><b>Gelişiyor:</b> ${nm(orta)}.</p>`;
+    if (calis.length) h += `<p><b class="down">Biraz daha çalışmalı:</b> ${calis.map(s => `${s.c.emo} ${s.c.name} (${s.succ != null ? 'denemelerin ' + pct(s.succ) + "'i başarılı" : 'doğru cevap ' + pct(s.acc)})`).join('; ')}.</p>`;
+    if (yok.length) h += `<p><b>Henüz denemedi:</b> ${yok.length > 4 ? yok.length + ' kategori (' + nm(yok.slice(0, 3)) + '…)' : nm(yok)}.</p>`;
+    if (!iyi.length && !calis.length && !orta.length) h += `<p>Değerlendirme için biraz daha oynaması gerekiyor. Birkaç kategoride 3-4 bölüm bitirince güçlü yanları burada görünür.</p>`;
+    h += `</div>`;
+    if (calis.length) h += `<div class="r8tips">${calis.slice(0, 3).map(s => `<p><b>${s.c.emo} ${s.c.name}:</b> ${CAT_TIP8[s.c.id] || ''}</p>`).join('')}</div>`;
+    const sg = suggest(R, cs);
+    if (sg.length) {
+      const WHY = { calis: 'Zorlandığı alan: kısa ve sık tekrar iyi gelir', devam: 'Az oynandı, devam edelim', yeni: 'Henüz denenmedi', iyi: 'İyi gidiyor, bir adım ileri' };
+      h += `<h4>Sıradaki önerilen oyunlar</h4><div class="r8sg">${sg.map(o => `<span class="r8chip" style="--cc:${o.c.c}"><b>${o.c.emo} ${esc(NAME(o.k))}</b><small>${WHY[o.why]}</small></span>`).join('')}</div>`;
+    }
+    // ---- kategori tablosu
+    h += `<h4>Becerilere göre</h4><table class="rtab"><tr><th>Kategori</th><th>İlerleme</th><th>Biten bölüm</th><th>Ort. yıldız</th><th>İlk denemede</th><th>Başarı</th><th>Durum</th></tr>`;
+    const ST = { iyi: '<span class="up">güçlü</span>', orta: 'gelişiyor', calis: '<span class="down">çalışmalı</span>', az: '<span class="dim">az veri</span>', yok: '' };
+    cs.forEach(s => {
+      const { c, x } = s;
+      if (!x && !s.tn) { h += `<tr class="dim"><td>${c.emo} ${c.name}</td><td colspan="6">henüz oynanmadı</td></tr>`; return; }
+      const succ = s.succ != null ? s.succ : s.acc;
+      h += `<tr><td>${c.emo} ${c.name}</td><td>${bar(s.prog, c.c)} ${s.tot ? pct(s.prog) : '–'}</td><td>${s.done}${s.tot ? ' / ' + s.tot : ''}</td><td>${s.stars != null ? s.stars.toFixed(1) + ' ⭐' : '–'}</td><td>${s.first != null ? pct(s.first) : '–'}</td><td>${succ != null ? bar(succ, c.c) + ' ' + pct(succ) : '–'}</td><td>${ST[s.st]}</td></tr>`;
     });
-    h += `</table>`;
-    const at = Object.entries(R.attn);
-    h += `<h4>Dikkat</h4>`;
-    if (!at.length) h += `<p class="rnote">Dikkat oyunları henüz oynanmadı.</p>`;
+    h += `</table><p class="rnote">İlerleme: kategorideki bütün bölümlerden kaçının bittiği. Başarı: denemelerin ne kadarının bölümü bitirdiği (dikkat ve düşünme oyunlarında doğru cevap oranı).</p>`;
+    // ---- dikkat ve düşünme oyunları
+    const at = Object.entries(R.attn).sort((a, b) => CATS.findIndex(c => c.id === CAT_OF[a[0]]) - CATS.findIndex(c => c.id === CAT_OF[b[0]]));
+    h += `<h4>Dikkat ve düşünme oyunları</h4>`;
+    if (!at.length) h += `<p class="rnote">Dikkat ve düşünme oyunları henüz oynanmadı.</p>`;
     else {
       h += `<table class="rtab"><tr><th>Oyun</th><th>Deneme</th><th>Doğruluk</th><th>Tepki süresi</th><th>Gelişme</th><th>Yanlış dokunuş</th><th>Kaçırma</th></tr>`;
       at.forEach(([g, a]) => {
@@ -9224,16 +9344,19 @@ tr.okp-bekle td { background: #fff8e8; }
         const k = Math.min(15, Math.floor(a.rt.length / 2)), first = a.rt.slice(0, k), lastR = a.rt.slice(-k);
         const m = arr => arr.reduce((s, v) => s + v, 0) / arr.length;
         const trend = k >= 3 ? (m(lastR) - m(first)) / m(first) : null;
-        h += `<tr><td>${NAME(g)}</td><td>${a.n}</td><td>${bar(a.ok / a.n, 'var(--c-green)')} ${pct(a.ok / a.n)}</td><td>${avg ? (avg / 1000).toFixed(2) + ' sn' : '–'}</td><td>${trend === null ? '<span class="dim">az veri</span>' : trend < -0.05 ? `<span class="up">▲ %${Math.round(-trend * 100)} hızlandı</span>` : trend > 0.05 ? `<span class="down">▼ %${Math.round(trend * 100)} yavaşladı</span>` : 'aynı'}</td><td>${pct(a.fa / a.n)}</td><td>${pct(a.miss / a.n)}</td></tr>`;
+        const cc = CATS.find(c => c.id === CAT_OF[g]);
+        h += `<tr><td>${cc ? cc.emo + ' ' : ''}${NAME(g)}</td><td>${a.n}</td><td>${bar(a.ok / a.n, 'var(--c-green)')} ${pct(a.ok / a.n)}</td><td>${avg ? (avg / 1000).toFixed(2) + ' sn' : '–'}</td><td>${trend === null ? '<span class="dim">az veri</span>' : trend < -0.05 ? `<span class="up">▲ %${Math.round(-trend * 100)} hızlandı</span>` : trend > 0.05 ? `<span class="down">▼ %${Math.round(trend * 100)} yavaşladı</span>` : 'aynı'}</td><td>${a.fa}</td><td>${a.miss}</td></tr>`;
       });
-      h += `</table><p class="rnote">Tepki süresi: uyarı ekrana geldikten dokunuşa kadar geçen süre. Gelişme: ilk ve son denemelerin karşılaştırması. Yanlış dokunuş, yapılmaması gerekirken yapılan dokunuşlardır (dürtüsellik); kaçırma, yapılması gerekirken yapılmayanlardır (dalgınlık).</p>`;
+      h += `</table><p class="rnote">Tepki süresi: uyarı ya da soru ekrana geldikten dokunuşa kadar geçen süre. Gelişme: ilk ve son denemelerin karşılaştırması. Yanlış dokunuş, yapılmaması gerekirken yapılan dokunuşlardır (dürtüsellik); kaçırma, yapılması gerekirken yapılmayanlardır (dalgınlık).</p>`;
     }
     h += `<h4>En çok zorlandığı bölümler</h4>`;
-    h += R.hard.length ? `<table class="rtab"><tr><th>Oyun</th><th>Bölüm</th><th>Olmadı</th><th>Sonuç</th></tr>${R.hard.map(L => `<tr><td>${NAME(L.g)}</td><td>${L.l + 1}</td><td>${L.fail}</td><td>${L.win ? '⭐'.repeat(L.stars) + ' bitti' : '<span class="down">henüz bitmedi</span>'}</td></tr>`).join('')}</table>` : '<p class="rnote">Zorlandığı bir bölüm görünmüyor.</p>';
+    h += R.hard.length ? `<table class="rtab"><tr><th>Oyun</th><th>Bölüm</th><th>Olmadı</th><th>Sonuç</th></tr>${R.hard.map(L => `<tr><td>${NAME(L.g)}</td><td>${L.l + 1}${LVN(L.g, L.l) ? ' · ' + esc(LVN(L.g, L.l)) : ''}</td><td>${L.fail}</td><td>${L.win ? '⭐'.repeat(L.stars) + ' bitti' : '<span class="down">henüz bitmedi</span>'}</td></tr>`).join('')}</table>` : '<p class="rnote">Zorlandığı bir bölüm görünmüyor.</p>';
     const recent = dayList.slice(-7);
     h += `<h4>Son günler</h4><div class="rdays">${recent.map(d => `<div><span class="rcol" style="height:${Math.min(100, R.days[d] * 4)}%"></span><small>${d.slice(0, 5)}</small><b>${R.days[d]}</b></div>`).join('')}</div><p class="rnote">Sütun: o gün yapılan deneme sayısı.</p>`;
     return h;
   }
+
+/*</report8>*/
   $m('rpTabs').addEventListener('click', e => { const b = e.target.closest('[data-rp]'); if (b) renderReport(b.dataset.rp); });
   $m('rpBody').addEventListener('change', e => { if (e.target.id === 'rpName') { D.rename($m('rpBody').dataset.pid, e.target.value.trim()); renderReport($m('rpBody').dataset.pid); renderProfBtn(); } });
   $m('rpBody').addEventListener('click', e => {
