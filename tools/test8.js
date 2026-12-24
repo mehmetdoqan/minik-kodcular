@@ -24,7 +24,7 @@ let keys = args.filter(a => !a.startsWith('--')); if (!keys.length) keys = Objec
       const res = await pg.evaluate(async ([i, sol, isBug]) => {
         const T = window.gridGame._t; T.load(i); await new Promise(r => setTimeout(r, 30));
         const out = {};
-        if (isBug) { T.run(); for (let t = 0; t < 600; t++) { await new Promise(r => setTimeout(r, 20)); const s = T.st(); if (s.win || s.fail) { out.bugFail = s.fail; break; } } T.load(i); await new Promise(r => setTimeout(r, 30)); }
+        if (isBug) { T.run(); for (let t = 0; t < 1500; t++) { await new Promise(r => setTimeout(r, 20)); const s = T.st(); if (s.win || s.fail) { out.bugFail = s.fail; break; } } T.load(i); await new Promise(r => setTimeout(r, 30)); }
         T.put(sol.ps || [sol.p], null, sol.fn); T.run();
         for (let t = 0; t < 1500; t++) { await new Promise(r => setTimeout(r, 20)); const s = T.st(); if (s.win || s.fail) return Object.assign(out, s); }
         return Object.assign(out, T.st(), { timeout: 1 });

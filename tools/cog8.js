@@ -40,7 +40,7 @@
             if (Q.show != null) { simEls.top.innerHTML = Q.show; retrigger(simEls.top, 'pop'); if (Q.sayShow) say(Q.sayShow); await xsleep(Q.ms || 1500); if (tok !== runToken) return; }
             if (Q.pre) { await Q.pre(simEls.top, tok); if (tok !== runToken) return; }
             simEls.top.innerHTML = Q.top || ''; if (Q.show == null && !Q.pre) retrigger(simEls.top, 'pop');
-            if (Q.say) say(Q.say);
+            if (Q.say) say(Q.sayOpts ? `${Q.say} ${Q.sayOpts.join(', ')}.` : Q.say); // seçenekler okuma bilmeyen çocuk için sesli de söylenir
             st.style.setProperty('--bw', Q.bw || (Q.opts.length > 3 ? '22%' : '28%')); st.style.setProperty('--bf', Q.bf || '6cqw');
             await pickOne(st, tok, Q.opts, Q.ci, P.ms || 0);
           }
@@ -219,27 +219,31 @@
     qgame('sonharf', { lbl: 'Son ses', gen(R, P) {
       const it = xpick(R, WORDS.filter(([w]) => w.length <= P.maxLen)), last = it[0].slice(-1);
       const o = opt3(R, last, xsh(R, [...(P.vowels ? 'aeıioöuü' : ABC)]).filter(x => x !== last), P.opts);
-      return { top: wcard(it, w => w.slice(0, -1) + '_'), q: `<b>${it[0]}</b> hangi sesle biter?`, say: `${it[0]}. Hangi sesle biter?`, opts: o.opts.map(x => `<b class="q8num">${x.toLocaleUpperCase('tr')}</b>`), ci: o.ci };
+      return { top: wcard(it, w => w.slice(0, -1) + '_'), q: `<b>${it[0]}</b> hangi sesle biter?`, say: `${it[0]}. Hangi sesle biter?`, opts: o.opts.map(x => `<b class="q8num">${x.toLocaleUpperCase('tr')}</b>`), ci: o.ci, sayOpts: o.opts };
     } });
     const FEEL = [['mutlu', '😀'], ['üzgün', '😢'], ['kızgın', '😠'], ['şaşkın', '😮'], ['korkmuş', '😨'], ['uykulu', '😴']];
-    const SCEN = [['Dondurması yere düştü.', '🍦', 'üzgün'], ['Doğum günü pastası geldi!', '🎂', 'mutlu'], ['Kardeşi oyuncağını kırdı.', '🧸', 'kızgın'], ['Kutudan birden palyaço fırladı!', '🤡', 'şaşkın'], ['Karanlıkta garip bir ses duydu.', '🌑', 'korkmuş'], ['Gece çok geç oldu.', '🌙', 'uykulu'], ['Arkadaşı ona sarıldı.', '🤗', 'mutlu'], ['Balonu patladı.', '🎈', 'üzgün'], ['Hediye paketi açtı.', '🎁', 'mutlu'], ['Büyük bir köpek havladı.', '🐕', 'korkmuş']];
+    const SCEN = [['Dondurması yere düştü.', '🍦', 'üzgün'], ['Doğum günü pastası geldi!', '🎂', 'mutlu'], ['Kardeşi oyuncağını kırdı.', '🧸', 'kızgın'], ['Kutudan birden palyaço fırladı!', '🤡', 'şaşkın'], ['Karanlıkta garip bir ses duydu.', '🌑', 'korkmuş'], ['Gece çok geç oldu.', '🌙', 'uykulu'], ['Arkadaşı ona sarıldı.', '🤗', 'mutlu'], ['En sevdiği arkadaşı taşındı.', '🚚', 'üzgün'], ['Hediye paketi açtı.', '🎁', 'mutlu'], ['Büyük bir köpek havladı.', '🐕', 'korkmuş']];
+    // Bir olayda iki duygu da doğru olabiliyorsa öteki seçeneklere konmaz
+    const YAKIN = { üzgün: ['kızgın'], kızgın: ['üzgün'], şaşkın: ['korkmuş', 'mutlu'], korkmuş: ['şaşkın', 'üzgün'], mutlu: ['şaşkın'], uykulu: [] };
     qgame('duygu', { lbl: 'Duygu', gen(R, P) {
       const pool = FEEL.slice(0, P.feels);
-      if (P.scen && R() < .7) { const s = xpick(R, SCEN.filter(s => pool.some(f => f[0] === s[2]))); const right = pool.find(f => f[0] === s[2]); const o = opt3(R, right, pool, P.opts); return { top: `<div class="q8word">${xEmo(s[1])}<b class="sm">${s[0]}</b></div>`, q: `${s[0]} Nasıl hisseder?`, say: `${s[0]} Nasıl hisseder?`, opts: o.opts.map(f => xEmo(f[1])), ci: o.ci }; }
+      if (P.scen && R() < .7) { const s = xpick(R, SCEN.filter(s => pool.some(f => f[0] === s[2]))); const right = pool.find(f => f[0] === s[2]); const o = opt3(R, right, pool.filter(f => !YAKIN[right[0]].includes(f[0])), P.opts); return { top: `<div class="q8word">${xEmo(s[1])}<b class="sm">${s[0]}</b></div>`, q: `${s[0]} Nasıl hisseder?`, say: `${s[0]} Nasıl hisseder?`, opts: o.opts.map(f => xEmo(f[1])), ci: o.ci }; }
       const right = xpick(R, pool); const o = opt3(R, right, pool, P.opts);
       return { top: `<b class="q8big">🤔</b>`, q: `Hangisi <b>${right[0]}</b>?`, say: `Hangisi ${right[0]}?`, opts: o.opts.map(f => xEmo(f[1])), ci: o.ci };
     } });
     const JOBS = [['doktor', '🧑‍⚕️', '🩺'], ['aşçı', '🧑‍🍳', '🍳'], ['itfaiyeci', '🧑‍🚒', '🚒'], ['pilot', '🧑‍✈️', '✈️'], ['çiftçi', '🧑‍🌾', '🚜'], ['tamirci', '🧑‍🔧', '🔧'], ['ressam', '🧑‍🎨', '🎨'], ['öğretmen', '🧑‍🏫', '📚'], ['astronot', '🧑‍🚀', '🚀'], ['şarkıcı', '🧑‍🎤', '🎤'], ['polis', '👮', '🚓'], ['diş hekimi', '🧑‍⚕️', '🦷']];
     qgame('meslek', { lbl: 'Meslek', gen(R, P) {
       const pool = JOBS.slice(0, P.jobs).filter(j => j[0] !== 'diş hekimi' || P.jobs > 11), j = xpick(R, pool), rev = P.rev && R() < .5;
-      const o = opt3(R, j, pool.filter(x => x[1] !== j[1]), P.opts);
+      const o = opt3(R, j, pool.filter(x => x[1] !== j[1] && x[0] !== 'diş hekimi'), P.opts); // doktorla aynı resim: yanlış seçenek olamaz
       return rev ? { top: `<b class="q8big">${xEmo(j[1])}</b>`, q: `Bir ${j[0]} hangisini kullanır?`, say: `Bir ${j[0]} hangisini kullanır?`, opts: o.opts.map(x => xEmo(x[2])), ci: o.ci } : { top: `<b class="q8big">${xEmo(j[2])}</b>`, q: 'Bunu kim kullanır?', say: 'Bunu kim kullanır?', opts: o.opts.map(x => xEmo(x[1])), ci: o.ci };
     } });
     const USE = [['Hangisiyle yazarız?', '✏️'], ['Hangisiyle keseriz?', '✂️'], ['Hangisiyle çorba içeriz?', '🥄'], ['Hangisiyle yeri süpürürüz?', '🧹'], ['Hangisiyle dişimizi fırçalarız?', '🪥'], ['Hangisi karanlıkta ışık verir?', '🔦'], ['Hangisi saati gösterir?', '⏰'], ['Hangisiyle fotoğraf çekeriz?', '📷'], ['Hangisiyle uzaktakiyle konuşuruz?', '📞'], ['Hangisi yağmurdan korur?', '☂️'], ['Hangisiyle müzik dinleriz?', '🎧'], ['Hangisinde uyuruz?', '🛏️'], ['Hangisiyle saçımızı tararız?', '🪮'], ['Hangisiyle çivi çakarız?', '🔨'], ['Hangisi bizi sıcak tutar?', '🧣'], ['Hangisiyle resim yaparız?', '🖍️']];
-    qgame('neisi', { lbl: 'Ne işe yarar?', gen(R, P) { const pool = USE.slice(0, P.k), it = xpick(R, pool), o = opt3(R, it[1], pool.map(x => x[1]), P.opts); return { top: `<b class="q8big">🤔</b>`, q: it[0], say: it[0], opts: o.opts.map(xEmo), ci: o.ci }; } });
+    qgame('neisi', { lbl: 'Ne işe yarar?', gen(R, P) { const pool = USE.slice(0, P.k), it = xpick(R, pool), benzer = { '✏️': ['🖍️'], '🖍️': ['✏️'], '🧣': ['🛏️'] }[it[1]] || [], o = opt3(R, it[1], pool.map(x => x[1]).filter(e => !benzer.includes(e)), P.opts); return { top: `<b class="q8big">🤔</b>`, q: it[0], say: it[0], opts: o.opts.map(xEmo), ci: o.ci }; } });
     const CATS8 = { meyve: FRUIT, hayvan: ANIM, tasit: VEH, giysi: ['👕', '👖', '🧦', '👟', '🧢', '🧤', '🧣', '👗'], muzik: ['🎸', '🥁', '🎺', '🎻', '🎹', '🪗'], hava: ['☀️', '🌧️', '❄️', '⛈️', '🌈', '🌪️'], deniz: ['🐟', '🐙', '🦀', '🐬', '🐳', '🦈'], ucan: ['✈️', '🐦', '🦋', '🚁', '🪁', '🐝'], ciftlik: ['🐮', '🐷', '🐔', '🐑', '🐴', '🦆'] };
+    // Listede olmasa da gruba uyan resimler "uymayan" olarak sorulmaz (kuş da hayvandır, roket de uçar)
+    const UYAR = { hayvan: ['🐦', '🦋', '🐝'], ciftlik: ['🐦', '🦋', '🐝'], ucan: ['🚀', '🐔', '🦆'] };
     qgame('uymaz', { lbl: 'Uymayan', gen(R, P) {
-      const cs = P.cats, [a, b] = xsh(R, cs); let same = xsh(R, CATS8[a]).slice(0, P.k - 1); const odd = xpick(R, CATS8[b].filter(x => !CATS8[a].includes(x)));
+      const cs = P.cats, [a, b] = xsh(R, cs); let same = xsh(R, CATS8[a]).slice(0, P.k - 1); const odd = xpick(R, CATS8[b].filter(x => !CATS8[a].includes(x) && !(UYAR[a] || []).includes(x)));
       const o = xsh(R, [...same, odd]); return { top: `<b class="q8big">🧐</b>`, q: 'Hangisi <b>uymuyor</b>?', say: 'Hangisi uymuyor?', opts: o.map(xEmo), ci: o.indexOf(odd) };
     } });
     const POS = { ust: ['üstünde', 'top:2%;left:30%'], alt: ['altında', 'bottom:0;left:30%'], yan: ['yanında', 'top:36%;left:72%'], ic: ['içinde', 'top:40%;left:34%'], on: ['önünde', 'top:52%;left:22%'] };

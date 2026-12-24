@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><script src="ayarlar.js"></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/*<css8>*/
+<!doctype html><html lang="tr"><head><meta charset=utf8><script src="ayarlar.js"></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/*<css8>*/
 /* 13. tur: ortak oyun motoru U8 çizimleri */
 .u8w { position: absolute; z-index: 1; background: #7cc4ff; background-image: radial-gradient(circle at 30% 40%, rgba(255,255,255,.35) 0 6%, transparent 7%), radial-gradient(circle at 70% 70%, rgba(255,255,255,.3) 0 5%, transparent 6%); }
 .u8w.sea { background-color: #4fa6e8; }
@@ -102,7 +102,7 @@
 .r8sum p, .r8tips p { margin: 4px 0; line-height: 1.45; }
 .r8tips { background: #fff8e6; border: 2px solid #f6dc8a; border-radius: 12px; padding: 6px 12px; margin: 8px 0; font-size: 14px; }
 .r8sg { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
-.r8chip { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--cc); background: #fff; text-decoration: none; color: inherit; }
+.r8chip { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--cc); background: #fff; text-decoration: none; color: inherit; font: inherit; text-align: left; } button.r8chip { cursor: pointer; }
 .r8chip b { font-size: 15px; } .r8chip small { font-size: 12px; color: #55657e; }
 /* Nasıl oynanır? örneği */
 .lv.u8demo { border: 2px dashed #35b878; background: #effaf4; }
@@ -1724,7 +1724,7 @@ tr.okp-bekle td { background: #fff8e8; }
   // Okul girişi: verilen kimlikle profil oluştur (yoksa)
   function ensure(id, a, name) { let p = profs.find(x => x.id === id); if (!p) { p = { id, a, name }; profs.push(p); } else p.name = name; S('mk-profiles', profs); }
   window.mkLog = log;
-  window.mkData = { profs: () => profs, active: () => active, ANIMALS, switchTo, addProfile, rename, remove, label, ensure, snapshot, J, S, log: id => J(logKey(id), []), setLog: (id, L) => S(logKey(id), L) };
+  window.mkData = { profs: () => profs, active: () => active, ANIMALS, switchTo, addProfile, rename, remove, label, ensure, snapshot, J, S, log: id => J(logKey(id), []), setLog: (id, L) => S(logKey(id), L.slice(-6000)), logSil: id => LS.removeItem(logKey(id)) };
 
   // Kazanma ve "olmadı" kartları görününce kayda geç (iki motor için de)
   const watch = (id, fn) => { const el = document.getElementById(id); if (!el) return; new MutationObserver(() => { if (!el.hidden) fn(); }).observe(el, { attributes: true, attributeFilter: ['hidden'] }); };
@@ -5373,7 +5373,8 @@ tr.okp-bekle td { background: #fff8e8; }
     LEVELS = G.levels; SECTIONS = G.sections; TIPS = G.tips; progress = loadProgress(G.storage);
     $('gameLogo').innerHTML = G.logo; document.querySelector('#view-balon .plane').classList.toggle('mini', !G.coords); hasFlagHabit = false; cat = 'trigger';
     $('code').classList.toggle('duo', !!G.duo); document.querySelector('#view-balon .app').classList.remove('editmode');
-    renderCats(); renderPalette(); loadLevel(firstOpen());
+    level = firstOpen(); // önceki oyunun bölüm numarası bu oyunda olmayabilir
+    renderCats(); renderPalette(); loadLevel(level);
   }
   axes();
   // Bu oyunların sesli söyleyebileceği bütün cümleler (hazır ses üretimi için)
@@ -7445,7 +7446,7 @@ tr.okp-bekle td { background: #fff8e8; }
             if (Q.show != null) { simEls.top.innerHTML = Q.show; retrigger(simEls.top, 'pop'); if (Q.sayShow) say(Q.sayShow); await xsleep(Q.ms || 1500); if (tok !== runToken) return; }
             if (Q.pre) { await Q.pre(simEls.top, tok); if (tok !== runToken) return; }
             simEls.top.innerHTML = Q.top || ''; if (Q.show == null && !Q.pre) retrigger(simEls.top, 'pop');
-            if (Q.say) say(Q.say);
+            if (Q.say) say(Q.sayOpts ? `${Q.say} ${Q.sayOpts.join(', ')}.` : Q.say); // seçenekler okuma bilmeyen çocuk için sesli de söylenir
             st.style.setProperty('--bw', Q.bw || (Q.opts.length > 3 ? '22%' : '28%')); st.style.setProperty('--bf', Q.bf || '6cqw');
             await pickOne(st, tok, Q.opts, Q.ci, P.ms || 0);
           }
@@ -7624,27 +7625,31 @@ tr.okp-bekle td { background: #fff8e8; }
     qgame('sonharf', { lbl: 'Son ses', gen(R, P) {
       const it = xpick(R, WORDS.filter(([w]) => w.length <= P.maxLen)), last = it[0].slice(-1);
       const o = opt3(R, last, xsh(R, [...(P.vowels ? 'aeıioöuü' : ABC)]).filter(x => x !== last), P.opts);
-      return { top: wcard(it, w => w.slice(0, -1) + '_'), q: `<b>${it[0]}</b> hangi sesle biter?`, say: `${it[0]}. Hangi sesle biter?`, opts: o.opts.map(x => `<b class="q8num">${x.toLocaleUpperCase('tr')}</b>`), ci: o.ci };
+      return { top: wcard(it, w => w.slice(0, -1) + '_'), q: `<b>${it[0]}</b> hangi sesle biter?`, say: `${it[0]}. Hangi sesle biter?`, opts: o.opts.map(x => `<b class="q8num">${x.toLocaleUpperCase('tr')}</b>`), ci: o.ci, sayOpts: o.opts };
     } });
     const FEEL = [['mutlu', '😀'], ['üzgün', '😢'], ['kızgın', '😠'], ['şaşkın', '😮'], ['korkmuş', '😨'], ['uykulu', '😴']];
-    const SCEN = [['Dondurması yere düştü.', '🍦', 'üzgün'], ['Doğum günü pastası geldi!', '🎂', 'mutlu'], ['Kardeşi oyuncağını kırdı.', '🧸', 'kızgın'], ['Kutudan birden palyaço fırladı!', '🤡', 'şaşkın'], ['Karanlıkta garip bir ses duydu.', '🌑', 'korkmuş'], ['Gece çok geç oldu.', '🌙', 'uykulu'], ['Arkadaşı ona sarıldı.', '🤗', 'mutlu'], ['Balonu patladı.', '🎈', 'üzgün'], ['Hediye paketi açtı.', '🎁', 'mutlu'], ['Büyük bir köpek havladı.', '🐕', 'korkmuş']];
+    const SCEN = [['Dondurması yere düştü.', '🍦', 'üzgün'], ['Doğum günü pastası geldi!', '🎂', 'mutlu'], ['Kardeşi oyuncağını kırdı.', '🧸', 'kızgın'], ['Kutudan birden palyaço fırladı!', '🤡', 'şaşkın'], ['Karanlıkta garip bir ses duydu.', '🌑', 'korkmuş'], ['Gece çok geç oldu.', '🌙', 'uykulu'], ['Arkadaşı ona sarıldı.', '🤗', 'mutlu'], ['En sevdiği arkadaşı taşındı.', '🚚', 'üzgün'], ['Hediye paketi açtı.', '🎁', 'mutlu'], ['Büyük bir köpek havladı.', '🐕', 'korkmuş']];
+    // Bir olayda iki duygu da doğru olabiliyorsa öteki seçeneklere konmaz
+    const YAKIN = { üzgün: ['kızgın'], kızgın: ['üzgün'], şaşkın: ['korkmuş', 'mutlu'], korkmuş: ['şaşkın', 'üzgün'], mutlu: ['şaşkın'], uykulu: [] };
     qgame('duygu', { lbl: 'Duygu', gen(R, P) {
       const pool = FEEL.slice(0, P.feels);
-      if (P.scen && R() < .7) { const s = xpick(R, SCEN.filter(s => pool.some(f => f[0] === s[2]))); const right = pool.find(f => f[0] === s[2]); const o = opt3(R, right, pool, P.opts); return { top: `<div class="q8word">${xEmo(s[1])}<b class="sm">${s[0]}</b></div>`, q: `${s[0]} Nasıl hisseder?`, say: `${s[0]} Nasıl hisseder?`, opts: o.opts.map(f => xEmo(f[1])), ci: o.ci }; }
+      if (P.scen && R() < .7) { const s = xpick(R, SCEN.filter(s => pool.some(f => f[0] === s[2]))); const right = pool.find(f => f[0] === s[2]); const o = opt3(R, right, pool.filter(f => !YAKIN[right[0]].includes(f[0])), P.opts); return { top: `<div class="q8word">${xEmo(s[1])}<b class="sm">${s[0]}</b></div>`, q: `${s[0]} Nasıl hisseder?`, say: `${s[0]} Nasıl hisseder?`, opts: o.opts.map(f => xEmo(f[1])), ci: o.ci }; }
       const right = xpick(R, pool); const o = opt3(R, right, pool, P.opts);
       return { top: `<b class="q8big">🤔</b>`, q: `Hangisi <b>${right[0]}</b>?`, say: `Hangisi ${right[0]}?`, opts: o.opts.map(f => xEmo(f[1])), ci: o.ci };
     } });
     const JOBS = [['doktor', '🧑‍⚕️', '🩺'], ['aşçı', '🧑‍🍳', '🍳'], ['itfaiyeci', '🧑‍🚒', '🚒'], ['pilot', '🧑‍✈️', '✈️'], ['çiftçi', '🧑‍🌾', '🚜'], ['tamirci', '🧑‍🔧', '🔧'], ['ressam', '🧑‍🎨', '🎨'], ['öğretmen', '🧑‍🏫', '📚'], ['astronot', '🧑‍🚀', '🚀'], ['şarkıcı', '🧑‍🎤', '🎤'], ['polis', '👮', '🚓'], ['diş hekimi', '🧑‍⚕️', '🦷']];
     qgame('meslek', { lbl: 'Meslek', gen(R, P) {
       const pool = JOBS.slice(0, P.jobs).filter(j => j[0] !== 'diş hekimi' || P.jobs > 11), j = xpick(R, pool), rev = P.rev && R() < .5;
-      const o = opt3(R, j, pool.filter(x => x[1] !== j[1]), P.opts);
+      const o = opt3(R, j, pool.filter(x => x[1] !== j[1] && x[0] !== 'diş hekimi'), P.opts); // doktorla aynı resim: yanlış seçenek olamaz
       return rev ? { top: `<b class="q8big">${xEmo(j[1])}</b>`, q: `Bir ${j[0]} hangisini kullanır?`, say: `Bir ${j[0]} hangisini kullanır?`, opts: o.opts.map(x => xEmo(x[2])), ci: o.ci } : { top: `<b class="q8big">${xEmo(j[2])}</b>`, q: 'Bunu kim kullanır?', say: 'Bunu kim kullanır?', opts: o.opts.map(x => xEmo(x[1])), ci: o.ci };
     } });
     const USE = [['Hangisiyle yazarız?', '✏️'], ['Hangisiyle keseriz?', '✂️'], ['Hangisiyle çorba içeriz?', '🥄'], ['Hangisiyle yeri süpürürüz?', '🧹'], ['Hangisiyle dişimizi fırçalarız?', '🪥'], ['Hangisi karanlıkta ışık verir?', '🔦'], ['Hangisi saati gösterir?', '⏰'], ['Hangisiyle fotoğraf çekeriz?', '📷'], ['Hangisiyle uzaktakiyle konuşuruz?', '📞'], ['Hangisi yağmurdan korur?', '☂️'], ['Hangisiyle müzik dinleriz?', '🎧'], ['Hangisinde uyuruz?', '🛏️'], ['Hangisiyle saçımızı tararız?', '🪮'], ['Hangisiyle çivi çakarız?', '🔨'], ['Hangisi bizi sıcak tutar?', '🧣'], ['Hangisiyle resim yaparız?', '🖍️']];
-    qgame('neisi', { lbl: 'Ne işe yarar?', gen(R, P) { const pool = USE.slice(0, P.k), it = xpick(R, pool), o = opt3(R, it[1], pool.map(x => x[1]), P.opts); return { top: `<b class="q8big">🤔</b>`, q: it[0], say: it[0], opts: o.opts.map(xEmo), ci: o.ci }; } });
+    qgame('neisi', { lbl: 'Ne işe yarar?', gen(R, P) { const pool = USE.slice(0, P.k), it = xpick(R, pool), benzer = { '✏️': ['🖍️'], '🖍️': ['✏️'], '🧣': ['🛏️'] }[it[1]] || [], o = opt3(R, it[1], pool.map(x => x[1]).filter(e => !benzer.includes(e)), P.opts); return { top: `<b class="q8big">🤔</b>`, q: it[0], say: it[0], opts: o.opts.map(xEmo), ci: o.ci }; } });
     const CATS8 = { meyve: FRUIT, hayvan: ANIM, tasit: VEH, giysi: ['👕', '👖', '🧦', '👟', '🧢', '🧤', '🧣', '👗'], muzik: ['🎸', '🥁', '🎺', '🎻', '🎹', '🪗'], hava: ['☀️', '🌧️', '❄️', '⛈️', '🌈', '🌪️'], deniz: ['🐟', '🐙', '🦀', '🐬', '🐳', '🦈'], ucan: ['✈️', '🐦', '🦋', '🚁', '🪁', '🐝'], ciftlik: ['🐮', '🐷', '🐔', '🐑', '🐴', '🦆'] };
+    // Listede olmasa da gruba uyan resimler "uymayan" olarak sorulmaz (kuş da hayvandır, roket de uçar)
+    const UYAR = { hayvan: ['🐦', '🦋', '🐝'], ciftlik: ['🐦', '🦋', '🐝'], ucan: ['🚀', '🐔', '🦆'] };
     qgame('uymaz', { lbl: 'Uymayan', gen(R, P) {
-      const cs = P.cats, [a, b] = xsh(R, cs); let same = xsh(R, CATS8[a]).slice(0, P.k - 1); const odd = xpick(R, CATS8[b].filter(x => !CATS8[a].includes(x)));
+      const cs = P.cats, [a, b] = xsh(R, cs); let same = xsh(R, CATS8[a]).slice(0, P.k - 1); const odd = xpick(R, CATS8[b].filter(x => !CATS8[a].includes(x) && !(UYAR[a] || []).includes(x)));
       const o = xsh(R, [...same, odd]); return { top: `<b class="q8big">🧐</b>`, q: 'Hangisi <b>uymuyor</b>?', say: 'Hangisi uymuyor?', opts: o.map(xEmo), ci: o.indexOf(odd) };
     } });
     const POS = { ust: ['üstünde', 'top:2%;left:30%'], alt: ['altında', 'bottom:0;left:30%'], yan: ['yanında', 'top:36%;left:72%'], ic: ['içinde', 'top:40%;left:34%'], on: ['önünde', 'top:52%;left:22%'] };
@@ -8697,7 +8702,7 @@ tr.okp-bekle td { background: #fff8e8; }
     requestAnimationFrame(() => placeRobot(0, true)); setSun(0); showEvent(null);
     $('rWatch').hidden = L().type !== 'm'; $('rWatch').classList.toggle('pulse', L().type === 'm');
     setTip(tipOf(i));
-    if (G.mode === 'rules') setTimeout(() => { if (level === i && !running) say(L().rules.length === 1 ? `${ruleText(L(), 0)}, ne yapmamız gerekir?` : 'Kurallara bak. Her duruma doğru kartı koy.'); }, 350);
+    if (G.mode === 'rules') setTimeout(() => { if (G.mode === 'rules' && level === i && !running && !$('view-rutin').hidden) say(L().rules.length === 1 ? `${ruleText(L(), 0)}, ne yapmamız gerekir?` : 'Kurallara bak. Her duruma doğru kartı koy.'); }, 350);
   }
   function stop() { tok++; running = false; hush(); document.querySelectorAll('#view-rutin .peek').forEach(e => e.remove()); document.querySelectorAll('#view-rutin .rcard.act').forEach(e => e.classList.remove('act')); }
 
@@ -9254,7 +9259,7 @@ tr.okp-bekle td { background: #fff8e8; }
       const btn = row.querySelector('button');
       btn.addEventListener('click', () => {
         if (!btn.classList.contains('sure')) { btn.classList.add('sure'); btn.textContent = 'Emin misin?'; setTimeout(() => { if (btn.isConnected) { btn.classList.remove('sure'); btn.textContent = 'Sıfırla'; } }, 3000); return; }
-        api(k).reset(); openPanel();
+        api(k).reset(); window.mkOkul && window.mkOkul.push(); openPanel();
       });
       box.appendChild(row);
     });
@@ -9269,7 +9274,7 @@ tr.okp-bekle td { background: #fff8e8; }
     { id: 'sira', name: 'Sıralama ve Plan', emo: '👣', c: C.b, games: ['rutin', 'hikaye', 'once', 'labirent', 'itme', 'tren', 'cop', 'parca', 'postaci', 'kendi'] },
     { id: 'macera', name: 'Kodlama Macerası', emo: '🎮', c: C.r, games: ['futbol', 'uzay', 'kacis', 'buz', 'isin', 'fare'] },
     { id: 'oruntu', name: 'Örüntü', emo: '🌈', c: C.p, games: ['dans', 'oruntu', 'muzik', 'lamba'] },
-    { id: 'tekrar', name: 'Tekrar', emo: '🔁', c: C.o, games: ['balon', 'cit', 'duvar', 'ari', 'parkur', 'kova', 'pist', 'tekrar'] },
+    { id: 'tekrar', name: 'Tekrar', emo: '🔁', c: C.o, games: ['balon', 'cit', 'duvar', 'ari', 'parkur', 'kova', 'pist'] },
     { id: 'hata', name: 'Hata Ayıklama', emo: '🐞', c: C.r, games: ['hata', 'dedektif', 'kodyol', 'bcit', 'btrafik'] },
     { id: 'sart', name: 'Şart Blokları', emo: '🚦', c: C.y, games: ['yagmur', 'bahce', 'trafik', 'sis'] },
     { id: 'olay', name: 'Olaylar ve Takım', emo: '👆', c: C.g, games: ['dokun', 'yaris', 'renk', 'ikimiz', 'ayna', 'kurbaga'] },
@@ -9288,14 +9293,15 @@ tr.okp-bekle td { background: #fff8e8; }
 
   // ---------- Profil seçici ----------
   const D = window.mkData;
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
   const profBtn = $m('profBtn');
-  const renderProfBtn = () => { const p = D.profs().find(x => x.id === D.active()); profBtn.innerHTML = `<span class="pe">${D.ANIMALS[p.a][0]}</span><span>${p.name || D.ANIMALS[p.a][1]}</span>`; };
+  const renderProfBtn = () => { const p = D.profs().find(x => x.id === D.active()); profBtn.innerHTML = `<span class="pe">${D.ANIMALS[p.a][0]}</span><span>${esc(p.name || D.ANIMALS[p.a][1])}</span>`; };
   renderProfBtn();
   let newMode = false;
   function openProf() {
     const box = $m('profList');
     if (!newMode) {
-      box.innerHTML = D.profs().map(p => `<button type="button" class="pcard${p.id === D.active() ? ' on' : ''}" data-pid="${p.id}"><span class="pe">${D.ANIMALS[p.a][0]}</span><span>${p.name || D.ANIMALS[p.a][1]}</span></button>`).join('') + `<button type="button" class="pcard add" data-new="1"><span class="pe">➕</span><span>Yeni çocuk</span></button>`;
+      box.innerHTML = D.profs().map(p => `<button type="button" class="pcard${p.id === D.active() ? ' on' : ''}" data-pid="${p.id}"><span class="pe">${D.ANIMALS[p.a][0]}</span><span>${esc(p.name || D.ANIMALS[p.a][1])}</span></button>`).join('') + `<button type="button" class="pcard add" data-new="1"><span class="pe">➕</span><span>Yeni çocuk</span></button>`;
       $m('profTitle').textContent = 'Kim oynuyor?';
     } else {
       box.innerHTML = D.ANIMALS.map(([e, n], i) => `<button type="button" class="pcard" data-animal="${i}"><span class="pe">${e}</span><span>${n}</span></button>`).join('');
@@ -9315,9 +9321,8 @@ tr.okp-bekle td { background: #fff8e8; }
   // ---------- Rapor ----------
   const CAT_OF = {}; CATS.forEach(c => c.games.forEach(k => { CAT_OF[k] = c.id; }));
   const ATTN = new Set(['rderse', 'kutular', 'aynisi', 'kackez', 'kart', 'simon', 'kayip', 'farkli', 'hedef', 'tangram', 'sekilav', 'onluk', 'sonrenk', 'kalem', 'okes', 'asansor', 'karo', 'cevir', 'donen', 'yerdeg', 'pultakip', 'pulyakala', 'bardak', 'ortaya', 'ikiresim', 'gizli', 'rota', 'isik', 'katla', 'ustten', 'ters', 'zit', 'ilkharf', 'alisveris', 'hareket', 'kimnerede', 'hikaye', 'once', 'kategori', 'yon', 'denge', 'paylas', 'golge', 'durdevam']);
-  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
   const bar = (v, c) => `<span class="rbar"><b style="width:${Math.max(0, Math.min(100, Math.round(v * 100)))}%;background:${c || 'var(--c-blue)'}"></b></span>`;
-  const pct = v => isFinite(v) ? Math.round(v * 100) + '%' : '–';
+  const pct = v => isFinite(v) ? '%' + Math.round(v * 100) : '–';
   function analyse(log) {
     const lv = {}, cat = {}, attn = {}, days = {};
     let last = null, minutes = 0;
@@ -9350,7 +9355,7 @@ tr.okp-bekle td { background: #fff8e8; }
     let h = `<div class="rhead"><label>Ad: <input id="rpName" value="${esc(me.name || '')}" placeholder="${D.ANIMALS[me.a][1]}" maxlength="20"></label>`
       + (ps.length > 1 && pid !== D.active() ? `<button type="button" class="rdel" data-del="${pid}">Profili sil</button>` : '') + `</div>`;
     if (!log.length) { $m('rpBody').innerHTML = h + '<p class="rnote">Bu çocuk için henüz kayıt yok. Kayıt, oyun oynandıkça bu tablette birikir.</p>'; return; }
-    h += reportBody(log, R);
+    h += reportBody(log, R, pid === D.active());
     $m('rpBody').innerHTML = h; $m('rpBody').dataset.pid = pid;
   }
 /*<report8>*/
@@ -9410,7 +9415,7 @@ tr.okp-bekle td { background: #fff8e8; }
     cs.filter(s => s.st === 'iyi').sort((a, b) => a.prog - b.prog).slice(0, 1).forEach(s => pickIn(s.c, 'iyi'));
     return out.slice(0, 5);
   }
-  function reportBody(log, R) {
+  function reportBody(log, R, ac) { // ac: öneri kartları oyunu açsın (tabletteki etkin çocuk)
     let h = '';
     const wins = log.filter(e => e.e === 'win').length, fails = log.filter(e => e.e === 'fail').length;
     const dayList = Object.keys(R.days), cs = catStats(R);
@@ -9421,7 +9426,7 @@ tr.okp-bekle td { background: #fff8e8; }
     h += `<h4>Özet</h4><div class="r8sum">`;
     if (iyi.length) h += `<p><b class="up">Güçlü yanları:</b> ${nm(iyi)}.</p>`;
     if (orta.length) h += `<p><b>Gelişiyor:</b> ${nm(orta)}.</p>`;
-    if (calis.length) h += `<p><b class="down">Biraz daha çalışmalı:</b> ${calis.map(s => `${s.c.emo} ${s.c.name} (${s.succ != null ? 'denemelerin ' + pct(s.succ) + "'i başarılı" : 'doğru cevap ' + pct(s.acc)})`).join('; ')}.</p>`;
+    if (calis.length) h += `<p><b class="down">Biraz daha çalışmalı:</b> ${calis.map(s => `${s.c.emo} ${s.c.name} (${s.succ != null ? 'başarılı deneme ' + pct(s.succ) : 'doğru cevap ' + pct(s.acc)})`).join('; ')}.</p>`;
     if (yok.length) h += `<p><b>Henüz denemedi:</b> ${yok.length > 4 ? yok.length + ' kategori (' + nm(yok.slice(0, 3)) + '…)' : nm(yok)}.</p>`;
     if (!iyi.length && !calis.length && !orta.length) h += `<p>Değerlendirme için biraz daha oynaması gerekiyor. Birkaç kategoride 3-4 bölüm bitirince güçlü yanları burada görünür.</p>`;
     h += `</div>`;
@@ -9429,7 +9434,7 @@ tr.okp-bekle td { background: #fff8e8; }
     const sg = suggest(R, cs);
     if (sg.length) {
       const WHY = { calis: 'Zorlandığı alan: kısa ve sık tekrar iyi gelir', devam: 'Az oynandı, devam edelim', yeni: 'Henüz denenmedi', iyi: 'İyi gidiyor, bir adım ileri' };
-      h += `<h4>Sıradaki önerilen oyunlar</h4><div class="r8sg">${sg.map(o => `<span class="r8chip" style="--cc:${o.c.c}"><b>${o.c.emo} ${esc(NAME(o.k))}</b><small>${WHY[o.why]}</small></span>`).join('')}</div>`;
+      h += `<h4>Sıradaki önerilen oyunlar</h4><div class="r8sg">${sg.map(o => `<${ac ? `button type="button" data-oyun="${o.k}"` : 'span'} class="r8chip" style="--cc:${o.c.c}"><b>${o.c.emo} ${esc(NAME(o.k))}${ac ? ' ▶' : ''}</b><small>${WHY[o.why]}</small></${ac ? 'button' : 'span'}>`).join('')}</div>`;
     }
     // ---- kategori tablosu
     h += `<h4>Becerilere göre</h4><table class="rtab"><tr><th>Kategori</th><th>İlerleme</th><th>Biten bölüm</th><th>Ort. yıldız</th><th>İlk denemede</th><th>Başarı</th><th>Durum</th></tr>`;
@@ -9468,6 +9473,7 @@ tr.okp-bekle td { background: #fff8e8; }
   $m('rpTabs').addEventListener('click', e => { const b = e.target.closest('[data-rp]'); if (b) renderReport(b.dataset.rp); });
   $m('rpBody').addEventListener('change', e => { if (e.target.id === 'rpName') { D.rename($m('rpBody').dataset.pid, e.target.value.trim()); renderReport($m('rpBody').dataset.pid); renderProfBtn(); } });
   $m('rpBody').addEventListener('click', e => {
+    const oy = e.target.closest('[data-oyun]'); if (oy) { const g = GAMES.find(x => x.key === oy.dataset.oyun); if (g) { $m('treport').hidden = true; location.hash = g.href; } return; }
     const b = e.target.closest('[data-del]'); if (!b) return;
     if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Emin misin? Kayıtlar silinir'; return; }
     if (D.remove(b.dataset.del)) renderReport(D.active());
@@ -9538,6 +9544,10 @@ tr.okp-bekle td { background: #fff8e8; }
           if (ozet) await put('ozet/' + st.id, { sid: st.sid, cid: st.cid, ad: st.ad, t: Date.now(), s: ozet });
         },
         // yetkili tarafı
+        async ogrOku(st) {
+          const [pr, ks] = await Promise.all([one('ilerleme/' + st.id), all('kayit', ['oid', '==', st.id])]);
+          return { prog: pr ? pr.prog || {} : {}, ev: ks.flatMap(k => k.ev || []) };
+        },
         async ilkKurulumGerekli() { return !(await all('yetkili')).length; },
         async ilkKurulum(ad, u, pw) {
           u = uname(u); if (!u) throw hata('Kullanıcı adı geçersiz.');
@@ -9604,6 +9614,7 @@ tr.okp-bekle td { background: #fff8e8; }
           if (m === 'OTURUM') { ses = null; ss.set(SK, null); const e = hata('Oturumunuz kapandı. Yeniden giriş yapın.'); e.oturumYok = true; throw e; }
           if (m === 'YETKI') throw hata('Bu işlem için yetkiniz yok.');
           if (j && j.code === '23505') throw hata('Bu kayıt zaten var.');
+          if (j && j.code === '23514') throw hata('Ad boş ya da çok uzun.');
           if (j && j.code === 'P0001') throw hata(m);
           throw hata('Sunucu hatası: ' + m);
         }
@@ -9630,6 +9641,7 @@ tr.okp-bekle td { background: #fff8e8; }
           const ok = await rpc('ogrenci_kaydet', { p_tok: st.tok, p_kayit: Object.keys(groups).length ? groups : null, p_prog: prog || null, p_ozet: ozet || null });
           if (ok === false) { const e = new Error('oturum geçersiz'); e.oturum = true; throw e; }
         },
+        async ogrOku(st) { return st.tok ? rpc('ogrenci_oku', { p_tok: st.tok }) : null; },
         async ilkKurulumGerekli() { return false; },
         async giris(u, pw) { const r = await rpc('yetkili_giris', { p_kullanici: String(u).trim().toLowerCase(), p_sifre: pw }); ses = { tok: r.tok }; ss.set(SK, ses); return benOf(r.ben); },
         async oturum() { if (!ses) return null; try { return benOf(await rpc('yetkili_ben', { p_tok: ses.tok })); } catch (e) { if (e.oturumYok) return null; throw e; } },
@@ -9711,6 +9723,17 @@ tr.okp-bekle td { background: #fff8e8; }
       }
       busy = false;
     }
+    // Tablet açık kalmışken çocuk başka tablette oynamış olabilir: önce sunucudaki ilerlemeyi al ve birleştir,
+    // yoksa bu tabletin eski ilerlemesi yenisinin üstüne yazılır. İlerleme değiştiyse true döner.
+    async function pull() {
+      const st = me(); if (!st) return false;
+      let r; try { r = await BE.ogrOku(st); } catch (e) { return false; }
+      if (!r || !me() || me().id !== st.id) return false;
+      const pid = 'o_' + st.id, loc = D.snapshot(), yeni = mergeProg(loc, r.prog || {});
+      D.setLog(pid, BE.mergeEv(D.log(pid), r.ev || [])); S('mk-ozet-ok-' + pid, false);
+      let fark = false; Object.entries(yeni).forEach(([k, v]) => { if (loc[k] !== v) { try { localStorage.setItem(k, v); fark = true; } catch (e) {} } });
+      return fark;
+    }
     const soon = (ms = 6000) => { clearTimeout(timer); timer = setTimeout(push, ms); };
     window.addEventListener('mk-logged', () => soon());
     document.addEventListener('visibilitychange', () => { if (document.hidden) push(); });
@@ -9782,7 +9805,9 @@ tr.okp-bekle td { background: #fff8e8; }
       D.switchTo(pid);
     }
     async function logout() {
-      await push();
+      const st = me(); await push();
+      // Hepsi sunucuya gittiyse kayıtlar tablette yer tutmasın (sınıfça kullanılan tablette bellek doluyordu); girişte geri gelir.
+      if (st && !J('mk-q-o_' + st.id, []).length && $m('profBtn').dataset.sync === 'tamam') D.logSil('o_' + st.id);
       try { localStorage.removeItem('mk-ogr'); } catch (e) {}
       if (!D.profs().some(p => p.id === 'p1')) D.ensure('p1', 0, '');
       D.switchTo('p1');
@@ -9801,7 +9826,7 @@ tr.okp-bekle td { background: #fff8e8; }
       }
       on = G.okullar.length > 0; S('mk-okul-on', on);
       if (on && !me()) showLogin(); else kilit(false);
-      if (me()) { try { if (sessionStorage.getItem('mk-giris') !== me().id) { sessionStorage.setItem('mk-giris', me().id); window.mkLog({ e: 'giris' }); } } catch (e) {} lastProg = ''; push(); }
+      if (me()) { try { if (sessionStorage.getItem('mk-giris') !== me().id) { sessionStorage.setItem('mk-giris', me().id); window.mkLog({ e: 'giris' }); } } catch (e) {} lastProg = ''; if (await pull()) { await push(); location.reload(); return; } push(); }
     }
     $m('profBtn').addEventListener('click', e => {
       const st = me(); if (!st) return;
@@ -9906,7 +9931,7 @@ tr.okp-bekle td { background: #fff8e8; }
         dikkat: n ? ok / n : null, tepki: rtn ? rt / rtn : null, yanlis: n ? fa / n : null, gelisme: rk ? (r1 - r2) / r1 : null, cat: s.cat || {} };
     }
     const nn = v => v == null || !isFinite(v);
-    const PC = v => nn(v) ? '–' : Math.round(v * 100) + '%', N = v => nn(v) ? '–' : String(Math.round(v * 10) / 10).replace('.', ',');
+    const PC = v => nn(v) ? '–' : '%' + Math.round(v * 100), N = v => nn(v) ? '–' : String(Math.round(v * 10) / 10).replace('.', ',');
     const COLS = [
       ['bitti', 'Biten bölüm', N], ['yildiz', 'Ort. yıldız', v => nn(v) ? '–' : v.toFixed(1).replace('.', ',') + ' ⭐'], ['ilk', 'İlk denemede', PC], ['basari', 'Başarılı deneme', PC],
       ['min', 'Süre', v => nn(v) ? '–' : Math.round(v) + ' dk'], ['dikkat', 'Dikkat doğruluk', PC], ['tepki', 'Tepki süresi', v => nn(v) ? '–' : (v / 1000).toFixed(2).replace('.', ',') + ' sn'], ['yanlis', 'Yanlış dokunuş', PC]
@@ -9996,7 +10021,7 @@ tr.okp-bekle td { background: #fff8e8; }
     async function ogrenci(c) {
       const o = c.ogr.find(x => x.id === V.oid); if (!o || !myClasses(c).some(s => s.id === o.cid)) { V.oid = null; return dash(); }
       body.innerHTML = '<div class="okg-wait">Kayıtlar yükleniyor…</div>';
-      let log = []; try { log = await BE.ogrKayit(o.id); } catch (e) {}
+      let log; try { log = await BE.ogrKayit(o.id); } catch (e) { if (e.oturumYok) return hataMsg(e); body.innerHTML = `<button type="button" class="okg-link" data-geri-sinif="1">◀ Sınıf</button><p class="rnote">Kayıtlar alınamadı. Bağlantıyı kontrol edip yeniden deneyin.</p>`; return; }
       const cl = c.siniflar.find(s => s.id === o.cid) || {};
       let h = `<button type="button" class="okg-link" data-geri-sinif="1">◀ ${esc(cl.ad || 'Sınıf')}</button><h3 class="okp-ogr">${esc(o.ad)}</h3>`;
       h += log.length ? reportBody(log, analyse(log)) : '<p class="rnote">Bu öğrenci henüz oynamadı.</p>';
