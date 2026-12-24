@@ -280,6 +280,15 @@ begin
     'ev', coalesce((select jsonb_agg(e) from kayit k, jsonb_array_elements(k.ev) e where k.ogrenci_id = o.id), '[]'::jsonb));
 end $$;
 
+-- Açık kalan tablet, yazmadan önce çocuğun başka tabletteki ilerlemesini alır.
+create or replace function public.ogrenci_oku(p_tok text) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select jsonb_build_object(
+    'prog', coalesce((select prog from ilerleme i where i.ogrenci_id = t.ogrenci_id), '{}'::jsonb),
+    'ev', coalesce((select jsonb_agg(e) from kayit k, jsonb_array_elements(k.ev) e where k.ogrenci_id = t.ogrenci_id), '[]'::jsonb))
+  from ogr_oturum t where t.tok = p_tok;
+$$;
+
 -- Tablet, giriş anahtarıyla yalnızca o çocuğun kaydını, ilerlemesini ve özetini yazar.
 create or replace function public.ogrenci_kaydet(p_tok text, p_kayit jsonb, p_prog jsonb, p_ozet jsonb) returns boolean
 language plpgsql security definer set search_path = public as $$
@@ -316,7 +325,7 @@ end $$;
 -- 6) İzinler: dışarıdan yalnızca bu fonksiyonlar çağrılabilir --------------
 revoke all on function public._norm(text), public._yetkili(text), public._siniflari(public.yetkili), public._ben(public.yetkili) from public, anon, authenticated;
 do $$ declare f text; begin
-  foreach f in array array['okul_listesi()', 'sinif_listesi(uuid)', 'sinif_bilgi(uuid)', 'ogrenci_giris(uuid,text)', 'ogrenci_kaydet(text,jsonb,jsonb,jsonb)',
+  foreach f in array array['okul_listesi()', 'sinif_listesi(uuid)', 'sinif_bilgi(uuid)', 'ogrenci_giris(uuid,text)', 'ogrenci_oku(text)', 'ogrenci_kaydet(text,jsonb,jsonb,jsonb)',
     'yetkili_giris(text,text)', 'yetkili_ben(text)', 'yetkili_cikis(text)', 'kendi_sifrem(text,text,text)', 'panel_veri(text)', 'ogrenci_kayitlari(text,uuid)', 'yonetim(text,text,jsonb)'] loop
     execute 'revoke all on function public.' || f || ' from public';
     execute 'grant execute on function public.' || f || ' to anon, authenticated';

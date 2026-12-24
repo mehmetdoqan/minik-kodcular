@@ -54,7 +54,7 @@
     cs.filter(s => s.st === 'iyi').sort((a, b) => a.prog - b.prog).slice(0, 1).forEach(s => pickIn(s.c, 'iyi'));
     return out.slice(0, 5);
   }
-  function reportBody(log, R) {
+  function reportBody(log, R, ac) { // ac: öneri kartları oyunu açsın (tabletteki etkin çocuk)
     let h = '';
     const wins = log.filter(e => e.e === 'win').length, fails = log.filter(e => e.e === 'fail').length;
     const dayList = Object.keys(R.days), cs = catStats(R);
@@ -65,7 +65,7 @@
     h += `<h4>Özet</h4><div class="r8sum">`;
     if (iyi.length) h += `<p><b class="up">Güçlü yanları:</b> ${nm(iyi)}.</p>`;
     if (orta.length) h += `<p><b>Gelişiyor:</b> ${nm(orta)}.</p>`;
-    if (calis.length) h += `<p><b class="down">Biraz daha çalışmalı:</b> ${calis.map(s => `${s.c.emo} ${s.c.name} (${s.succ != null ? 'denemelerin ' + pct(s.succ) + "'i başarılı" : 'doğru cevap ' + pct(s.acc)})`).join('; ')}.</p>`;
+    if (calis.length) h += `<p><b class="down">Biraz daha çalışmalı:</b> ${calis.map(s => `${s.c.emo} ${s.c.name} (${s.succ != null ? 'başarılı deneme ' + pct(s.succ) : 'doğru cevap ' + pct(s.acc)})`).join('; ')}.</p>`;
     if (yok.length) h += `<p><b>Henüz denemedi:</b> ${yok.length > 4 ? yok.length + ' kategori (' + nm(yok.slice(0, 3)) + '…)' : nm(yok)}.</p>`;
     if (!iyi.length && !calis.length && !orta.length) h += `<p>Değerlendirme için biraz daha oynaması gerekiyor. Birkaç kategoride 3-4 bölüm bitirince güçlü yanları burada görünür.</p>`;
     h += `</div>`;
@@ -73,7 +73,7 @@
     const sg = suggest(R, cs);
     if (sg.length) {
       const WHY = { calis: 'Zorlandığı alan: kısa ve sık tekrar iyi gelir', devam: 'Az oynandı, devam edelim', yeni: 'Henüz denenmedi', iyi: 'İyi gidiyor, bir adım ileri' };
-      h += `<h4>Sıradaki önerilen oyunlar</h4><div class="r8sg">${sg.map(o => `<span class="r8chip" style="--cc:${o.c.c}"><b>${o.c.emo} ${esc(NAME(o.k))}</b><small>${WHY[o.why]}</small></span>`).join('')}</div>`;
+      h += `<h4>Sıradaki önerilen oyunlar</h4><div class="r8sg">${sg.map(o => `<${ac ? `button type="button" data-oyun="${o.k}"` : 'span'} class="r8chip" style="--cc:${o.c.c}"><b>${o.c.emo} ${esc(NAME(o.k))}${ac ? ' ▶' : ''}</b><small>${WHY[o.why]}</small></${ac ? 'button' : 'span'}>`).join('')}</div>`;
     }
     // ---- kategori tablosu
     h += `<h4>Becerilere göre</h4><table class="rtab"><tr><th>Kategori</th><th>İlerleme</th><th>Biten bölüm</th><th>Ort. yıldız</th><th>İlk denemede</th><th>Başarı</th><th>Durum</th></tr>`;
